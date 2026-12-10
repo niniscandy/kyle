@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kyle 學習站</title>
+<style>
+  :root{
+    --bg:#fff9ef; --card:#fff; --ink:#3a3530; --muted:#8a8277; --line:#efe6d6;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Arial Rounded MT Bold","jf-openhuninn","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+    background-image:radial-gradient(#f3e6cc 1.2px, transparent 1.2px);background-size:22px 22px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* 標題 */
+  header{padding:36px 0 8px;text-align:center}
+  .logo{display:inline-flex;align-items:center;gap:12px}
+  .logo .icon{width:76px;height:76px;border-radius:50%;background:#ffe7a3;display:grid;place-items:center;
+    box-shadow:0 4px 0 #f0c95c;transform:rotate(-6deg);overflow:hidden}
+  .logo .icon svg{margin-top:8px}
+  h1{margin:0;font-size:36px;letter-spacing:.06em}
+  h1 .k{color:#ff8a5b}
+  .sub{color:var(--muted);margin:10px 0 0;font-size:15px}
+
+  /* 搜尋＋科目按鈕 */
+  .bar{display:flex;gap:10px;margin:22px auto 0;max-width:560px}
+  .bar input{flex:1;padding:12px 16px;font-size:16px;border:2px solid var(--line);border-radius:999px;
+    background:#fff;outline:none;font-family:inherit}
+  .bar input:focus{border-color:#ffb36b}
+  .bar button{padding:0 16px;font-size:15px;border:2px solid var(--line);border-radius:999px;
+    background:#fff;cursor:pointer;color:var(--ink);font-family:inherit}
+  .bar button:hover{border-color:#ffb36b}
+  .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px 0 6px}
+  .chip{border:2px solid transparent;background:#fff;border-radius:999px;padding:7px 14px;font-size:15px;
+    cursor:pointer;font-family:inherit;color:var(--ink);box-shadow:0 2px 0 var(--line)}
+  .chip.on{background:var(--c,#3a3530);color:#fff;box-shadow:0 2px 0 var(--d,#000)}
+
+  /* 科目區塊 */
+  main{padding:8px 0 60px}
+  section{margin-top:26px}
+  section h2{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:21px}
+  section h2 .em{width:40px;height:40px;border-radius:12px;background:var(--c);display:grid;place-items:center;
+    font-size:22px;box-shadow:0 3px 0 var(--d)}
+  section h2 small{color:var(--muted);font-weight:normal;font-size:14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+  a.card{position:relative;display:block;padding:16px 18px 14px;background:var(--card);border:2px solid var(--line);
+    border-radius:var(--radius);text-decoration:none;color:var(--ink);transition:transform .15s,border-color .15s}
+  a.card::before{content:"";position:absolute;left:18px;top:0;width:36px;height:5px;border-radius:0 0 6px 6px;background:var(--c)}
+  a.card:hover{border-color:var(--c);transform:translateY(-3px) rotate(-.4deg)}
+  a.card .t{font-size:17px;font-weight:700;line-height:1.45;margin-top:4px}
+  a.card .f{font-size:12px;color:var(--muted);margin-top:6px;word-break:break-all}
+  .empty{padding:16px 18px;border:2px dashed var(--line);border-radius:var(--radius);color:var(--muted);font-size:14px;background:#fffdf8}
+  .msg{padding:22px;background:#fff;border:2px dashed var(--line);border-radius:var(--radius);color:var(--muted);line-height:1.8;text-align:center}
+  .msg code{background:#f6efe2;padding:2px 6px;border-radius:6px}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:0 0 30px}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="logo"><div class="icon"><svg viewBox="0 0 100 100" width="62" height="62" aria-label="戴棒球帽的企鵝">
+      <ellipse cx="50" cy="93" rx="22" ry="4" fill="#000" opacity=".08"/>
+      <ellipse cx="38" cy="90" rx="9" ry="4" fill="#ff9f43"/><ellipse cx="62" cy="90" rx="9" ry="4" fill="#ff9f43"/>
+      <path d="M22 62 q-10 8 -6 20 q8 -4 12 -12z" fill="#2d3e5e"/><path d="M78 62 q10 8 6 20 q-8 -4 -12 -12z" fill="#2d3e5e"/>
+      <ellipse cx="50" cy="62" rx="30" ry="30" fill="#2d3e5e"/>
+      <ellipse cx="50" cy="68" rx="20" ry="22" fill="#fff"/>
+      <ellipse cx="50" cy="44" rx="22" ry="17" fill="#fff"/>
+      <circle cx="42" cy="44" r="4" fill="#2b2a27"/><circle cx="58" cy="44" r="4" fill="#2b2a27"/>
+      <circle cx="43.4" cy="42.6" r="1.4" fill="#fff"/><circle cx="59.4" cy="42.6" r="1.4" fill="#fff"/>
+      <circle cx="35" cy="52" r="3.5" fill="#ffb3b3" opacity=".8"/><circle cx="65" cy="52" r="3.5" fill="#ffb3b3" opacity=".8"/>
+      <path d="M45 51 l5 6 l5 -6z" fill="#ff9f43"/>
+      <path d="M22 34 q0 -24 28 -24 q28 0 28 24z" fill="#3b8cf0"/>
+      <path d="M50 10 v24 M36 14 q-4 10 -4 20 M64 14 q4 10 4 20" stroke="#2466c4" stroke-width="1.5" fill="none"/>
+      <circle cx="50" cy="10" r="3" fill="#2466c4"/>
+      <path d="M56 33 q22 -4 34 4 q-14 5 -34 3z" fill="#2466c4"/>
+      <path d="M50 18 l2 4 l4.5 .5 l-3.3 3 l1 4.4 l-4.2 -2.3 l-4.2 2.3 l1 -4.4 l-3.3 -3 l4.5 -.5z" fill="#ffd36b"/>
+    </svg></div><h1 id="siteTitle"><span class="k">Kyle</span> 學習站</h1></div>
+  <p class="sub" id="status">讀取中…</p>
+  <div class="bar">
+    <input id="q" type="search" placeholder="🔍 找找看…">
+    <button id="refresh" title="重新抓取最新清單">↻ 更新</button>
+  </div>
+  <div class="chips" id="chips"></div>
+</header>
+<main class="wrap" id="list"></main>
+<footer>加油！今天也學一點點 ✨</footer>
+
+<script>
+/* ===== 設定 ===================================================
+   放在 GitHub Pages 上會自動判斷帳號和 repo，通常不用改。
+   要新增科目：在 SUBJECTS 加一行，並在 repo 建立同名資料夾。 */
+const CONFIG = {
+  OWNER: "",          // 自訂網域或本機測試時才要填，例："kyle-gu"
+  REPO: "",           // 例："kyle"
+  BRANCH: "HEAD",
+  SITE_TITLE: "Kyle 學習站",
+  SUBJECTS: [         // 資料夾名稱、圖示、主色、陰影色
+    {name:"國語", icon:"📖", c:"#ff8a8a", d:"#e06767"},
+    {name:"數學", icon:"🔢", c:"#6bb7ff", d:"#4795df"},
+    {name:"英文", icon:"🔤", c:"#b48cff", d:"#946bdf"},
+    {name:"社會", icon:"🌏", c:"#ffb85c", d:"#e2973a"},
+    {name:"自然", icon:"🌱", c:"#5fcf8f", d:"#3daf6e"},
+    {name:"和班", icon:"🏫", c:"#ff9ccf", d:"#e17bb0"},
+  ],
+  OTHER: {icon:"📁", c:"#a9a295", d:"#8a8477"},   // 不在上面清單的資料夾
+  EXCLUDE: [/^index\.html$/i, /(^|\/)[._]/, /(^|\/)(assets|img|images|node_modules)\//i],
+  ROOT_GROUP: "其他",
+};
+/* ============================================================ */
+
+const $ = s => document.querySelector(s);
+const statusEl = $("#status"), listEl = $("#list"), chipsEl = $("#chips");
+document.title = CONFIG.SITE_TITLE;
+let current = "全部";
+
+// 不在 GitHub Pages 上時（例如預覽），用範例資料展示外觀
+const DEMO = [
+  "國語/第一課 蚊帳大使.html","國語/第二課 從空中看臺灣.html","數學/分數加減練習.html",
+  "英文/單字卡 Unit 1.html","自然/科展/科展日誌.html","社會/臺灣的地形.html"
+].map(p => ({path:p, sha:p, title:""}));
+
+function detectRepo(){
+  const segs = location.pathname.split("/").filter(Boolean).map(decodeURIComponent);
+  if (segs.length && /\.html?$/i.test(segs[segs.length-1])) segs.pop();
+  if (CONFIG.OWNER && CONFIG.REPO) return {owner:CONFIG.OWNER, repo:CONFIG.REPO, prefix: segs.length ? segs.join("/")+"/" : ""};
+  const host = location.hostname;
+  if (!host.endsWith(".github.io")) return null;
+  const owner = host.split(".")[0], userSite = `${owner}.github.io`;
+  return {owner, repo: segs.length ? segs[0] : userSite, userSite, segs};
+}
+
+const store = {
+  get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+const fetchTree = (o,r) => fetch(`https://api.github.com/repos/${o}/${r}/git/trees/${CONFIG.BRANCH}?recursive=1`,
+  {headers:{Accept:"application/vnd.github+json"}});
+
+async function getTree(r, force){
+  const key = `tree:${location.pathname}`, cached = store.get(key);
+  if (!force && cached && Date.now() - cached.time < 2*60*1000) return cached.files;
+  let {owner, repo, prefix} = r;
+  let res = await fetchTree(owner, repo);
+  if (prefix === undefined){
+    if (res.ok || !r.segs.length) prefix = r.segs.slice(r.segs.length && repo !== r.userSite ? 1 : 0).join("/");
+    if (!res.ok && r.segs.length && repo !== r.userSite){
+      repo = r.userSite; res = await fetchTree(owner, repo); prefix = r.segs.join("/");
+    }
+    prefix = prefix ? prefix + "/" : "";
+  }
+  if (!res.ok){
+    if (cached) return cached.files;
+    if (res.status === 403) throw new Error("GitHub 查詢次數暫時用完（每小時 60 次），請稍後再試。");
+    if (res.status === 404) throw new Error(`找不到 repo「${owner}/${repo}」，請確認它是公開的。`);
+    throw new Error(`GitHub 回應錯誤（${res.status}）`);
+  }
+  const data = await res.json();
+  const files = data.tree
+    .filter(t => t.type === "blob" && /\.html?$/i.test(t.path) && t.path.startsWith(prefix))
+    .map(t => ({path:t.path.slice(prefix.length), sha:t.sha}))
+    .filter(t => !CONFIG.EXCLUDE.some(re => re.test(t.path)));
+  store.set(key, {time:Date.now(), files});
+  return files;
+}
+
+async function getTitle(f){
+  const key = `title:${f.sha}`, cached = store.get(key);
+  if (cached) return cached;
+  let title = "";
+  try{
+    const res = await fetch(encodeURI(f.path), {cache:"no-cache"});
+    if (res.ok){
+      const doc = new DOMParser().parseFromString(await res.text(), "text/html");
+      title = (doc.querySelector("title")?.textContent || doc.querySelector("h1")?.textContent || "").trim();
+    }
+  }catch(e){}
+  if (title) store.set(key, title);
+  return title;
+}
+
+const baseName = p => p.split("/").pop().replace(/\.html?$/i, "");
+const cmp = (a,b) => a.localeCompare(b, "zh-Hant", {numeric:true});
+const topDir = p => p.includes("/") ? p.split("/")[0] : "";
+const style = name => CONFIG.SUBJECTS.find(s => s.name === name) || CONFIG.OTHER;
+
+let pages = [];
+function groupNames(){
+  const extra = [...new Set(pages.map(p => topDir(p.path)))]
+    .filter(d => d && !CONFIG.SUBJECTS.some(s => s.name === d)).sort(cmp);
+  const names = [...CONFIG.SUBJECTS.map(s => s.name), ...extra];
+  if (pages.some(p => !topDir(p.path))) names.push("");
+  return names;
+}
+
+function renderChips(){
+  chipsEl.innerHTML = "";
+  for (const n of ["全部", ...groupNames()]){
+    const b = document.createElement("button");
+    const s = n === "全部" ? {icon:"⭐", c:"#3a3530", d:"#000"} : style(n);
+    b.className = "chip" + (n === current ? " on" : "");
+    b.style.setProperty("--c", s.c); b.style.setProperty("--d", s.d);
+    b.textContent = `${s.icon} ${n || CONFIG.ROOT_GROUP}`;
+    b.onclick = () => { current = n; renderChips(); render(); };
+    chipsEl.appendChild(b);
+  }
+}
+
+function render(){
+  const q = $("#q").value.trim().toLowerCase();
+  listEl.innerHTML = "";
+  let any = false;
+  for (const name of groupNames()){
+    if (current !== "全部" && current !== name) continue;
+    const items = pages.filter(p => topDir(p.path) === name)
+      .filter(p => !q || (p.title + " " + p.path).toLowerCase().includes(q))
+      .sort((a,b) => cmp(a.path, b.path));
+    if (q && !items.length) continue;
+    any = true;
+    const s = style(name);
+    const sec = document.createElement("section");
+    sec.style.setProperty("--c", s.c); sec.style.setProperty("--d", s.d);
+    sec.innerHTML = `<h2><span class="em"></span><span class="n"></span><small></small></h2>`;
+    sec.querySelector(".em").textContent = s.icon;
+    sec.querySelector(".n").textContent = name || CONFIG.ROOT_GROUP;
+    sec.querySelector("small").textContent = `${items.length} 頁`;
+    if (!items.length){
+      const e = document.createElement("div"); e.className = "empty";
+      e.textContent = "還沒有內容，敬請期待 🐣"; sec.appendChild(e);
+    } else {
+      const grid = document.createElement("div"); grid.className = "grid";
+      for (const p of items){
+        const a = document.createElement("a");
+        a.className = "card"; a.href = encodeURI(p.path);
+        a.innerHTML = `<div class="t"></div><div class="f"></div>`;
+        a.querySelector(".t").textContent = p.title || baseName(p.path);
+        const sub = p.path.split("/").slice(1, -1).join(" › ");
+        a.querySelector(".f").textContent = sub ? `📂 ${sub}` : "";
+        grid.appendChild(a);
+      }
+      sec.appendChild(grid);
+    }
+    listEl.appendChild(sec);
+  }
+  if (!any) listEl.innerHTML = `<div class="msg">找不到符合的網頁 🙈</div>`;
+}
+
+async function load(force){
+  const r = detectRepo();
+  if (!r){
+    pages = DEMO; renderChips(); render();
+    statusEl.textContent = "（預覽模式：顯示範例資料，放上 GitHub Pages 後會列出真正的網頁）";
+    return;
+  }
+  statusEl.textContent = "讀取中…";
+  try{
+    const files = await getTree(r, force);
+    pages = files.map(f => ({...f, title:""}));
+    renderChips(); render();
+    statusEl.textContent = `目前有 ${pages.length} 個學習網頁`;
+    await Promise.all(pages.map(async p => { p.title = await getTitle(p); }));
+    render();
+  }catch(e){
+    statusEl.textContent = "";
+    listEl.innerHTML = `<div class="msg">${e.message}</div>`;
+  }
+}
+
+$("#q").addEventListener("input", render);
+$("#refresh").addEventListener("click", () => load(true));
+load(false);
+</script>
+</body>
+</html>
