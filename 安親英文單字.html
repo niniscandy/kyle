@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>安親英文單字</title>
+<style>
+  :root{--bg:#fff9ef;--card:#fff;--ink:#3a3530;--muted:#8a8277;--line:#efe6d6;
+    --c:#b48cff;--d:#946bdf;--soft:#f3ecff;--ok:#3daf6e;--okbg:#e6f7ee;--no:#e06767;--nobg:#fdeaea}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Arial Rounded MT Bold","jf-openhuninn","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+    background-image:radial-gradient(#f3e6cc 1.2px,transparent 1.2px);background-size:22px 22px}
+  .wrap{max-width:900px;margin:0 auto;padding:0 16px 60px}
+  button{font-family:inherit;cursor:pointer}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;flex-wrap:wrap}
+  .home{color:var(--muted);text-decoration:none;font-size:14px}
+  .home:hover{color:var(--d)}
+  .voice{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+  .voice select{max-width:170px;padding:6px 8px;border:2px solid var(--line);border-radius:10px;background:#fff;font-family:inherit;font-size:13px}
+  .pill{padding:6px 12px;border:2px solid var(--line);border-radius:999px;background:#fff;font-size:13px;color:var(--ink)}
+  .pill.on{background:var(--c);border-color:var(--c);color:#fff}
+
+  .hdr{text-align:center;padding:6px 0 4px}
+  .hdr h1{margin:0;font-size:30px}
+  .hdr h1 span{color:var(--d)}
+  .hdr .sub{color:var(--muted);margin-top:4px;font-size:14px}
+  .weeks{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:14px auto 4px;max-width:760px}
+  .pill.mix{border-color:#ffb85c;color:#c27410;font-weight:700}
+  .pill.mix.on{background:#ffb85c;color:#fff}
+  .wk{position:absolute;right:12px;top:12px;font-size:12px;color:var(--d);background:var(--soft);padding:2px 8px;border-radius:8px}
+  .wk.in{position:static;vertical-align:middle}
+  .pat{letter-spacing:.15em;color:var(--muted)}
+
+  .tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 2px 4px;justify-content:center;flex-wrap:wrap}
+  .tab{padding:9px 14px;border:2px solid transparent;border-radius:14px;background:#fff;font-size:15px;color:var(--ink);box-shadow:0 2px 0 var(--line);white-space:nowrap}
+  .tab.on{background:var(--c);color:#fff;box-shadow:0 3px 0 var(--d)}
+
+  /* 單字卡 */
+  .tools{display:flex;gap:8px;justify-content:center;margin:14px 0;flex-wrap:wrap}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+  .wc{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;position:relative}
+  .wc .em{font-size:34px;line-height:1}
+  .wc .w{font-size:23px;font-weight:700;margin-top:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .wc .syl{font-size:13px;color:var(--d);background:var(--soft);padding:2px 8px;border-radius:8px;font-weight:normal;letter-spacing:.03em}
+  .wc .zh{font-size:18px;margin-top:4px}
+  .wc .pos{color:var(--muted);font-size:13px;margin-right:4px}
+  .wc .def{font-size:14px;color:var(--muted);margin-top:8px;font-style:italic}
+  .wc .ex{font-size:15px;margin-top:6px;line-height:1.5;border-top:1px dashed var(--line);padding-top:8px}
+  .wc .ex b{color:var(--d)}
+  .say{border:none;background:var(--soft);border-radius:50%;width:34px;height:34px;font-size:16px;flex:none}
+  .say:hover,.say.sp{background:var(--c)}
+  .say.small{width:28px;height:28px;font-size:13px;vertical-align:middle}
+  .hide-zh .zh,.hide-zh .def{filter:blur(6px);transition:.2s}
+  .hide-zh .wc:hover .zh,.hide-zh .wc:hover .def{filter:none}
+  .hide-en .w .t,.hide-en .syl,.hide-en .ex{filter:blur(6px);transition:.2s}
+  .hide-en .wc:hover .w .t,.hide-en .wc:hover .syl,.hide-en .wc:hover .ex{filter:none}
+
+  /* 測驗 */
+  .quiz{max-width:560px;margin:18px auto 0;background:#fff;border:2px solid var(--line);border-radius:22px;padding:22px 20px;text-align:center}
+  .prog{display:flex;justify-content:space-between;color:var(--muted);font-size:14px}
+  .bar{height:8px;background:var(--line);border-radius:9px;margin:8px 0 16px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--c);border-radius:9px;transition:.3s}
+  .q-em{font-size:46px}
+  .q-main{font-size:30px;font-weight:700;margin:6px 0}
+  .q-hint{color:var(--muted);font-size:15px;min-height:20px}
+  .big-say{width:84px;height:84px;font-size:36px;border-radius:50%;border:none;background:var(--soft);margin:8px auto;display:block;box-shadow:0 4px 0 #ddd0f5}
+  .big-say:active{transform:translateY(2px)}
+  .opts{display:grid;gap:10px;margin-top:16px}
+  .opt{padding:14px;font-size:18px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);text-align:center}
+  .opt:hover:not(:disabled){border-color:var(--c);background:var(--soft)}
+  .opt.ok{background:var(--okbg);border-color:var(--ok)}
+  .opt.no{background:var(--nobg);border-color:var(--no)}
+  .opt:disabled{cursor:default}
+  .inp{width:100%;font-size:24px;padding:12px;border:2px solid var(--line);border-radius:14px;text-align:center;margin-top:14px;font-family:inherit;outline:none;letter-spacing:.05em}
+  .inp:focus{border-color:var(--c)}
+  .inp.ok{border-color:var(--ok);background:var(--okbg)}
+  .inp.no{border-color:var(--no);background:var(--nobg)}
+  .row{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+  .btn{padding:10px 18px;font-size:16px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink)}
+  .btn.main{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 3px 0 var(--d)}
+  .fb{margin-top:14px;font-size:17px;min-height:24px;line-height:1.5}
+  .fb .good{color:var(--ok);font-weight:700}
+  .fb .bad{color:var(--no);font-weight:700}
+  .done .score{font-size:56px;font-weight:700;color:var(--d)}
+  .wrong{text-align:left;margin-top:14px;background:#fffdf8;border:2px dashed var(--line);border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.9}
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="home" href="../">← 回 Kyle 學習站</a>
+    <div class="voice">🔊
+      <select id="voiceSel" title="選擇發音"></select>
+      <button class="pill" id="slowBtn" title="放慢語速">🐢 慢速</button>
+    </div>
+  </div>
+
+  <div class="hdr">
+    <h1>🔤 <span id="title">英文單字</span></h1>
+    <div class="sub" id="sub"></div>
+  </div>
+  <div class="weeks" id="weeks"></div>
+
+  <div class="tabs" id="tabs"></div>
+  <div id="view"></div>
+  <footer>單字與中文出自安親班講義；英文解釋與例句為自編，僅供練習使用。</footer>
+</div>
+
+<script>
+/* ===== 單字清單 ===================================================
+   新增一週：在 WEEKS 最前面加一組（最新的放最前面）。
+   欄位：w 單字、syl 音節（用 · 分開）、pos 詞性、zh 中文、
+        def 簡單英文解釋、ex 例句、em 表情符號 */
+/* ===== 單字清單 ===================================================
+   新增一週：照下面格式加一組 {n: 週次, list: `...`}。
+   每行一個單字，用 | 分開：單字|詞性|中文|表情符號|簡單英文解釋|例句|音節(可省略)
+   中文出自安親班講義；英文解釋與例句為自編。 */
+var RAW = [
+{n:1, list:`
+prosper|v.|繁榮|📈|to be successful and do very well|The small shop began to prosper after it moved downtown.
+savings|n.|儲蓄|🐷|money that you keep and do not spend|I used my savings to buy a new bike.
+afford|v.|買得起|💳|to have enough money to pay for something|We can't afford a new car this year.
+loan|n.|借款|🏦|money that you borrow and must pay back|My uncle got a loan from the bank to start a business.
+risk|n.|風險|⚠️|the chance that something bad may happen|Riding without a helmet is a big risk.
+profit|n.|利潤；收益|💰|money you earn after paying all your costs|The lemonade stand made a profit of 200 dollars.
+scarce|adj.|缺乏的|🏜️|hard to find because there is not enough|Water is scarce in the desert.
+wages|n.|報酬|💵|money paid to someone for their work|The workers get their wages every Friday.
+synonym|n.|同義字|🟰|a word that means the same as another word|"Big" is a synonym for "large."
+fail|v.|失敗|❌|to not succeed|If you don't practice, you may fail the test.
+gymnosperm|n.|裸子植物|🌲|a plant with seeds that are not inside a fruit|A pine tree is a gymnosperm.
+angiosperm|n.|被子植物|🌸|a plant with flowers and seeds inside a fruit|An apple tree is an angiosperm.
+xylem|n.|木質部|🪵|tubes in a plant that carry water up from the roots|Xylem carries water from the roots to the leaves.
+phloem|n.|韌皮部|🍃|tubes in a plant that carry food to all its parts|Phloem moves sugar from the leaves to the rest of the plant.
+vascular plant|n.|維管植物|🌿|a plant with tubes that carry water and food|Ferns and trees are vascular plants.
+spore|n.|孢子|🍄|a tiny cell that can grow into a new plant or fungus|Mushrooms spread by making spores.
+cortex|n.|皮層|🥕|the layer of a stem or root under the outside skin|The cortex of a root stores food.
+epidermis|n.|表皮|🧴|the thin outer layer of a plant or animal|The epidermis protects the leaf.
+aerial roots|n.|氣根|🌳|roots that grow above the ground in the air|Banyan trees have long aerial roots.
+fibrous roots|n.|鬚根|🌾|many thin roots that spread out like hair|Grass has fibrous roots.
+life cycle|n.|生命週期|🔄|the stages a living thing goes through in its life|We learned about the life cycle of a frog.
+invertebrate|n.|無脊椎動物|🪱|an animal without a backbone|A worm is an invertebrate.
+vertebrate|n.|有脊椎動物|🐕|an animal with a backbone|A dog is a vertebrate.
+backbone|n.|脊椎|🦴|the row of bones down the middle of your back|Your backbone helps you stand up straight.
+carnivore|n.|肉食動物|🦁|an animal that eats meat|A lion is a carnivore.
+herbivore|n.|草食動物|🐄|an animal that eats only plants|A cow is a herbivore.
+omnivore|n.|雜食動物|🐻|an animal that eats both plants and meat|A bear is an omnivore.
+predator|n.|掠食者|🦅|an animal that hunts other animals for food|The eagle is a predator of small animals.
+pollution|n.|汙染|🏭|dirty or harmful things in the air, water, or land|Smoke from factories causes air pollution.
+fertilization|n.|受精作用|🌼|when a male cell and a female cell join to make a new life|After fertilization, the flower makes seeds.
+`},
+{n:2, list:`
+stand|n.|攤子|🍋|a small open table or booth for selling things|We bought fresh fruit at a roadside stand.
+neighborhood|n.|近鄰；街坊|🏘️|the area around where you live|There is a park in our neighborhood.
+skipped|v.|跳躍|🦘|moved along with small jumps|The little girl skipped down the street.
+paused|v.|停頓|⏸️|stopped for a short time|He paused to catch his breath.
+lot|n.|空地|🅿️|a piece of empty land|The kids played soccer in the empty lot.
+run|v.|經營|🏪|to be in charge of a business|My aunt runs a small bakery.
+daffodils|n.|水仙花|🌼|yellow flowers that bloom in spring|Daffodils filled the garden with yellow.
+allowance|n.|零用錢|🪙|money parents give children regularly|I save half of my allowance every week.
+earned|v.|賺|💵|got money for work you did|She earned fifty dollars by washing cars.
+invest|v.|投資|📊|to put money into something to make more money|Dad wants to invest in a new company.
+transpiration|n.|蒸散作用|💧|when plants lose water through their leaves|Transpiration puts water into the air.
+photosynthesis|n.|光合作用|☀️|how plants use sunlight to make food|Leaves need sunlight for photosynthesis.
+vein|n.|葉脈|🍂|a thin line in a leaf that carries water and food|You can see the veins on a leaf.
+cuticle|n.|角質層|✨|a waxy layer that covers a leaf|The cuticle keeps the leaf from drying out.
+guard cells|n.|保衛細胞|🚪|cells that open and close the tiny holes in a leaf|Guard cells open the stoma during the day.
+stoma|n.|氣孔|🕳️|a tiny hole in a leaf that lets air in and out|Oxygen leaves the plant through a stoma.
+cellular respiration|n.|細胞呼吸|🔋|how cells turn food into energy|Cellular respiration gives our bodies energy.
+chloroplasts|n.|葉綠體|🟢|the parts of a plant cell where food is made|Chloroplasts are found in leaf cells.
+chlorophyll|n.|葉綠素|💚|the green stuff in plants that captures sunlight|Chlorophyll makes leaves green.
+break down|v.|分解|🧩|to separate something into smaller parts|Our stomach helps break down food.
+species|n.|物種|🐾|a group of living things of the same kind|There are many species of birds in Taiwan.
+larva|n.|幼蟲|🐛|a young insect that looks like a worm|A caterpillar is the larva of a butterfly.
+pupa|n.|蛹|🫘|the stage when an insect changes inside a case|The pupa will become a butterfly.
+nymphs|n.|幼蟲|🦗|young insects that look like small adults without wings|Grasshopper nymphs have no wings yet.
+exoskeleton|n.|外骨骼|🛡️|a hard shell on the outside of an animal's body|A beetle has a hard exoskeleton.
+molting|n.|脫皮|🦀|shedding an old skin or shell to grow|Crabs grow by molting.
+incomplete metamorphosis|n.|不完全變態|🦗|growing from egg to nymph to adult|Grasshoppers go through incomplete metamorphosis.
+complete metamorphosis|n.|完全變態|🦋|growing from egg to larva to pupa to adult|Butterflies go through complete metamorphosis.
+locust|n.|蝗蟲|🌾|a large grasshopper that flies in big groups|A swarm of locusts ate all the crops.
+hatch|v.|孵出|🐣|to come out of an egg|The chicks will hatch tomorrow.
+`},
+{n:3, list:`
+assemble|v.|收集|🧩|to come or bring together|The students assembled in the hall.
+decipher|v.|解碼|🔍|to figure out something hard to read or understand|Can you decipher this secret message?
+navigate|v.|航行|🧭|to find your way from place to place|Sailors used the stars to navigate.
+distracted|adj.|分心|📱|not paying attention|The noise made me distracted.
+retrace|v.|折返|↩️|to go back the same way you came|We retraced our steps to find the lost key.
+options|n.|選擇|🔀|things you can choose from|We have three options for lunch.
+accomplish|v.|完成|🏆|to finish something successfully|She accomplished her goal of reading 20 books.
+anxious|adj.|焦慮的|😟|worried or nervous|I felt anxious before the big test.
+hang|v.|掛|🖼️|to put something up so it does not touch the ground|Please hang your coat on the hook.
+goal|n.|目標|🎯|something you want to do or get|My goal is to swim 100 meters.
+sponges|n.|海綿|🧽|simple sea animals with many tiny holes|Sponges live on the ocean floor.
+cnidarians|n.|刺胞動物|🪼|sea animals with stinging cells, like jellyfish|Jellyfish and corals are cnidarians.
+asymmetrical|adj.|非對稱的|🎨|not the same on both sides|A sponge has an asymmetrical body.
+phylum|n.|（生物）門|🗂️|a big group used to sort living things|Insects belong to the arthropod phylum.
+porifera|n.|海綿動物門|🧽|the group of animals that includes sponges|All sponges belong to Porifera.
+radial symmetry|n.|徑向對稱|⭐|body parts arranged in a circle around a center|A sea star has radial symmetry.
+bilateral symmetry|n.|左右對稱|🦋|the same shape on the left and right sides|Butterflies have bilateral symmetry.
+mollusks|n.|軟體動物|🐌|soft-bodied animals, often with a shell|Snails and squid are mollusks.
+echinoderms|n.|棘皮動物|🌟|spiny-skinned sea animals like sea stars|Sea urchins are echinoderms.
+arthropods|n.|節肢動物|🦂|animals with jointed legs and an exoskeleton|Insects, spiders, and crabs are arthropods.
+octopus|n.|章魚|🐙|a sea animal with eight arms|The octopus hid inside a shell.
+earthworm|n.|蚯蚓|🪱|a long worm that lives in soil|Earthworms make the soil healthy.
+invertebrate|n.|無脊椎動物|🪼|an animal without a backbone|A jellyfish is an invertebrate.
+hermaphrodites|n.|雌雄同體|🐌|living things that have both male and female parts|Earthworms are hermaphrodites.
+predator|n.|掠食者|🦈|an animal that hunts other animals|The shark is a top predator in the ocean.
+current|n.|洋流|🌊|water moving in one direction in the ocean|The current carried the boat away.
+spider|n.|蜘蛛|🕷️|a small animal with eight legs that spins webs|A spider spun a web in the corner.
+spiderlings|n.|蜘蛛幼蟲|🕸️|baby spiders|Hundreds of spiderlings came out of the egg sac.
+cocoon|n.|繭|🥚|a silky case that protects an insect or eggs|The caterpillar spun a cocoon.
+lobster|n.|龍蝦|🦞|a sea animal with big claws and a hard shell|We saw a red lobster at the aquarium.
+`},
+{n:4, list:`
+halt|v.|停止|🛑|to stop|The bus came to a halt at the red light.
+admit|v.|承認|🙋|to agree that something is true|He admitted that he broke the vase.
+route|n.|航線；路線|🗺️|the way to get from one place to another|This is the fastest route to school.
+whitewater|n.|急流|🌊|fast, rough water in a river|The boat bounced through the whitewater.
+rafting|n.|泛舟|🛶|riding down a river on a raft|We went rafting down the river last summer.
+athletes|n.|運動員|🏃|people who are good at sports|The athletes trained every morning.
+paddle|n.|槳|🚣|a short pole with a flat end used to move a boat|Hold the paddle with both hands.
+shove|v.|推|🫸|to push hard|Please don't shove in line.
+urged|v.|催促|📣|strongly asked someone to do something|The coach urged us to keep running.
+rear|n.|後面|🔙|the back part|Please sit in the rear of the bus.
+exoskeleton|n.|外骨骼|🦀|a hard covering on the outside of the body|A crab's exoskeleton protects it.
+endoskeleton|n.|內骨骼|🦴|a skeleton inside the body|Humans have an endoskeleton.
+vertebrates|n.|脊椎動物|🐟|animals with a backbone|Fish and frogs are vertebrates.
+cartilage|n.|軟骨|👂|soft, bendy tissue in the body|Your ears are made of cartilage.
+nerve cord|n.|神經索|🧠|a bundle of nerves that runs along the body|An earthworm has a nerve cord.
+amphibians|n.|兩棲類|🐸|animals that live both in water and on land|Frogs and toads are amphibians.
+reptiles|n.|爬蟲類|🦎|cold-blooded animals with dry, scaly skin|Snakes and lizards are reptiles.
+monotreme|n.|單孔目動物|🦆|a mammal that lays eggs|The platypus is a monotreme.
+marsupials|n.|有袋動物|🦘|mammals that carry their babies in a pouch|Kangaroos and koalas are marsupials.
+placental mammals|n.|胎盤動物|🐘|mammals whose babies grow inside the mother|Dogs and humans are placental mammals.
+seahorse|n.|海馬|🐠|a small fish with a head shaped like a horse|The father seahorse carries the eggs.
+pouch|n.|育兒袋；肚囊|👝|a pocket of skin on an animal's belly|The baby kangaroo sleeps in its mother's pouch.
+stuck|adj.|黏住；困住|🪤|not able to move|My kite got stuck in a tree.
+fins|n.|鰭|🐡|flat body parts that help a fish swim|Fish use their fins to steer.
+float|v.|漂浮|🛟|to stay on top of water|A leaf can float on water.
+tuna fish|n.|鮪魚|🍣|a large ocean fish people eat|I had a tuna fish sandwich for lunch.
+whale shark|n.|鯨鯊|🦈|the biggest fish in the world|A whale shark eats tiny plankton.
+breed|v.|生育；生產|🐣|to have babies|Many birds breed in spring.
+stickleback|n.|刺魚|🐟|a small fish with sharp spines on its back|The male stickleback builds a nest.
+nest|n.|巢居|🪺|a home that birds or animals build|Two eggs are in the nest.
+`},
+{n:5, list:`
+advance|v.|提出|⏩|to put forward an idea; to move forward|She advanced a smart idea at the meeting.
+data|n.|資料；數據|📊|facts and numbers that give information|We collected data about the weather.
+access|v.|取得|🔑|to get into or use something|You need a password to access the computer.
+cite|v.|引用|📚|to name the source of your information|Remember to cite the book you used.
+counterpoint|n.|對比|⚖️|an opposite idea set against another one|His idea was a good counterpoint to mine.
+reasoning|n.|推論|🤔|thinking in a careful, logical way|Explain your reasoning for the answer.
+drawbacks|n.|缺點|👎|bad points or problems|One drawback of the plan is the high cost.
+analysis|n.|分析|🔬|a careful study of something|The scientist did an analysis of the water.
+remove|v.|移除|🗑️|to take something away|Please remove your shoes at the door.
+locker|n.|衣物櫃|🔐|a small cupboard with a lock|I keep my books in my locker.
+skeletal system|n.|骨骼系統|💀|all the bones in the body|The skeletal system holds up your body.
+tendons|n.|肌腱|💪|strong bands that connect muscles to bones|Tendons help your muscles move your bones.
+ligaments|n.|韌帶|🦵|strong bands that hold bones together|He hurt the ligaments in his knee.
+muscular system|n.|肌肉系統|🏋️|all the muscles in the body|The muscular system helps you move.
+digestive system|n.|消化系統|🍽️|the body parts that break down food|The stomach is part of the digestive system.
+esophagus|n.|食道|🥤|the tube that carries food to the stomach|Food goes down the esophagus.
+pancreas|n.|胰腺|🧪|an organ that helps digest food and control sugar|The pancreas is behind the stomach.
+excretory system|n.|排泄系統|🚽|the body parts that remove waste|The kidneys are part of the excretory system.
+respiratory system|n.|呼吸系統|🫁|the body parts that help you breathe|The lungs are part of the respiratory system.
+circulatory system|n.|循環系統|❤️|the heart and blood vessels that move blood|The circulatory system carries blood around the body.
+amphibian|n.|兩棲類|🐸|an animal that lives in water and on land|A salamander is an amphibian.
+midwife toad|n.|產婆蟾|🐸|a toad whose father carries the eggs|The male midwife toad carries eggs on his back.
+tadpole|n.|蝌蚪|🫧|a baby frog that lives in water|A tadpole slowly grows legs.
+gill|n.|鰓|🐠|a body part that lets fish breathe underwater|Fish breathe through their gills.
+completely|adv.|完全地|💯|totally|The cake was completely gone.
+hibernate|v.|冬眠|🐻|to sleep through the winter|Bears hibernate in caves.
+herbivore|n.|草食性|🐰|an animal that eats only plants|A rabbit is a herbivore.
+carnivore|n.|肉食性|🐯|an animal that eats meat|A tiger is a carnivore.
+salamanders|n.|蠑螈|🦎|small animals that look like lizards but have wet skin|Salamanders live near streams.
+croak|v.|發出格格的叫聲|🗣️|to make a deep, rough sound like a frog|Frogs croak at night.
+`},
+{n:8, list:`
+electronic devices|n.|電子裝置|📱|machines like phones and tablets|Please turn off all electronic devices.
+technology|n.|科技|💻|using science to make useful things|Technology helps us talk to people far away.
+critics|n.|評論家|📝|people who give opinions about books, movies, or art|The critics loved the new movie.
+media|n.|媒體|📺|TV, newspapers, and the internet|The news spread quickly through the media.
+switch|v.|轉換|🔁|to change from one thing to another|Let's switch seats.
+report|n.|報導|📰|a story about news or facts|I read a report about the storm.
+disadvantages|n.|壞處|👎|things that make a situation worse|Living far from school has some disadvantages.
+moderate|adj.|中等的|🌡️|not too much and not too little|Do moderate exercise every day.
+claim|v.|聲稱；主張|🗣️|to say something is true|He claims he saw a ghost.
+issue|n.|爭議|💬|a problem people argue about|Pollution is an important issue.
+atrium|n.|心房|❤️|an upper chamber of the heart|Blood enters the heart through the atrium.
+ventricle|n.|心室|🫀|a lower chamber of the heart that pumps blood out|The ventricle pumps blood to the body.
+alveoli|n.|肺泡|🫁|tiny air sacs in the lungs|Oxygen passes into the blood in the alveoli.
+bronchus|n.|支氣管|🌬️|a tube that carries air into a lung|Air travels down each bronchus to the lungs.
+nervous system|n.|神經系統|🧠|the brain and nerves that control the body|The nervous system sends messages around the body.
+endocrine system|n.|內分泌系統|⚗️|the glands that make hormones|The endocrine system helps you grow.
+hormones|n.|荷爾蒙|🧪|chemicals that tell the body what to do|Hormones help children grow taller.
+adrenaline|n.|腎上腺素|⚡|a hormone that makes you ready to act fast|Adrenaline made my heart beat fast.
+spinal cord|n.|脊髓|🦴|nerves inside the backbone|The spinal cord connects the brain to the body.
+glands|n.|腺體|💧|body parts that make special liquids|Sweat comes from glands in your skin.
+reptile|n.|爬蟲類|🐢|a cold-blooded animal with scales|A turtle is a reptile.
+scale|n.|鱗狀物|🐟|a small hard plate on a fish or reptile|Each scale on the snake shines.
+predator|n.|掠食者|🐊|an animal that hunts others|The crocodile is a dangerous predator.
+python|n.|巨蟒|🐍|a very large snake that squeezes its prey|The python wrapped around the tree.
+Nile crocodile|n.|尼羅鱷|🐊|a large crocodile that lives in Africa|The Nile crocodile waited in the river.
+sloughing|n.|蛻皮|🐍|shedding old skin|Snakes grow by sloughing their skin.
+escape|v.|逃脫；逃跑|🏃|to get away|The bird escaped from its cage.
+camouflage|n.|偽裝術|🦎|colors or patterns that help an animal hide|The lizard's camouflage makes it hard to see.
+chameleon|n.|變色龍|🌈|a lizard that can change color|A chameleon changes color to hide.
+leaf-tailed gecko|n.|角葉尾壁虎|🍂|a gecko with a tail shaped like a leaf|The leaf-tailed gecko looks like a dead leaf.
+`},
+{n:9, list:`
+circumstances|n.|情況|🌦️|the facts or conditions around an event|Under these circumstances, we should stay home.
+consults|v.|商議|🩺|asks someone for advice or information|Mom consults the doctor when I am sick.
+consideration|n.|考慮|🤔|careful thought before deciding|After much consideration, we chose the blue one.
+presence|n.|面前|👥|being in the same place as someone|Don't use bad words in the presence of the teacher.
+destiny|n.|命運|🌠|what will happen to someone in the future|She believes it is her destiny to be a doctor.
+expectation|n.|期待|🎁|a feeling that something will happen|My expectation was that the test would be easy.
+unsure|adj.|沒把握的|🤷|not certain|I'm unsure which way to go.
+reveal|v.|揭示|🎭|to show something that was hidden|The magician revealed the card.
+librarian|n.|圖書館員|📚|a person who works in a library|The librarian helped me find a book.
+packing|n.|打包行李|🧳|putting things into a bag for a trip|I finished packing for the trip.
+metamorphosis|n.|變態|🦋|a big change in body shape as an animal grows|A tadpole becomes a frog through metamorphosis.
+larva|n.|（完全變態）幼蟲|🐛|a young insect that looks like a worm|A maggot is the larva of a fly.
+pupa|n.|蛹|🫘|the stage when an insect changes inside a case|The pupa hangs quietly on a branch.
+nymph|n.|（不完全變態）幼蟲|🦗|a young insect that looks like a small adult|A dragonfly nymph lives in water.
+case|n.|殼|🐚|a hard cover that protects something|The pupa is inside a hard case.
+grasshopper|n.|蚱蜢|🦗|a jumping insect with long back legs|The grasshopper jumped across the grass.
+shed|v.|蛻（殼）|🐍|to let an old skin or shell fall off|Insects shed their exoskeleton as they grow.
+termites|n.|白蟻|🐜|small insects that eat wood|Termites damaged the old house.
+incomplete metamorphosis|n.|不完全變態|🪳|growing from egg to nymph to adult|Cockroaches go through incomplete metamorphosis.
+bedbug|n.|臭蟲|🛏️|a small insect that bites people in bed|Nobody wants bedbugs in their hotel room.
+chick|n.|小鳥／小雞|🐥|a baby bird|The chick is fluffy and yellow.
+feather|n.|羽毛|🪶|one of the soft parts covering a bird|I found a white feather on the ground.
+courtship|n.|（鳥類）求愛|💃|how animals attract a partner|Birds sing and dance during courtship.
+frigate bird|n.|軍艦鳥|🐦|a sea bird with a big red throat pouch|The male frigate bird puffs up its red throat.
+booby|n.|鰹鳥|🦶|a sea bird with bright blue or red feet|The booby shows off its blue feet.
+songbird|n.|鳴鳥|🎶|a bird that sings|A songbird sang outside my window.
+bower bird|n.|亭鳥；園丁鳥|🪺|a bird that decorates a special place to attract a mate|The bower bird collects blue things.
+speckled|adj.|有斑紋的|🥚|covered with small spots|The bird laid speckled eggs.
+camouflage|n.|偽裝|🍃|colors that help an animal hide|The moth's camouflage matches the tree bark.
+migrate|v.|遷移|🕊️|to move to another place when the season changes|Many birds migrate south for the winter.
+`},
+{n:10, list:`
+sources|n.|消息來源|📰|places where information comes from|Use good sources for your report.
+raise|v.|募集|🙌|to collect money for a purpose|Our class raised money for the animal shelter.
+charity|n.|慈善|🤝|helping people who need it|She gives toys to charity every year.
+twirled|v.|旋轉|💃|turned around quickly|The dancer twirled on the stage.
+clutched|v.|抓住|✊|held something tightly|The boy clutched his mother's hand.
+quest|n.|尋找|🗺️|a long search for something|The knight went on a quest for treasure.
+set out|v.|出發|🚶|to start a trip|We set out early in the morning.
+jam|v.|塞進|📦|to push something into a tight space|Don't jam too many books into your bag.
+slits|n.|裂縫|✂️|long, narrow cuts or openings|Light came in through the slits in the curtain.
+puzzled|adj.|困惑的|😕|confused|I was puzzled by the hard question.
+sexual reproduction|n.|有性生殖|🧬|making babies with a male and a female parent|Most animals use sexual reproduction.
+fertilization|n.|受精作用|🌼|when a male cell and a female cell join|Fertilization happens before an egg can grow.
+external fertilization|n.|體外受精|🐟|fertilization that happens outside the body|Many fish use external fertilization.
+internal fertilization|n.|體內受精|🐘|fertilization that happens inside the body|Mammals use internal fertilization.
+salmon|n.|鮭魚|🍣|a pink fish that swims up rivers to lay eggs|Salmon swim back to the river where they were born.
+egg|n.|卵|🥚|a round object from which a baby animal hatches|The hen laid an egg.
+sperm|n.|精子|🔬|the male cell used to make a baby|A sperm joins an egg during fertilization.
+fertilized eggs|n.|受精卵|🐣|eggs that can grow into babies|The fish guarded its fertilized eggs.
+embryo|n.|胚胎|🌱|a baby animal or plant in its earliest stage|The embryo grows inside the egg.
+yolk|n.|卵黃|🍳|the yellow part of an egg|The yolk gives food to the growing chick.
+prevent|v.|防止；阻止|🚫|to stop something from happening|Wash your hands to prevent getting sick.
+leopard|n.|豹|🐆|a big wild cat with spots|The leopard rested in a tree.
+placenta|n.|胎盤|🤰|the organ that feeds a baby growing inside its mother|The placenta gives the baby food and oxygen.
+gestation|n.|懷孕期|📅|the time a baby grows inside its mother|An elephant's gestation lasts almost two years.
+marsupial|n.|有袋動物|🦘|a mammal that carries its baby in a pouch|The koala is a marsupial.
+pouch|n.|育兒袋；肚囊|👝|a pocket of skin on an animal's belly|The joey climbed into the pouch.
+continue|v.|繼續；接續|▶️|to keep doing something|Please continue reading.
+centimeter|n.|公分|📏|a small unit for measuring length|My pencil is 15 centimeters long.
+anteater|n.|食蟻獸|🐜|an animal with a long nose that eats ants|An anteater uses its long tongue to catch ants.
+habitat|n.|棲息地|🏞️|the natural home of a plant or animal|The forest is the habitat of many birds.
+`},
+{n:11, list:`
+pursuit|n.|追|🏃|the act of chasing something|The dog ran in pursuit of the ball.
+assuring|v.|使…放心|🤗|telling someone not to worry|Mom hugged me, assuring me it was okay.
+gratitude|n.|感激|🙏|a feeling of being thankful|I wrote a card to show my gratitude.
+outcome|n.|結果|🏁|the result of something|We were happy with the outcome of the game.
+guidance|n.|引導|🧭|help and advice|Thanks to the teacher's guidance, I improved.
+detected|v.|察覺|📡|noticed or found something|The dog detected a strange smell.
+previous|adj.|先前的|⏮️|coming before|My previous school was in Taipei.
+emerging|v.|出現|🌅|coming out into view|The sun is emerging from behind the clouds.
+sensed|v.|感覺到|👃|felt or noticed without being told|She sensed that her friend was sad.
+noticed|v.|注意到|👀|saw or became aware of something|I noticed a bird on the window.
+water cycle|n.|水循環|💧|how water moves between the earth and the sky|Rain is part of the water cycle.
+carbon cycle|n.|碳循環|♻️|how carbon moves between living things, air, and land|Plants are an important part of the carbon cycle.
+watershed|n.|集水區|🏔️|an area of land where water drains into one river|Rain in the mountains flows into the watershed.
+precipitation|n.|降雨|🌧️|rain, snow, or hail that falls from the sky|There was a lot of precipitation this week.
+condensation|n.|凝結|🥛|when water vapor turns into water drops|Condensation formed on the cold glass.
+runoff|n.|徑流|🌊|rain water that flows over the ground|Runoff carried the mud into the river.
+transpiration|n.|蒸散|🌿|when plants give off water through their leaves|Transpiration adds water to the air.
+combustion|n.|燃燒|🔥|the process of burning|Combustion of gas makes heat.
+nitrogen cycle|n.|氮循環|🌱|how nitrogen moves through soil, air, and living things|Bacteria help the nitrogen cycle.
+compost|n.|堆肥|🍂|rotten plants and food used to feed soil|We put the compost in our garden.
+flint|n.|打火石|🪨|a hard stone that makes sparks|Early people used flint to start fires.
+clay|n.|黏土；泥土|🏺|soft earth that gets hard when heated|We made bowls out of clay.
+adobe|n.|泥磚|🧱|a brick made of mud and straw dried in the sun|The old house is made of adobe.
+pottery|n.|陶器|🫖|pots and dishes made from clay|Grandma collects pottery.
+smelting|n.|冶煉；熔煉|♨️|heating rock to get metal out of it|Smelting turns ore into metal.
+bronze|n.|青銅器|🥉|a metal made of copper and tin|The statue is made of bronze.
+weapon|n.|武器；兵器|🗡️|a tool used to fight or hunt|A spear is an old weapon.
+iron|n.|鐵；鐵器|⚙️|a strong gray metal|The gate is made of iron.
+waterproof|adj.|防水的|☔|does not let water in|My watch is waterproof.
+pyramid|n.|金字塔|🔺|a stone building with a square base and pointed top|The pyramids of Egypt are very old.
+`},
+{n:12, list:`
+impossible|adj.|不可能的|🚫|cannot be done or cannot happen|It is impossible to lick your own elbow.
+announced|v.|宣布|📢|said something publicly|The principal announced a holiday.
+brocade|n.|錦緞|🧣|a rich cloth with raised gold or silver designs|The queen's dress was made of brocade.
+magnificent|adj.|華麗的|👑|very beautiful and impressive|The palace was magnificent.
+bearded|adj.|有鬍鬚的|🧔|having a beard|A bearded man sold us apples.
+shiver|v.|發抖|🥶|to shake because you are cold or scared|I began to shiver in the snow.
+mounted|v.|騎上|🏇|got on a horse or bike|The knight mounted his horse.
+flames|n.|火焰|🔥|the bright moving parts of a fire|The flames danced in the fireplace.
+grasping|v.|握緊|✊|holding something tightly|The baby was grasping my finger.
+reins|n.|韁繩|🐎|straps used to control a horse|Hold the reins to steer the horse.
+biome|n.|生物群落|🌍|a large area with its own climate, plants, and animals|The desert is a dry biome.
+tundra|n.|凍原|❄️|a cold, flat land with no trees|The ground in the tundra stays frozen.
+caribou|n.|北美馴鹿|🦌|a large deer that lives in cold places|Caribou travel across the tundra.
+deciduous forest|n.|落葉林|🍁|a forest of trees that lose their leaves in fall|The deciduous forest turns red and orange in fall.
+temperate rain forest|n.|溫帶雨林|🌲|a cool, wet forest with tall trees|Moss grows everywhere in the temperate rain forest.
+cactus|n.|仙人掌|🌵|a desert plant with spines|A cactus can store water.
+mosses|n.|苔蘚|🟩|small soft green plants that grow on rocks and trees|Mosses grow in shady, wet places.
+lichens|n.|地衣|🪨|flat, crusty living things that grow on rocks|Lichens grow on rocks in the tundra.
+shrubs|n.|灌木|🌳|small, bushy plants|We planted shrubs around the house.
+conifers|n.|針葉樹|🎄|trees with needles and cones|Pine trees are conifers.
+ore|n.|礦石；礦砂|⛏️|rock that has metal in it|Miners dug iron ore from the mountain.
+carbon|n.|碳|⚫|a chemical found in all living things|Coal is mostly carbon.
+limestone|n.|石灰石|🏛️|a white or gray rock used for building|The cave is made of limestone.
+centigrade|n.|攝氏度|🌡️|a temperature scale where water freezes at 0 degrees|Water boils at 100 degrees centigrade.
+gems|n.|寶石|💎|beautiful, valuable stones|The crown was covered in gems.
+steel|n.|鋼|🏗️|a very strong metal made from iron|The bridge is made of steel.
+skyscraper|n.|摩天大樓|🏙️|a very tall building|Taipei 101 is a famous skyscraper.
+aluminum|n.|鋁|🥫|a light, silver metal|Soda cans are made of aluminum.
+copper|n.|銅|🟠|a reddish-brown metal|Electric wires are often made of copper.
+Statue of Liberty|n.|自由女神像|🗽|a huge statue in New York|We saw the Statue of Liberty from the boat.
+`},
+{n:13, list:`
+appreciation|n.|欣賞|👏|understanding how good or valuable something is|She has a deep appreciation for music.
+blurted|v.|脫口說出|😮|said something suddenly without thinking|He blurted out the answer.
+complimenting|v.|讚美|👍|saying something nice about someone|The teacher was complimenting my drawing.
+contradicted|v.|反駁|🙅|said the opposite of what someone said|My brother contradicted everything I said.
+critical|adj.|愛挑剔的|🧐|quick to find fault|Don't be so critical of your friends.
+congratulate|v.|祝賀|🎉|to tell someone you are happy about their success|Let's congratulate her on winning.
+misunderstanding|n.|誤解|❓|when someone gets the wrong idea|There was a misunderstanding about the time.
+cultural|adj.|文化的|🏮|about the customs and arts of a group of people|Lunar New Year is a big cultural event.
+receive|v.|收到|📬|to get something|I receive a letter from Grandpa every month.
+certain|adj.|確信的|✅|completely sure|I am certain I locked the door.
+taiga|n.|針葉林帶|🌲|a cold forest of conifer trees in the north|Many wolves live in the taiga.
+wolverine|n.|狼獾|🐾|a strong, fierce animal that lives in cold forests|The wolverine hunted in the snow.
+tropical rain forest|n.|熱帶雨林|🌴|a hot, wet forest near the equator|Monkeys live in the tropical rain forest.
+equator|n.|赤道|🌐|an imaginary line around the middle of the Earth|It is hot near the equator.
+forest floor|n.|地面層|🍄|the ground at the bottom of a forest|Mushrooms grow on the forest floor.
+understory|n.|灌木層|🌿|the layer of plants under the tall trees|Small trees grow in the understory.
+canopy|n.|樹冠層|🌳|the top layer of leaves in a forest|Many birds live in the canopy.
+emergent layer|n.|露生層|🦅|the very tallest trees above the canopy|Eagles nest in the emergent layer.
+prairie|n.|北美草原|🌾|a large, flat land covered with grass|Bison once roamed the prairie.
+bison|n.|北美野牛|🦬|a large wild animal with a hump|A herd of bison crossed the field.
+grain|n.|結晶|🧂|a tiny hard piece of something|A grain of sand got in my shoe.
+silica|n.|矽土；二氧化矽|⏳|a mineral found in sand, used to make glass|Glass is made from silica.
+furnace|n.|火爐；熔爐|🔥|a very hot oven used to melt or heat things|The glass is melted in a furnace.
+metal tube|n.|金屬管子|🔩|a long, hollow piece of metal|Water flows through a metal tube.
+fiberglass|n.|玻璃纖維|🛶|a material made of very thin glass threads|The boat is made of fiberglass.
+insulating|adj.|絕緣的|🧤|stopping heat or electricity from passing through|Wires have an insulating cover.
+cement|n.|水泥|🧱|a gray powder that becomes hard when mixed with water|The workers mixed cement for the wall.
+concrete|n.|混凝土|🚧|a hard building material made from cement, sand, and stones|The sidewalk is made of concrete.
+dome|n.|圓屋頂|🕌|a round roof|The building has a big white dome.
+reinforced concrete|n.|鋼筋混凝土|🏢|concrete with steel bars inside to make it stronger|Tall buildings are made of reinforced concrete.
+`},
+{n:14, list:`
+chance|n.|機會|🎲|a time when you can do something|I finally got a chance to ride a horse.|chance
+mood|n.|心情|😊|the way you feel at a certain time|Sunny days always put me in a good mood.|mood
+unusual|adj.|不尋常的|🦄|not normal or common|It is unusual to see snow in Hsinchu.|un·u·su·al
+opposite|adj.|相反的|↔️|completely different|The two boys walked in opposite directions.|op·po·site
+faraway|adj.|遙遠的|🏝️|very far from here|She dreams of visiting a faraway island.|far·a·way
+took off|v.|起飛|✈️|left the ground and began to fly (past of take off)|Our plane took off at nine o'clock.|took off
+surrounded|v.|圍繞|🏰|was all around something|The old castle was surrounded by water.|sur·round·ed
+gloomy|adj.|憂鬱的|🌧️|sad, or dark and not bright|The rainy weekend made everyone feel gloomy.|gloom·y
+multilingual|adj.|使用多種語言的|🗣️|able to speak many languages|My multilingual cousin speaks Chinese, English, and Japanese.|mul·ti·lin·gual
+rivals|n.|對手|🥊|people or teams who try to beat each other|The two basketball teams are big rivals.|ri·vals
+plankton|n.|浮游生物|🦠|very small living things that float in water|Some huge whales eat tiny plankton.|plank·ton
+nekton|n.|游行動物|🐟|sea animals that can swim on their own|Fish, squid, and dolphins are nekton.|nek·ton
+benthos|n.|底生生物|🦀|living things on the bottom of the sea or a lake|Crabs and sea stars are part of the benthos.|ben·thos
+burrow|v.|住地洞裡|🐇|to dig a hole in the ground to live in|Rabbits burrow under the ground to stay safe.|bur·row
+biotic|adj.|生物的|🌿|about living things|Plants and frogs are biotic parts of a pond.|bi·ot·ic
+abiotic|adj.|非生物的|🪨|about things that are not alive|Water, rocks, and sunlight are abiotic things.|a·bi·ot·ic
+brook|n.|小溪|🏞️|a small stream of water|We cooled our feet in the brook.|brook
+mussel|n.|淡菜|🦪|a small sea animal with a dark shell|Dad ordered a big bowl of mussels.|mus·sel
+minnow|n.|鯉科小魚|🐠|a very small fish that lives in fresh water|We saw many minnows swimming in the brook.|min·now
+wetland|n.|濕地|🦆|land that is wet and soft, like a marsh|Many birds find food in the wetland.|wet·land
+cotton|n.|棉花|☁️|soft white fibers from a plant, used to make cloth|My T-shirt is made of cotton.|cot·ton
+fiber|n.|纖維|🧵|a long, thin thread|Each cotton fiber is very thin.|fi·ber
+fabric|n.|布料；織品|🧶|cloth used to make clothes and other things|Mom bought colorful fabric to make a bag.|fab·ric
+dye|n.|染料|🎨|something used to change the color of cloth or hair|We used blue dye to color our shirts.|dye
+shearing|n.|剪羊毛|🐑|cutting the wool off a sheep|Shearing does not hurt the sheep.|shear·ing
+llama|n.|美洲駝|🦙|a large animal from South America with soft wool|The llama has long legs and a long neck.|lla·ma
+pulp|n.|紙漿|📄|a soft, wet mix of wood used to make paper|Paper is made from wood pulp.|pulp
+pearl|n.|珍珠|⚪|a small, round, shiny gem made inside a shell|Grandma has a necklace with white pearls.|pearl
+rubber|n.|橡膠|🎈|a soft material that can stretch and bounce|Bike tires are made of rubber.|rub·ber
+synthetic|adj.|合成的；人造的|🧪|made by people, not found in nature|My raincoat is made of synthetic fabric.|syn·thet·ic
+`},
+{n:15, list:`
+devise|v.|設計；策劃|💡|to think of and plan something new|We devised a plan to clean the park.
+shortage|n.|不足|📉|not enough of something|There is a water shortage this summer.
+fashioned|v.|製作|✂️|made or shaped something|She fashioned a hat out of paper.
+tormentors|n.|讓人苦惱的東西|😖|people or things that cause pain or trouble|The mosquitoes were my tormentors all night.
+resourceful|adj.|足智多謀的|🧠|good at finding clever ways to solve problems|The resourceful boy fixed the toy with tape.
+civilization|n.|文明|🏛️|a society with its own culture, laws, and cities|Ancient Egypt was a great civilization.
+complex|adj.|複雜的|🧩|having many parts; hard to understand|This puzzle is very complex.
+cultivate|v.|培養|🌱|to grow plants or develop something|Farmers cultivate rice in the fields.
+tease|v.|取笑|😜|to make fun of someone|It's not nice to tease your sister.
+scribbles|v.|潦草地寫|✍️|writes or draws quickly and messily|My little sister scribbles on paper.
+estuary|n.|河口|🏞️|where a river meets the sea|Many birds feed in the estuary.
+intertidal zone|n.|潮間帶|🦀|the shore area covered by water at high tide|We found crabs in the intertidal zone.
+neritic zone|n.|淺海帶|🐠|the shallow ocean near the coast|Coral reefs are in the neritic zone.
+bathyal zone|n.|半深海帶|🦑|the deep, dark ocean along the slope of the sea floor|Giant squid may live in the bathyal zone.
+abyssal zone|n.|深海帶|🌑|the very deep, cold ocean floor|No sunlight reaches the abyssal zone.
+tube worm|n.|管蟲|🪱|a worm that lives inside a tube on the sea floor|Tube worms live near hot vents in the deep sea.
+tide|n.|潮水|🌊|the rise and fall of the sea|The tide is coming in.
+marsh|n.|沼澤|🦆|wet, soft land with tall grass|Frogs live in the marsh.
+crustacean|n.|甲殼綱動物|🦐|an animal with a hard shell, like a crab or shrimp|A shrimp is a crustacean.
+heron|n.|蒼鷺|🐦|a tall bird with long legs that wades in water|A heron stood still in the river.
+refinery|n.|精煉廠|🏭|a factory that cleans oil or sugar|Oil is sent to a refinery.
+petrochemical|n.|石油化學製品|🛢️|a chemical made from oil or gas|Plastic is made from petrochemicals.
+fertilizer|n.|肥料|🌾|something added to soil to help plants grow|Farmers use fertilizer on their crops.
+detergent|n.|洗潔劑|🧼|soap used for cleaning|Put detergent in the washing machine.
+mold|n.|模子|🧁|a container used to give something a shape|Pour the jelly into a star mold.
+polythene|n.|聚乙烯|🛍️|a light plastic used for bags|This bag is made of polythene.
+decompose|v.|分解；腐爛|🍂|to rot and break down slowly|Leaves decompose on the forest floor.
+nylon|n.|尼龍|🧦|a strong, man-made material|My backpack is made of nylon.
+parachute|n.|降落傘|🪂|a large cloth that helps people fall slowly|The parachute opened in the sky.
+acrylic|n.|壓克力|🖌️|a hard, clear plastic or a kind of paint|The sign is made of acrylic.
+`},
+{n:16, list:`
+declared|v.|宣告|📜|said something officially|The king declared a holiday.
+sprang|v.|飛快地行動|🐇|jumped or moved quickly|The cat sprang onto the table.
+frowned|v.|皺眉|😠|made an unhappy face|Mom frowned at the messy room.
+crackle|v.|發爆裂聲|🔥|to make small, sharp popping sounds|The fire began to crackle.
+exclaimed|v.|驚叫|😲|said something loudly with surprise|"Look!" she exclaimed.
+confused|adj.|困惑的|😵‍💫|not able to understand|I was confused by the directions.
+cluster|n.|團；束|🍇|a group of things close together|A cluster of grapes hung from the vine.
+gigantic|adj.|巨大的|🦕|very, very big|A gigantic wave hit the beach.
+tripped|v.|絆倒|🤕|hit your foot on something and almost fell|I tripped over a rock.
+normal|adj.|正常的|🙂|usual; ordinary|Today was a normal school day.
+volcano|n.|火山|🌋|a mountain that can blow out hot melted rock|The volcano erupted last year.
+the Ring of Fire|n.|太平洋火山帶|⭕|a ring of volcanoes around the Pacific Ocean|Japan and Taiwan are on the Ring of Fire.
+eruption|n.|噴發|💥|when a volcano blows out lava and ash|The eruption sent ash into the sky.
+lava|n.|熔岩|🔥|hot melted rock from a volcano|Red lava flowed down the mountain.
+vent|n.|火山口|🕳️|an opening where lava and gas come out|Smoke came out of the vent.
+dormant|adj.|休眠的|😴|not active now but may become active again|The volcano has been dormant for 100 years.
+shield volcano|n.|盾狀火山|🛡️|a wide volcano with gentle slopes|Hawaii has many shield volcanoes.
+cinder-cone|n.|火山渣錐|🔺|a small, steep volcano made of rock bits|A cinder-cone volcano is shaped like a cone.
+composite volcano|n.|複合火山|🗻|a tall volcano made of layers of lava and ash|Mount Fuji is a composite volcano.
+hot spot|n.|熱點|🔴|a place where hot rock rises from deep inside the Earth|The Hawaiian islands formed over a hot spot.
+microchip|n.|微晶片|💾|a tiny part that makes computers work|Every phone has a microchip inside.
+silica|n.|矽土|⏳|a mineral found in sand|Sand is mostly silica.
+electrical|adj.|電的|⚡|using or about electricity|Don't touch the electrical wires.
+fiber-optic cable|n.|光纖纜線|🔌|a cable that sends information using light|Fast internet uses fiber-optic cable.
+liquid crystals|n.|液晶|📺|special materials used in TV and phone screens|The screen uses liquid crystals.
+property|n.|特性；屬性|🏷️|a quality that something has|Being hard is a property of diamond.
+composite|adj.|合成的|🧱|made of different parts|The table is made of composite wood.
+weave|v.|織入；編入|🧶|to cross threads over and under to make cloth|She can weave a basket.
+silica aerogel|n.|矽膠|☁️|a very light material made from silica|Silica aerogel is one of the lightest solids.
+recycle|v.|再利用|♻️|to use something again|We recycle bottles and paper.
+`},
+{n:17, list:`
+mimic|v.|模仿|🦜|to copy how someone talks or acts|Parrots can mimic human voices.
+collaborate|v.|合作|🤝|to work together|We collaborate on our science project.
+techniques|n.|技術|🛠️|special ways of doing something|The coach taught us new swimming techniques.
+function|n.|職務|⚙️|the job or purpose of something|The function of the heart is to pump blood.
+dedicated|adj.|奉獻|💖|working hard because you care|She is a dedicated teacher.
+artificial|adj.|人造的|🤖|made by people, not natural|These flowers are artificial.
+obstacle|n.|障礙|🚧|something in the way|A fallen tree was an obstacle on the road.
+flexible|adj.|可彎曲的|🤸|able to bend easily|Gymnasts are very flexible.
+antonym|n.|反義字|🔄|a word that means the opposite|"Hot" is an antonym of "cold."
+fake|adj.|假的|🎭|not real|That is a fake diamond.
+earthquake|n.|地震|🌐|a sudden shaking of the ground|The earthquake woke me up at night.
+epicenter|n.|震央|📍|the place on the surface right above where an earthquake starts|The epicenter was near the coast.
+fault|n.|斷層|🪨|a crack in the Earth's crust|Earthquakes often happen along a fault.
+focus|n.|震源|🎯|the place underground where an earthquake starts|The focus was 10 kilometers deep.
+seismometer|n.|地震儀|📈|a machine that measures earthquakes|The seismometer recorded the shaking.
+detect|v.|偵測|🔎|to find or notice|Dogs can detect smells we cannot.
+primary waves|n.|主波（地震縱波）|➡️|the fastest earthquake waves|Primary waves arrive first.
+secondary waves|n.|次波（地震橫波）|〰️|earthquake waves that move side to side|Secondary waves arrive after primary waves.
+surface waves|n.|表面波|🌊|earthquake waves that travel along the ground|Surface waves cause the most damage.
+plate boundaries|n.|板塊邊界|🧩|places where pieces of the Earth's crust meet|Many volcanoes form at plate boundaries.
+geologist|n.|地質學家|👷|a scientist who studies rocks and the Earth|The geologist studied the rocks on the beach.
+measure|v.|測量|📏|to find the size or amount of something|Let's measure how tall you are.
+drill|n.|鑽機|🔩|a tool for making holes|Dad used a drill to make a hole in the wall.
+oil well|n.|油井|🛢️|a deep hole dug to get oil|Workers dug an oil well in the desert.
+pump|v.|用…抽（水）|⛽|to move liquid or air with a machine|We pump water from the well.
+oil platform|n.|石油平台|🏗️|a large structure in the sea for getting oil|The oil platform stands in the middle of the sea.
+coal|n.|煤|⚫|a black rock that is burned for energy|Coal is burned to make electricity.
+opencast mines|n.|露天挖掘的礦|⛏️|mines where people dig from the surface|Opencast mines leave big holes in the land.
+explosive|n.|爆炸物|💥|something that can blow up|Workers use explosives to break rocks.
+evaporate|v.|蒸發；揮發|♨️|to turn from liquid into gas|Water evaporates in the hot sun.
+`},
+{n:18, list:`
+rig|n.|鑽井架|🏗️|a tall structure used to drill for oil|The oil rig worked day and night.
+massive|adj.|大規模的|🐘|very large|A massive rock blocked the road.
+disaster|n.|災難|🌪️|a sudden event that causes great damage|The flood was a terrible disaster.
+leak|v.|漏|💧|to let liquid or gas escape through a hole|The old pipe began to leak.
+pose|v.|造成|⚠️|to cause a problem or danger|Strong winds pose a danger to boats.
+tracked|v.|追蹤|🐾|followed the path of something|Scientists tracked the storm.
+pool skimmer|n.|漏杓（撇取浮物的器具）|🏊|a net used to remove leaves from a pool|Dad cleaned the pool with a pool skimmer.
+mission|n.|任務|🚀|an important job|The astronauts finished their mission.
+valuable|adj.|有價值的|💎|very useful or worth a lot|This old coin is valuable.
+expert|n.|專家|🎓|a person who knows a lot about something|My uncle is a computer expert.
+magnitude|n.|震級|📊|how strong an earthquake is|The earthquake had a magnitude of 6.
+Richter scale|n.|芮氏地震度表|📏|a scale that measures the strength of earthquakes|The quake measured 5.5 on the Richter scale.
+Mercalli scale|n.|麥卡利地震度表|🏚️|a scale that measures how much shaking people feel|The Mercalli scale is based on damage.
+decimals|n.|小數|🔢|numbers with a point, like 3.5|We learned to add decimals in math.
+tsunami|n.|海嘯|🌊|a huge ocean wave caused by an earthquake|A tsunami hit the coast.
+bulge|n.|凸起|🎒|a part that sticks out|There is a bulge in my backpack.
+shift|v.|移動|↔️|to move a little|The ground can shift during an earthquake.
+rubber|n.|橡膠|🎈|a soft material that can stretch|The ball is made of rubber.
+steel|n.|鋼|🔧|a very strong metal|The building has a steel frame.
+cushion|v.|緩衝|🛋️|to make a hit softer|The mat will cushion your fall.
+invent|v.|發明|💡|to make something new for the first time|Who invented the telephone?
+atom|n.|原子|⚛️|the tiniest part of a substance|Everything is made of atoms.
+nanomaterial|n.|奈米材料|🔬|a material made of extremely tiny parts|Scientists are testing a new nanomaterial.
+nanobot|n.|奈米機器人|🤖|a robot so tiny you can't see it|One day nanobots may fix our cells.
+advert|n.|廣告；宣傳|📺|an advertisement|I saw an advert for a new toy.
+petrochemical|n.|石油化學製品|🛢️|a chemical made from oil|Many plastics come from petrochemicals.
+properties|n.|特性|🏷️|qualities of something|Glass and metal have different properties.
+modern|adj.|現代化的|🏙️|new and up to date|We live in a modern apartment.
+repair|v.|修補|🛠️|to fix something|Can you repair my bike?
+fiber-optic|adj.|光纖|💡|using thin glass threads to carry light|Fiber-optic cables are very fast.
+`}
+];
+var MIX = {from:11, to:18};   // 期末混合練習的範圍（週次）
+/* ================================================================ */
+
+var WEEKS = RAW.map(function(r){
+  var words = r.list.trim().split("\n").map(function(line){
+    var f = line.split("|");
+    return {w:f[0].trim(), pos:f[1], zh:f[2], em:f[3], def:f[4], ex:f[5], syl:(f[6]||"").trim(), wk:r.n};
+  });
+  return {id:"W"+r.n, n:r.n, label:"Week "+r.n, words:words};
+});
+(function(){
+  var seen = {}, words = [];
+  WEEKS.forEach(function(wk){
+    if (wk.n < MIX.from || wk.n > MIX.to) return;
+    wk.words.forEach(function(x){ var k = x.w.toLowerCase(); if(!seen[k]){ seen[k]=1; words.push(x); } });
+  });
+  WEEKS.push({id:"MIX", label:"期末混合 W"+MIX.from+"–"+MIX.to, mix:true, words:words});
+})();
+
+var TABS = [
+  {id:"browse", label:"📖 單字卡"},
+  {id:"en",     label:"🇬🇧 英→中"},
+  {id:"zh",     label:"🇹🇼 中→英"},
+  {id:"listen", label:"🎧 聽力"},
+  {id:"spell",  label:"⌨️ 拼字"},
+  {id:"dict",   label:"✍️ 聽寫"}
+];
+
+var store = {
+  get:function(k){try{return JSON.parse(localStorage.getItem("kyle-en-"+k));}catch(e){return null;}},
+  set:function(k,v){try{localStorage.setItem("kyle-en-"+k,JSON.stringify(v));}catch(e){}}
+};
+var $ = function(s){return document.querySelector(s);};
+var esc = function(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});};
+var shuffle = function(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;};
+var norm = function(s){return String(s).trim().toLowerCase().replace(/\s+/g," ");};
+
+var regular = WEEKS.filter(function(w){return !w.mix;});
+var week = WEEKS.find(function(w){return w.id===store.get("week");}) || regular[regular.length-1];
+var tab = "browse", hide = "";
+var slow = !!store.get("slow");
+
+/* ---------- 發音（瀏覽器內建語音） ---------- */
+var voices = [];
+function loadVoices(){
+  if(!window.speechSynthesis) return;
+  voices = speechSynthesis.getVoices().filter(function(v){return /^en[-_]/i.test(v.lang);});
+  var rank = function(v){
+    return (/en[-_]US/i.test(v.lang)?0:1) + (/Samantha|Google US|Aria|Jenny|Natural|Neural|Premium|Enhanced/i.test(v.name)?0:2);
+  };
+  voices.sort(function(a,b){return rank(a)-rank(b);});
+  var sel = $("#voiceSel"), saved = store.get("voice");
+  sel.innerHTML = voices.length ? "" : "<option>（此裝置沒有英文語音）</option>";
+  voices.forEach(function(v){
+    var o=document.createElement("option"); o.value=v.name;
+    o.textContent=v.name.replace(/Microsoft |Google |\(.*?\)/g,"").trim()+" · "+v.lang;
+    if(v.name===saved) o.selected=true;
+    sel.appendChild(o);
+  });
+}
+function speak(text, btn){
+  if(!window.speechSynthesis){alert("這個瀏覽器不支援發音，請改用 Chrome 或 Safari。");return;}
+  speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(text);
+  var v = voices.find(function(x){return x.name===$("#voiceSel").value;});
+  if(v){u.voice=v;u.lang=v.lang;} else u.lang="en-US";
+  u.rate = slow ? 0.6 : 0.9;
+  if(btn){btn.classList.add("sp"); u.onend=u.onerror=function(){btn.classList.remove("sp");};}
+  speechSynthesis.speak(u);
+}
+if(window.speechSynthesis){loadVoices(); speechSynthesis.onvoiceschanged=loadVoices;}
+$("#voiceSel").onchange=function(){store.set("voice",this.value);speak("hello");};
+$("#slowBtn").onclick=function(){slow=!slow;store.set("slow",slow);this.classList.toggle("on",slow);};
+$("#slowBtn").classList.toggle("on",slow);
+
+/* ---------- 版面 ---------- */
+function renderHeader(){
+  $("#title").textContent = week.mix ? "期末混合練習" : week.label + " 單字";
+  $("#sub").textContent = (week.mix ? "Week "+MIX.from+"–"+MIX.to+" · " : "") + "共 " + week.words.length + " 個單字 · 點 🔊 聽發音";
+  document.title = "安親英文單字 · " + (week.mix ? "期末混合" : week.label);
+  var wb=$("#weeks"); wb.innerHTML="";
+  WEEKS.forEach(function(w){
+    var b=document.createElement("button");
+    b.className="pill"+(w.mix?" mix":"")+(w===week?" on":"");
+    b.textContent = w.mix ? "📝 "+w.label : "W"+w.n;
+    b.title = w.label;
+    b.onclick=function(){week=w;store.set("week",w.id);renderAll();};
+    wb.appendChild(b);
+  });
+  var tb=$("#tabs"); tb.innerHTML="";
+  TABS.forEach(function(t){
+    var b=document.createElement("button"); b.className="tab"+(t.id===tab?" on":""); b.textContent=t.label;
+    b.onclick=function(){tab=t.id;renderAll();}; tb.appendChild(b);
+  });
+}
+function hl(ex,w){
+  var first = w.split(/[ -]/)[0];
+  var base = first.replace(/(ies|es|ed|s|ing|y)$/,"");
+  if (base.length < 3) base = first;
+  var re = new RegExp("\\b("+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"|"+base.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\w*)\\b","i");
+  return esc(ex).replace(re,"<b>$1</b>");
+}
+function renderBrowse(){
+  var v=$("#view");
+  v.innerHTML='<div class="tools">'+
+    '<button class="pill'+(hide==="zh"?" on":"")+'" data-h="zh">🙈 遮中文</button>'+
+    '<button class="pill'+(hide==="en"?" on":"")+'" data-h="en">🙈 遮英文</button>'+
+    '<button class="pill" id="shuf">🔀 打亂順序</button></div><div class="grid'+(hide?" hide-"+hide:"")+'" id="grid"></div>';
+  v.querySelectorAll("[data-h]").forEach(function(b){b.onclick=function(){hide = hide===b.dataset.h ? "" : b.dataset.h; renderBrowse();};});
+  var list = week.words;
+  $("#shuf").onclick=function(){list=shuffle(week.words);draw();};
+  function draw(){
+    var g=$("#grid"); g.innerHTML="";
+    list.forEach(function(x){
+      var d=document.createElement("div"); d.className="wc";
+      d.innerHTML=(week.mix?'<span class="wk">W'+x.wk+'</span>':'')+'<div class="em">'+x.em+'</div>'+
+        '<div class="w"><span class="t">'+esc(x.w)+'</span><button class="say">🔊</button>'+
+        (x.syl && x.syl!==x.w?'<span class="syl">'+esc(x.syl)+'</span>':'')+'</div>'+
+        '<div class="zh"><span class="pos">'+x.pos+'</span>'+esc(x.zh)+'</div>'+
+        '<div class="def">'+esc(x.def)+'</div>'+
+        '<div class="ex">'+hl(x.ex,x.w)+' <button class="say small">🔊</button></div>';
+      var b=d.querySelectorAll(".say");
+      b[0].onclick=function(){speak(x.w,b[0]);};
+      b[1].onclick=function(){speak(x.ex,b[1]);};
+      g.appendChild(d);
+    });
+  }
+  draw();
+}
+
+/* ---------- 測驗 ---------- */
+function runQuiz(kind, count, list){
+  var v=$("#view"), pool=week.words;
+  if (!list && week.mix && !count){
+    var opts=[20,50].filter(function(n){return n<pool.length;});
+    v.innerHTML='<div class="quiz"><div class="q-em">📝</div><div class="q-main">期末混合練習</div>'+
+      '<div class="q-hint">從 Week '+MIX.from+'–'+MIX.to+' 的 '+pool.length+' 個單字隨機出題，要練幾題？</div>'+
+      '<div class="row" id="cnt"></div></div>';
+    opts.concat([pool.length]).forEach(function(n){
+      var b=document.createElement("button"); b.className="btn main";
+      b.textContent = n===pool.length ? "全部 "+n+" 題" : n+" 題";
+      b.onclick=function(){runQuiz(kind,n);}; $("#cnt").appendChild(b);
+    });
+    return;
+  }
+  var qs = list ? shuffle(list) : shuffle(pool).slice(0, count||pool.length);
+  var i = 0, right = 0, wrong = [];
+  function choices(q){
+    var out=[q], seenZh={}, seenW={};
+    seenZh[q.zh]=1; seenW[norm(q.w)]=1;
+    shuffle(pool).some(function(x){
+      if(seenZh[x.zh]||seenW[norm(x.w)]) return false;
+      seenZh[x.zh]=1; seenW[norm(x.w)]=1; out.push(x);
+      return out.length>=4;
+    });
+    return shuffle(out);
+  }
+  function show(){
+    if(i>=qs.length) return finish();
+    var q=qs[i], typing=(kind==="spell"||kind==="dict"), head;
+    if(kind==="en") head='<div class="q-main">'+esc(q.w)+' <button class="say" id="s1">🔊</button></div><div class="q-hint">選出正確的中文</div>';
+    else if(kind==="zh") head='<div class="q-em">'+q.em+'</div><div class="q-main">'+esc(q.zh)+'</div><div class="q-hint">選出正確的英文</div>';
+    else if(kind==="listen") head='<button class="big-say" id="s1">🔊</button><div class="q-hint">聽聽看，是什麼意思？</div>';
+    else if(kind==="spell") head='<div class="q-em">'+q.em+'</div><div class="q-main">'+esc(q.zh)+'</div><div class="q-hint">'+esc(q.def)+'</div>';
+    else head='<button class="big-say" id="s1">🔊</button><div class="q-hint">聽發音，拼出這個字</div>';
+    v.innerHTML='<div class="quiz"><div class="prog"><span>第 '+(i+1)+' / '+qs.length+' 題'+(week.mix?'　<span class="wk in">W'+q.wk+'</span>':'')+'</span><span>⭐ '+right+'</span></div>'+
+      '<div class="bar"><i style="width:'+(i/qs.length*100)+'%"></i></div>'+head+
+      (typing
+        ? '<input class="inp" id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="在這裡輸入">'+
+          '<div class="row"><button class="btn" id="hint">💡 提示</button><button class="btn main" id="go">確定</button></div>'
+        : '<div class="opts" id="opts"></div>')+
+      '<div class="fb" id="fb"></div><div class="row" id="next"></div></div>';
+    var s1=$("#s1"); if(s1){s1.onclick=function(){speak(q.w,s1);};}
+    if(kind==="listen"||kind==="dict") setTimeout(function(){speak(q.w,s1);},250);
+    if(typing) typeQ(q); else chooseQ(q);
+  }
+  function nextBtn(){
+    $("#next").innerHTML='<button class="btn main" id="nx">'+(i+1<qs.length?"下一題 →":"看成績 🏁")+'</button>';
+    var b=$("#nx"); b.focus(); b.onclick=function(){i++;show();};
+  }
+  function chooseQ(q){
+    var box=$("#opts");
+    choices(q).forEach(function(o){
+      var b=document.createElement("button"); b.className="opt"; b._o=o;
+      b.textContent = (kind==="zh") ? o.w : o.zh;
+      b.onclick=function(){
+        box.querySelectorAll(".opt").forEach(function(x){x.disabled=true; if(x._o===q) x.classList.add("ok");});
+        if(o===q){right++;$("#fb").innerHTML='<span class="good">答對了！🎉</span>';}
+        else{ b.classList.add("no"); wrong.push(q); $("#fb").innerHTML='<span class="bad">再記一下 💪</span> '+esc(q.w)+' = '+esc(q.zh); }
+        if(kind!=="en"&&kind!=="listen") speak(q.w);
+        nextBtn();
+      };
+      box.appendChild(b);
+    });
+  }
+  function typeQ(q){
+    var inp=$("#inp"), tries=0, hints=0; inp.focus();
+    var pattern = q.w.replace(/[a-z]/gi,"_");
+    var ok = function(t){
+      if(norm(t)===norm(q.w)) return true;
+      return kind==="spell" && pool.some(function(x){return x.zh===q.zh && norm(x.w)===norm(t);});
+    };
+    $("#hint").onclick=function(){
+      hints++;
+      var n=Math.min(q.w.length, hints);
+      $("#fb").innerHTML='💡 開頭是 <b>'+esc(q.w.slice(0,n))+'</b>…　<span class="pat">'+esc(pattern)+'</span>'+
+        (q.syl&&q.syl!==q.w&&hints>=2?'　音節 '+esc(q.syl.replace(/[a-z]/gi,"_")):'');
+      inp.focus();
+    };
+    function done(msg){ inp.disabled=true; speak(q.w); $("#hint").remove(); $("#go").remove(); $("#fb").innerHTML=msg; nextBtn(); }
+    function check(){
+      if(inp.disabled || !inp.value.trim()) return;
+      if(ok(inp.value)){
+        inp.className="inp ok";
+        if(tries===0&&hints===0) right++; else if(wrong.indexOf(q)<0) wrong.push(q);
+        done('<span class="good">'+(tries||hints?"拼對了！👍":"完全正確！🎉")+'</span> '+esc(q.w)+'（'+esc(q.zh)+'）');
+      } else {
+        tries++; inp.className="inp no";
+        if(tries>=2){
+          if(wrong.indexOf(q)<0) wrong.push(q);
+          done('<span class="bad">正確答案：</span><b>'+esc(q.w)+'</b>　'+esc(q.zh));
+        } else {
+          $("#fb").innerHTML='<span class="bad">差一點！</span>再試一次 🙂';
+          setTimeout(function(){inp.className="inp";inp.select();},600);
+        }
+      }
+    }
+    $("#go").onclick=check;
+    inp.onkeydown=function(e){if(e.key==="Enter")check();};
+  }
+  function finish(){
+    var pct=Math.round(right/qs.length*100);
+    var msg = pct===100?"太厲害了，全對！🏆":pct>=80?"很棒！再加油一點點 🌟":pct>=60?"不錯喔，錯的再練一次 💪":"慢慢來，多練幾次就會了 🐢";
+    v.innerHTML='<div class="quiz done"><div class="score">'+right+' / '+qs.length+'</div><div class="fb">'+msg+'</div>'+
+      (wrong.length?'<div class="wrong"><b>要再練習的字：</b><br>'+wrong.map(function(x){return x.em+" "+esc(x.w)+"　"+esc(x.zh)+(week.mix?' <span class="wk in">W'+x.wk+'</span>':'');}).join("<br>")+'</div>':'')+
+      '<div class="row">'+(wrong.length?'<button class="btn main" id="again">只練錯的 🔁</button>':'')+'<button class="btn" id="all">重新開始</button></div></div>';
+    if(wrong.length) $("#again").onclick=function(){runQuiz(kind,0,wrong);};
+    $("#all").onclick=function(){runQuiz(kind);};
+  }
+  show();
+}
+
+function renderAll(){
+  renderHeader();
+  if(window.speechSynthesis) speechSynthesis.cancel();
+  if(tab==="browse") renderBrowse(); else runQuiz(tab);
+  window.scrollTo({top:0});
+}
+renderAll();
+</script>
+</body>
+</html>
