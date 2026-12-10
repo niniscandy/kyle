@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>五上 第十一課《與達駭黑熊走入山林》</title>
+<style>
+  :root{--bg:#fff9ef;--card:#fff;--ink:#3a3530;--muted:#8a8277;--line:#efe6d6;
+    --red:#ff8a8a;--redd:#e06767;--redbg:#fff0f0;
+    --blue:#6bb7ff;--blued:#4795df;--bluebg:#eef6ff;
+    --green:#5fcf8f;--greend:#3daf6e;--greenbg:#ebf9f1;
+    --orange:#ffb85c;--oranged:#e2973a;--orangebg:#fff5e6;
+    --purple:#b48cff;--purpled:#946bdf;--purplebg:#f3ecff;
+    --pink:#ff9ccf;--pinkd:#e17bb0;--pinkbg:#fff0f7}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.75;
+    font-family:"jf-openhuninn","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+    background-image:radial-gradient(#f3e6cc 1.2px,transparent 1.2px);background-size:22px 22px}
+  .wrap{max-width:960px;margin:0 auto;padding:0 16px 60px}
+  button{font-family:inherit;cursor:pointer}
+  .top{padding:14px 0 0}
+  .home{color:var(--muted);text-decoration:none;font-size:14px}
+
+  /* 標題區 */
+  .hero{background:linear-gradient(135deg,#ff9a8a,#ffb85c);color:#fff;border-radius:26px;padding:26px 24px;margin-top:12px;position:relative;overflow:hidden;box-shadow:0 5px 0 #e2876a}
+  .hero::after{content:"🔥";position:absolute;right:18px;bottom:-14px;font-size:110px;opacity:.25}
+  .hero .tag{display:inline-block;background:rgba(255,255,255,.3);border-radius:999px;padding:2px 12px;font-size:14px}
+  .hero h1{margin:8px 0 4px;font-size:34px;letter-spacing:.05em}
+  .hero p{margin:0;opacity:.95}
+
+  /* 目錄 */
+  nav{position:sticky;top:0;z-index:5;background:rgba(255,249,239,.92);backdrop-filter:blur(6px);padding:10px 0;margin:10px 0 0;display:flex;gap:6px;overflow-x:auto}
+  nav a{flex:none;text-decoration:none;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px}
+  nav a:hover{border-color:var(--orange)}
+
+  /* 區塊 */
+  section{margin-top:30px;scroll-margin-top:60px}
+  h2{display:flex;align-items:center;gap:10px;font-size:23px;margin:0 0 14px}
+  h2 .no{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#fff;font-size:20px;background:var(--c);box-shadow:0 3px 0 var(--d);flex:none}
+  .box{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px 20px}
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .tile{border-radius:20px;padding:16px 18px;background:var(--bgc,#fff);border:2px solid var(--bd,var(--line))}
+  .tile h3{margin:0 0 6px;font-size:17px;display:flex;align-items:center;gap:6px}
+  .muted{color:var(--muted)}
+  b.hl{background:linear-gradient(transparent 55%,#ffe08a 55%);font-weight:700}
+
+  /* 揭曉按鈕 */
+  .reveal{border:2px dashed var(--bd,var(--line));background:#fff;border-radius:12px;padding:6px 14px;font-size:14px;color:var(--ink);margin-top:8px}
+  .reveal:hover{border-style:solid}
+  .ans{display:none;margin-top:8px;padding:10px 14px;border-radius:12px;background:#fffbe9;border-left:5px solid #ffd36b}
+  .ans.show{display:block;animation:pop .25s}
+  @keyframes pop{from{transform:scale(.97);opacity:0}to{transform:none;opacity:1}}
+
+  /* 結構流程 */
+  .flow{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+  .flow a{flex:1;min-width:150px;text-decoration:none;color:var(--ink);border-radius:18px;padding:14px;background:var(--bgc);border:2px solid var(--c);transition:.15s}
+  .flow a:hover{transform:translateY(-3px)}
+  .flow .k{font-weight:700;color:var(--d)}
+  .flow .arrow{flex:none;align-self:center;font-size:22px;color:var(--muted)}
+  @media(max-width:640px){.flow .arrow{transform:rotate(90deg);width:100%;text-align:center}}
+
+  /* 段落卡 */
+  .para{border-radius:24px;background:#fff;border:2px solid var(--line);overflow:hidden;margin-bottom:18px}
+  .para-head{background:var(--bgc);padding:14px 20px;display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--line)}
+  .para-head .n{width:46px;height:46px;border-radius:50%;background:var(--c);color:#fff;font-size:20px;font-weight:700;display:grid;place-items:center;box-shadow:0 3px 0 var(--d);flex:none}
+  .para-head .role{font-size:13px;color:var(--d);font-weight:700}
+  .para-head h3{margin:0;font-size:19px}
+  .para-body{padding:16px 20px;display:grid;gap:14px}
+  .quote{border-left:5px solid var(--c);background:var(--bgc);border-radius:0 14px 14px 0;padding:10px 14px;font-size:17px}
+  .quote small{display:block;color:var(--muted);font-size:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:2px solid var(--c);background:#fff;border-radius:14px;padding:6px 12px;font-size:16px;text-align:left;color:var(--ink);min-width:90px;transition:.15s}
+  .chip .m{display:none;font-size:13px;color:var(--muted)}
+  .chip.open{background:var(--bgc)}
+  .chip.open .m{display:block}
+  .label{font-size:13px;font-weight:700;color:var(--d);margin-bottom:2px}
+  .gist{background:#fffbe9;border-radius:14px;padding:10px 14px}
+
+  /* 時間軸 */
+  .timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .tl{border-radius:16px;padding:10px 12px;background:#fff;border:2px solid var(--line);text-align:center}
+  .tl .y{font-weight:700;font-size:18px}
+  .tl .e{font-size:28px}
+  .tl.win{border-color:#ffd36b;background:#fffbe9}
+
+  /* 生字 */
+  .chars{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px}
+  .ch{aspect-ratio:1;border-radius:18px;border:2px solid var(--line);background:#fff;font-size:34px;font-weight:700;display:grid;place-items:center;position:relative;color:var(--ink)}
+  .ch small{position:absolute;bottom:4px;font-size:11px;color:var(--muted);font-weight:normal}
+  .ch:hover,.ch.on{border-color:var(--blue);background:var(--bluebg)}
+  .detail{margin-top:14px}
+  .detail .big{font-size:56px;font-weight:700;line-height:1;color:var(--blued)}
+  .detail ol{margin:8px 0 0;padding-left:22px}
+  .detail li{margin:4px 0}
+  .pos{display:inline-block;font-size:12px;background:var(--bluebg);color:var(--blued);border-radius:6px;padding:0 6px;margin:0 4px}
+
+  /* 形近字 */
+  .look{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .look .main{font-size:30px;font-weight:700;color:var(--blued)}
+  .look .vs{color:var(--muted)}
+  .look .o{background:#f6f2ea;border-radius:10px;padding:2px 10px}
+  .look .o b{font-size:20px}
+
+  /* 修辭分頁 */
+  .tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+  .tabs button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:8px 16px;font-size:16px;color:var(--ink)}
+  .tabs button.on{background:var(--purple);border-color:var(--purple);color:#fff;box-shadow:0 3px 0 var(--purpled)}
+
+  textarea{width:100%;min-height:64px;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-family:inherit;font-size:16px;resize:vertical;background:#fffdf8;outline:none;margin-top:6px}
+  textarea:focus{border-color:var(--orange)}
+  .saved{font-size:12px;color:var(--greend);height:16px}
+
+  /* 成語翻牌 */
+  .flip{perspective:900px;height:200px;cursor:pointer}
+  .flip .inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+  .flip.on .inner{transform:rotateY(180deg)}
+  .flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;padding:16px;border:2px solid var(--pink)}
+  .flip .f{background:var(--pinkbg);display:grid;place-items:center;text-align:center}
+  .flip .f .w{font-size:30px;font-weight:700;letter-spacing:.1em}
+  .flip .b{background:#fff;transform:rotateY(180deg);font-size:14px;overflow:auto}
+  .flip .b .w{font-weight:700;color:var(--pinkd)}
+
+  /* 六何法 */
+  .w6 .tile .q{font-size:28px}
+
+  /* 思辨題 */
+  .lv{display:inline-block;font-size:12px;border-radius:8px;padding:1px 8px;color:#fff;margin-right:6px}
+
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:36px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="home" href="00%20%E5%9C%8B%E8%AA%9E%E7%9B%AE%E9%8C%84.html">← 國語目錄</a>　<a class="home" href="../">🏠 Kyle 學習站</a></div>
+
+  <div class="hero" style="background:linear-gradient(135deg,#3daf6e,#8fd18a);box-shadow:0 5px 0 #2e8f58">
+    <span class="tag">國語五上 · 第十一課 · 記敘文（故事）</span>
+    <h1>與達駭黑熊走入山林</h1>
+    <p>作者：乜寇．索克魯曼（布農族）　｜　全文共八段</p>
+  </div>
+  <style>.hero::after{content:"🐻"}</style>
+
+  <nav>
+    <a href="#warm">🐦 暖身</a><a href="#main">🎯 重點</a><a href="#culture">🏔️ 布農族小常識</a><a href="#map">🗺️ 結構</a><a href="#p1">📖 逐段精讀</a>
+    <a href="#chars">✏️ 生字</a><a href="#look">🔍 字形字音</a><a href="#rhet">🎨 修辭</a><a href="#sent">🧱 語句句型</a>
+    <a href="#idiom">🃏 成語</a><a href="#w6">❓ 六何法</a><a href="#think">🧠 思辨</a><a href="#write">✍️ 點面結合</a><a href="#story">📜 故事大綱</a>
+  </nav>
+
+  <section id="warm" style="--c:var(--orange);--d:var(--oranged)">
+    <h2><span class="no">🐦</span>暖身：卡斯卡斯鳥的訊息</h2>
+    <div class="grid g3">
+      <div class="tile" style="--bgc:var(--greenbg);--bd:var(--green)"><h3>⬅️ 從左邊飛來</h3>歌聲美妙<br><b>👉 此行平安，收穫豐富</b></div>
+      <div class="tile" style="--bgc:var(--redbg);--bd:var(--red)"><h3>➡️ 從右邊飛來</h3>急促叫著「卡斯卡斯」<br><b>👉 自然的警告，趕緊回家</b></div>
+      <div class="tile">
+        <h3>💭 想一想</h3>原住民族用自己的方式解讀自然、避開危險。你還知道哪些傳統習俗或生活經驗？
+        <textarea data-k="warm1" placeholder="寫下你知道的…"></textarea><div class="saved"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="main" style="--c:var(--red);--d:var(--redd)">
+    <h2><span class="no">🎯</span>課文重點速覽</h2>
+    <div class="grid g3">
+      <div class="tile" style="--bgc:var(--greenbg);--bd:var(--green)"><h3>📄 文體</h3><span style="font-size:24px;font-weight:700">記敘文（故事）</span><div class="muted">改寫自《我的獵人爺爺——達駭黑熊》</div></div>
+      <div class="tile" style="grid-column:span 2;--bgc:#fffbe9;--bd:#ffd36b"><h3>⭐ 主旨</h3><b class="hl">尊重原住民族特有的文化與山林智慧</b>，並學習<b class="hl">與自然共存</b>之道。
+        <div class="muted" style="margin-top:6px">換句話說：沒有獵到獵物，卻學到山林智慧、聽到爺爺的故事、救了小黑熊——這些才是真正的收穫。</div></div>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="box"><h3 style="margin:0 0 6px">✏️ 寫作手法</h3>依「<b>背景 → 起因 → 經過 → 結果</b>」安排故事，經過裡有<b>三次困難與解決</b>，一波三折；並運用<b>點面結合</b>：先寫遠景，再特寫細節。</div>
+      <div class="box" style="background:#fffbe9;border-color:#ffd36b"><h3 style="margin:0 0 6px">💬 課文旁的名言</h3>
+        <div style="font-weight:700">慈悲是高尚人格的真實標記。</div><div class="muted">——英國　莎士比亞</div>
+        <div style="font-size:14px;margin-top:4px">救小黑熊的爺孫，正表現了這種慈悲的心。</div></div>
+    </div>
+  </section>
+
+  <section id="culture" style="--c:var(--green);--d:var(--greend)">
+    <h2><span class="no">🏔️</span>作者與布農族文化小常識</h2>
+    <div class="grid g2">
+      <div class="tile" style="--bgc:var(--greenbg);--bd:var(--green)"><h3>✍️ 乜寇．索克魯曼</h3>布農族作家（1975 年生），出生於南投縣信義鄉望鄉部落，打開家門就能看見<b>東谷沙飛（玉山）</b>。作品充滿對山野大地、萬物生靈的崇敬，長期推廣部落傳統生態知識。</div>
+      <div class="tile"><h3>🌳 夢見巨木倒下</h3>布農族的<b>吉夢</b>：預示打獵時不費吹灰之力，就會有大型獵物自然倒在眼前。</div>
+      <div class="tile"><h3>🐻 塔克頓</h3>「黑熊」的代稱，意思是<b>「黑影」</b>，形容黑熊像一道黑影在山林裡移動。</div>
+      <div class="tile"><h3>🚫 布農族忌殺黑熊</h3>傳說殺害黑熊會造成食物短缺、為家中帶來不幸，甚至導致家族沒落。</div>
+    </div>
+  </section>
+
+  <section id="map" style="--c:var(--blue);--d:var(--blued)">
+    <h2><span class="no">🗺️</span>課文結構：一波三折的故事</h2>
+    <p class="muted" style="margin-top:-6px">點方塊可以跳到那一段</p>
+    <div class="flow">
+      <a href="#p1" style="--c:var(--blue);--d:var(--blued);--bgc:var(--bluebg)"><div class="k">背景</div>第 1 段<br><small>👴 傳奇獵人達駭黑熊</small></a>
+      <span class="arrow">➜</span>
+      <a href="#p2" style="--c:var(--orange);--d:var(--oranged);--bgc:var(--orangebg)"><div class="k">起因</div>第 2 段<br><small>🌾 期待上山＋巨木好夢</small></a>
+    </div>
+    <div class="label" style="margin-top:14px;font-size:15px">⛰️ 經過：三次困難與解決（第 3～7 段）</div>
+    <div class="grid g3">
+      <a class="tile" href="#p3" style="text-decoration:none;color:inherit;--bgc:var(--greenbg);--bd:var(--green)"><h3>① 第 3 段</h3><div>😩 <b>困難：</b>路遠，雜草叢生似乎沒有終點</div><div>💡 <b>解決：</b>爺爺沿路教導山林智慧</div></a>
+      <a class="tile" href="#p4" style="text-decoration:none;color:inherit;--bgc:var(--greenbg);--bd:var(--green)"><h3>② 第 4～5 段</h3><div>🌧️ <b>困難：</b>毫無所獲，又遇大雨傾盆</div><div>💡 <b>解決：</b>躲進獵寮，聽爺爺說黑熊的故事</div></a>
+      <a class="tile" href="#p6" style="text-decoration:none;color:inherit;--bgc:var(--greenbg);--bd:var(--green)"><h3>③ 第 6～7 段</h3><div>⚡ <b>困難：</b>巨木倒下，小黑熊奄奄一息</div><div>💡 <b>解決：</b>合力救熊、守護、唱熊歌</div></a>
+    </div>
+    <div class="flow" style="margin-top:12px"><span class="arrow" style="flex:none">⬇️</span>
+      <a href="#p8" style="--c:var(--purple);--d:var(--purpled);--bgc:var(--purplebg)"><div class="k">結果</div>第 8 段<br><small>🎁 救了小黑熊，帶著真正的收穫回家；爺爺說小男孩也是「達駭黑熊」</small></a>
+    </div>
+  </section>
+
+  <section>
+    <h2 style="--c:var(--green);--d:var(--greend)"><span class="no">📖</span>逐段精讀</h2>
+    <p class="muted" style="margin-top:-6px">💡 點詞語方塊可以看解釋；課文全文請對照課本。</p>
+    <div id="paras1"></div>
+  </section>
+
+  <section id="chars" style="--c:var(--blue);--d:var(--blued)">
+    <h2><span class="no">✏️</span>生字一字多義（19 字＋嚨）</h2>
+    <p class="muted" style="margin-top:-6px">點一個字，看看它在不同詞語裡的意思</p>
+    <div class="chars" id="charGrid"></div>
+    <div class="box detail" id="charDetail"></div>
+  </section>
+
+  <section id="look" style="--c:var(--blue);--d:var(--blued)">
+    <h2><span class="no">🔍</span>字音字形大挑戰</h2>
+    <h3 style="margin:0 0 10px">㈠ 形近字：長得很像，別寫錯！</h3>
+    <div class="grid g2" id="lookGrid"></div>
+    <h3 style="margin:20px 0 10px">㈡ 讀音提醒 <small class="muted">（注音請再對照課本確認）</small></h3>
+    <div class="grid g3" id="polyGrid"></div>
+  </section>
+
+  <section id="rhet" style="--c:var(--purple);--d:var(--purpled)">
+    <h2><span class="no">🎨</span>修辭大解密</h2>
+    <div class="tabs" id="rhetTabs"></div>
+    <div class="box" id="rhetBox"></div>
+  </section>
+
+  <section id="sent" style="--c:var(--orange);--d:var(--oranged)">
+    <h2><span class="no">🧱</span>語句與句型練習</h2>
+    <div class="tabs" id="sentTabs"></div>
+    <div class="grid g3" id="sentGrid"></div>
+  </section>
+
+  <section id="idiom" style="--c:var(--pink);--d:var(--pinkd)">
+    <h2><span class="no">🃏</span>生字延伸成語</h2>
+    <p class="muted" style="margin-top:-6px">先猜猜看意思，再點卡片翻面！</p>
+    <div class="grid g3" id="idiomGrid"></div>
+  </section>
+
+  <section id="w6" style="--c:var(--green);--d:var(--greend)">
+    <h2><span class="no">❓</span>六何法讀懂全文</h2>
+    <div class="grid g3 w6" id="w6Grid"></div>
+  </section>
+
+  <section id="think" style="--c:var(--red);--d:var(--redd)">
+    <h2><span class="no">🧠</span>思辨大挑戰</h2>
+    <div class="chips" style="margin-bottom:12px" id="lvLegend"></div>
+    <div class="grid" id="thinkGrid"></div>
+  </section>
+
+  <section id="write" style="--c:var(--purple);--d:var(--purpled)">
+    <h2><span class="no">✍️</span>語文讀寫：點面結合</h2>
+    <div class="grid g2">
+      <div class="tile" style="--bgc:#fffbe9;--bd:#ffd36b"><h3>🏞️ 面＝遠景</h3>先描寫<b>場景</b>，營造出空間的氣氛。<br><span class="muted">像攝影機拉遠，拍整片風景</span></div>
+      <div class="tile" style="--bgc:var(--bluebg);--bd:var(--blue)"><h3>🔍 點＝特寫</h3>再寫<b>人物的動作或細節</b>，讓畫面歷歷在目。<br><span class="muted">像攝影機拉近，拍人物的表情動作</span></div>
+    </div>
+    <h3 style="margin:18px 0 10px">📷 課文示範：先拉遠，再拉近</h3>
+    <div class="grid g3">
+      <div class="tile"><div class="pair"><span class="tagf">🏞️ 面</span>金黃色的小米田成熟</div><div class="pair"><span class="tagp">🔍 點</span>拉起綁滿鐵罐的繩子，鐵罐咚咚作響</div></div>
+      <div class="tile"><div class="pair"><span class="tagf">🏞️ 面</span>天微亮，小鳥盤旋在上方</div><div class="pair"><span class="tagp">🔍 點</span>爺爺指著卡斯卡斯鳥說話</div></div>
+      <div class="tile"><div class="pair"><span class="tagf">🏞️ 面</span>閃電從天而降，大雨傾盆而下</div><div class="pair"><span class="tagp">🔍 點</span>爺爺連忙帶我躲進山壁底下</div></div>
+    </div>
+    <h3 style="margin:18px 0 10px">🎯 動手做：第 6 段的句子，是遠景還是特寫？</h3>
+    <div class="grid" id="pmQuiz"></div>
+  </section>
+
+  <section id="story" style="--c:var(--orange);--d:var(--oranged)">
+    <h2><span class="no">📜</span>學習地圖：我的〈○○○尋寶記〉</h2>
+    <p class="muted" style="margin-top:-6px">想像主角走進一棟歪斜的房子，裡頭有一扇門……接著會發生哪些事？先寫故事大綱吧！</p>
+    <div class="grid" id="storyGrid"></div>
+    <div class="box" style="margin-top:14px;background:#fffbe9;border-color:#ffd36b">
+      <h3 style="margin:0 0 6px">🌟 讓故事更生動的祕訣</h3>
+      ① 加入人物的<b>對話、動作或表情</b>　② 先寫<b>遠景</b>，再<b>特寫</b>人物　③ 困難<b>一次比一次難</b>，讓故事高潮迭起
+      <div class="muted" style="margin-top:6px;font-size:14px">參考開頭：從前從前，有一個（主角）住在（地方），他的長相……／有一天，他走進一棟歪斜的房子，裡頭有一扇門……</div>
+    </div>
+  </section>
+
+  <footer>內容整理自自編深度學習講義；課文全文請對照課本。寫在框框裡的答案會自動存在這台裝置上。</footer>
+</div>
+<style>
+  @media(max-width:640px){[style*="grid-column:span 2"]{grid-column:auto!important}}
+  .pair{margin:4px 0}.tagf,.tagp{display:inline-block;font-size:12px;border-radius:8px;padding:0 8px;margin-right:6px}
+  .tagf{background:#fff3c4;color:#a07800}.tagp{background:var(--bluebg);color:var(--blued)}
+  .pmq .opts{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+  .pmq button.o{border:2px solid var(--line);background:#fff;border-radius:12px;padding:6px 16px;font-size:15px;color:var(--ink)}
+  .pmq button.o.ok{background:var(--greenbg);border-color:var(--green)}
+  .pmq button.o.no{background:var(--redbg);border-color:var(--red)}
+  .story-row{display:grid;grid-template-columns:130px 1fr 1fr;gap:12px;align-items:start}
+  @media(max-width:700px){.story-row{grid-template-columns:1fr}}
+  .story-row .st{font-weight:700;font-size:18px;color:var(--oranged)}
+</style>
+
+<script>
+var STORE_KEY = "kyle-ch11-";
+var PARAS1 = [
+ {n:1, role:"背景", title:"傳奇獵人達駭黑熊", c:"blue",
+  quote:"爺爺是部落的傳奇獵人……大家都叫他「達駭黑熊」。",
+  words:[["傳奇","離奇而超乎尋常的"],["疤痕","傷口癒合後的痕跡"],["達駭","課文中爺爺的外號"]],
+  read:"先介紹故事裡最特別的人物：爺爺。他是部落的<b class='hl'>傳奇獵人</b>，身形高壯，臉上有一道疤痕。作者描寫爺爺的外形特色，讓讀者好奇：這個奇特的外號是怎麼來的？也為後面的故事<b class='hl'>埋下伏筆</b>。",
+  gist:"介紹爺爺是部落的傳奇獵人，外號「達駭黑熊」。",
+  q:"作者在第一段寫了爺爺的哪些特色？有什麼作用？",
+  a:"寫了爺爺是傳奇獵人、身形高壯、臉上有一道疤痕，大家都叫他「達駭黑熊」。這些特色引發讀者對外號由來的好奇，並為後面的情節鋪路。"},
+ {n:2, role:"起因", title:"期待與好夢", c:"orange",
+  quote:"我很期待小米收成後，可以跟爺爺一起走入山林。",
+  words:[["鐵罐","鐵製的罐子"],["咚咚","摹聲詞，摹擬碰撞或擊鼓的聲音"],["碰運氣","對所做的事沒有把握，只是存著僥倖心理"],["巨木倒下的夢","布農族的吉兆：狩獵時會有大型獵物自然倒在眼前"]],
+  read:"先用<b class='hl'>遠景</b>寫金黃色的小米田，再<b class='hl'>特寫</b>小男孩拉繩子、鐵罐咚咚作響嚇走小鳥（原住民常見的趕鳥方式）。接著點出起因：小男孩很期待上山，又夢見巨木倒下，爺爺「眼睛一亮」，答應帶他上山。",
+  gist:"小男孩期待和爺爺上山，又做了巨木倒下的好夢，爺爺答應小米收成後帶他上山。",
+  q:"爺爺聽到小男孩的夢，為什麼「眼睛一亮」？",
+  a:"因為依布農族的說法，夢見巨木倒下是好夢，表示打獵時會有大型獵物自然倒在眼前，所以爺爺聽了很高興。"},
+ {n:3, role:"經過一 · 困難①", title:"路遠草多，學習山林智慧", c:"green",
+  quote:"……爺爺完全熟讀了山林這本大書。",
+  words:[["整裝","整理好行裝"],["盤旋","環轉、旋繞"],["雜草叢生","野草生長得很多"],["山林智慧","原住民族從大自然累積的生活經驗與知識"]],
+  read:"出發的清晨，作者用<b class='hl'>誇飾</b>「星星多到眼睛都裝不下」寫出星空的壯闊。卡斯卡斯鳥從左邊飛來，是好運的徵兆。<b class='hl'>困難①</b>：路很遠、雜草叢生；<b class='hl'>解決</b>：爺爺沿路教導山林智慧。「山林這本大書」是譬喻，說明爺爺對山林非常熟悉。",
+  extra:'<div><div class="label">🌲 爺爺教的山林智慧</div><div class="chips" style="--c:var(--green)"><span class="chip">👂 聽天地山川的呼喚</span><span class="chip">🐾 觀察野生動物的足跡</span><span class="chip">🐦 看卡斯卡斯鳥判斷吉凶</span></div></div>',
+  gist:"出發途中，路途遙遠，爺爺沿路教導小男孩山林智慧。",
+  q:"「爺爺完全熟讀了山林這本大書」是什麼意思？",
+  a:"把山林比喻成一本大書，意思是爺爺對山林裡的各種現象和知識都非常熟悉、瞭解，就像把書讀得很透徹一樣。"},
+ {n:4, role:"經過二 · 困難②", title:"大雨與熊的故事", c:"green",
+  quote:"這就是獵寮，是獵人在山裡臨時的家。",
+  words:[["傾盆","形容雨勢大且急"],["獵寮","獵人在山裡臨時的家，簡陋的屋舍"],["營火","夜間露營時，在營帳外堆木燃燒的火"],["崇拜","尊敬佩服"]],
+  read:"<b class='hl'>困難②</b>：打獵一整天毫無所獲，又遇到閃電和傾盆大雨。<b class='hl'>解決</b>：躲進山壁底下的獵寮避雨。夜晚窩在營火旁，爺爺說起年輕時與黑熊搏鬥、臉上疤痕的由來，小男孩聽了充滿崇拜。",
+  gist:"打獵毫無所獲又遇大雨，他們躲進獵寮，夜裡爺爺說起與黑熊搏鬥的故事。",
+  q:"爺爺臉上的疤痕是怎麼來的？",
+  a:"爺爺年輕時在山裡遇到一隻黑熊，黑熊突然撲向他，他為了活命反擊，不得已拔刀殺了黑熊，臉上的疤痕就是被黑熊抓傷的。"},
+ {n:5, role:"經過二（續）", title:"忌殺黑熊與外號的由來", c:"green",
+  quote:"我們布農族忌殺黑熊。",
+  words:[["自豪","因為自己的成就而感到光榮、得意"],["忌","禁忌，認為不可以做的事"],["棄置","廢棄不用，扔在一旁"],["沒落","衰敗、衰落"]],
+  read:"轉折出現：小男孩以為爺爺會很得意，沒想到爺爺<b class='hl'>沒有一點自豪</b>，反而說布農族忌殺黑熊。接著揭開外號的由來。可以看到布農族<b class='hl'>尊重自然、敬畏生命</b>的觀念。",
+  extra:'<div><div class="label">🐻 「達駭黑熊」外號的由來</div><div class="timeline"><div class="tl"><div class="e">⚔️</div><div class="y">不得已</div>殺了撲過來的黑熊</div><div class="tl"><div class="e">🚫</div><div class="y">依照禁忌</div>熊肉不能帶回部落，也不能丟在山林</div><div class="tl"><div class="e">⛺</div><div class="y">一個月</div>一個人留在山上把熊肉吃完</div><div class="tl win"><div class="e">🐻</div><div class="y">回到家</div>毛髮長得像黑熊，奶奶嚇一跳！</div></div></div>',
+  gist:"爺爺說明布農族忌殺黑熊的傳說，並解釋「達駭黑熊」外號的由來。",
+  q:"爺爺聽到孫子崇拜他，為什麼「沒有一點自豪的神情」？",
+  a:"因為布農族忌殺黑熊，殺熊對爺爺來說是不得已的事，而且依傳統殺熊會帶來不幸，所以他並不覺得光榮，反而覺得是違反禁忌的事。"},
+ {n:6, role:"經過三 · 困難③", title:"閃電、巨木與小黑熊", c:"red",
+  quote:"上天哪！求求你祝福小黑熊可以醒來……",
+  words:[["塔克頓","「黑熊」的代稱，形容黑熊像一道黑影"],["奄奄一息","僅存微弱的一口氣，形容生命垂危"],["哀鳴","悲哀的鳴叫"],["小心翼翼","非常小心謹慎，不敢疏忽"],["祈禱","禱告求福"]],
+  read:"<b class='hl'>困難③</b>：閃電讓巨木倒下，壓住一隻小黑熊（呼應第 2 段的巨木夢！）。作者先寫遠景「閃電、巨木倒下、震動山林」，再特寫「一道黑影站起來又倒下」——這就是<b class='hl'>點面結合</b>。<b class='hl'>解決</b>：合力移開樹枝、背回獵寮，爺爺整夜守護、向上天祈禱（感嘆修辭）。",
+  gist:"閃電使巨木倒下，壓傷小黑熊，爺爺和小男孩合力救回小熊，爺爺整夜守護並祈禱。",
+  q:"這一段先寫「閃電、巨木倒下」，再寫「黑影站起來又倒下」，有什麼作用？",
+  a:"這是「點面結合」：先寫遠景，營造驚險的氣氛，再特寫黑影和小黑熊的樣子，讓畫面歷歷在目，也讓讀者的心情隨著情節緊張起來。"},
+ {n:7, role:"經過三（續）", title:"唱熊歌，母熊找到小熊", c:"red",
+  quote:"小黑熊慢慢的醒來，緩緩的起身。",
+  words:[["吼聲","激動時的喊叫聲；這裡指熊的叫聲"],["喉嚨","咽喉的俗稱"],["熊歌","模仿熊的吼聲，讓黑熊媽媽找到小熊的歌"],["道別","分別時互相告別"]],
+  read:"天亮後，遠處傳來黑熊媽媽的吼聲，爺爺想到唱<b class='hl'>熊歌</b>，讓母熊循著歌聲找到小熊。母熊親著小熊的臉，小熊醒來跟著媽媽離去，還回頭吼了幾聲。「慢慢」「緩緩」是<b class='hl'>類疊</b>；「像是在跟我們道別」把小熊當成人來寫，充滿感情。",
+  gist:"爺爺和小男孩唱熊歌，讓黑熊媽媽找到小熊，小熊醒來後跟著媽媽離去。",
+  q:"爺爺和小男孩為什麼要躲在獵寮後面，而不直接出面？",
+  a:"因為黑熊是野生動物，人類靠近可能嚇到牠們，也可能有危險；躲起來讓母熊安心找到小熊，也是尊重動物與山林。（言之成理即可）"},
+ {n:8, role:"結果", title:"真正的收穫", c:"purple",
+  quote:"不！這才是真正的收穫，因為你救了小黑熊！",
+  words:[["收穫","原指農作物收割，這裡指這次上山得到的東西"],["經歷","親身遇到過的事"]],
+  read:"奶奶問「這次有什麼收穫呢？」（<b class='hl'>設問</b>）小男孩搖頭，因為沒獵到獵物。奶奶卻說救了小黑熊才是真正的收穫；爺爺還說「你也是達駭黑熊了」——承認孫子和自己一樣尊重山林、愛護生命，也<b class='hl'>呼應開頭的外號</b>。",
+  extra:'<div class="grid g2"><div class="tile" style="--bgc:#f6f2ea;text-align:center"><div style="font-size:30px">🦌❌</div><b>小男孩以為的收穫</b><br><span class="muted">獵到獵物（沒有）</span></div><div class="tile" style="--bgc:var(--purplebg);--bd:var(--purple);text-align:center"><div style="font-size:30px">🎁</div><b>真正的收穫</b><br><span class="muted">山林智慧、爺爺的故事、救了小黑熊</span></div></div>',
+  gist:"他們沒有獵物，奶奶卻說救了小黑熊才是真正的收穫；爺爺說孫子也是「達駭黑熊」。",
+  q:"為什麼小男孩一開始搖頭，奶奶卻說他有收穫？",
+  a:"小男孩以為收穫是獵到的獵物，所以搖頭；奶奶認為救了小黑熊、學到山林智慧、聽到爺爺的故事，才是更珍貴的真正收穫。"}
+];
+var PARAS2 = [];
+
+var CHARS = [
+ ["駭","馬",[["驚駭、駭異","動","吃驚、害怕"],["驚濤駭浪","形","可驚、可怕的"]]],
+ ["疤","疒",[["刀疤、瘡疤","名","傷口癒合後留下的痕跡"],["坑坑疤疤","名","類似傷疤的痕跡"]]],
+ ["痕","疒",[["傷痕","名","傷疤"],["水痕、墨痕、刮痕","名","事物留下的印跡"]]],
+ ["罐","缶",[["鐵罐、茶罐、罐頭","名","可盛物、汲水或烹煮的容器"],["三罐奶粉","量","計算罐裝物品的單位"]]],
+ ["咚","口",[["咚咚的鼓聲","摹","形容撞擊或敲鼓的聲音"]]],
+ ["碰","石",[["碰運氣、碰機會","動","試探、嘗試"],["相碰、碰撞","動","物體相撞擊"],["碰見、碰到","動","遇到"]]],
+ ["傾","人",[["傾酒、傾囊相授","動","完全倒出"],["傾斜、傾向一邊","動","偏向一邊"],["傾墜","動","坍塌"],["傾心","動","佩服、仰慕"],["傾國傾城","動","壓倒、勝過"],["傾聽、傾訴","副","完全的、毫不保留的"]]],
+ ["寮","宀",[["工寮、菜寮、菇寮","名","簡陋的屋舍"]]],
+ ["營","火",[["夏令營、戰鬥營","名","活動的組織名稱"],["軍營、兵營","名","軍隊駐紮的地方"],["營利、鑽營","動","謀求"],["營業、公營","動","管理"],["營造、營建","動","建設、建造"]]],
+ ["殺","殳",[["撲殺、殺豬宰羊","動","使人或禽獸失去生命"],["殺出重圍","動","戰鬥"],["殺風景","動","敗壞"],["殺價","動","減省"]]],
+ ["崇","山",[["尊崇、推崇、崇尚","動","尊敬、重視"],["崇高、崇山峻嶺","形","高峻的"]]],
+ ["置","网",[["安置、放置、本末倒置","動","安放、擺放"],["置產、置裝","動","購買"],["設置","動","建立、設立"]]],
+ ["奄","大",[["奄奄一息","形","形容氣息微弱、快要斷氣"]]],
+ ["翼","羽",[["蟬翼、鳥翼、羽翼","名","翅膀"],["左翼、右翼","名","側、旁邊"]]],
+ ["祈","示",[["祈禱、祈福","動","向神明求福"],["祈求、祈請","動","請、求"]]],
+ ["禱","示",[["祈禱、禱告、默禱","動","向神祈求"],["盼禱、為禱","動","書信中的敬詞，表盼望和請求"]]],
+ ["吼","口",[["獅吼","動","猛獸大聲的叫"],["吼叫、怒吼","動","因憤怒或激動而大聲叫喊"],["北風怒吼","動","自然界發出巨響"]]],
+ ["喉","口",[["喉嚨、喉舌、喉片","名","咽頭以下、氣管以上的部分，內有聲帶"]]],
+ ["嚨","口",[["喉嚨","名","咽喉的俗稱"]]]
+];
+var LOOK = [
+ ["駭","驚駭、驚濤駭浪",[["骸","骨骸、殘骸"],["孩","孩童"],["該","應該"]]],
+ ["疤","疤痕、瘡疤",[["琶","琵琶"]]],
+ ["痕","疤痕、傷痕",[["很","很冷、很好"]]],
+ ["罐","鐵罐、罐頭",[["灌","灌溉、灌輸"]]],
+ ["傾","傾盆、傾聽",[["頃","公頃、頃刻"]]],
+ ["寮","工寮、菜寮",[["療","治療、療傷"]]],
+ ["營","營火、營利",[["螢","螢幕、螢火蟲"],["瑩","晶瑩"]]],
+ ["殺","撲殺、殺價",[["剎","剎那"]]],
+ ["崇","崇拜、推崇",[["祟","作祟、鬼鬼祟祟"]]],
+ ["置","棄置、放置",[["植","種植"],["值","價值、值班"]]],
+ ["奄","奄奄一息",[["淹","淹水、淹沒"]]],
+ ["翼","羽翼、小心翼翼",[["冀","冀望、希冀"]]],
+ ["禱","祈禱、禱告",[["擣","擣藥、擣衣"]]],
+ ["吼","吼聲、吼叫",[["孔","臉孔、針孔"]]],
+ ["喉","喉嚨、喉片",[["侯","諸侯、侯門"]]]
+];
+var POLY = [
+ ["駭",[["ㄏㄞˋ","驚駭、驚濤駭浪"]]],
+ ["嚨",[["ㄌㄨㄥˊ","喉嚨（不要讀成ㄌㄨㄥˋ）"]]],
+ ["崇",[["ㄔㄨㄥˊ","崇拜、推崇"]]],
+ ["翼",[["ㄧˋ","羽翼、小心翼翼"]]],
+ ["奄",[["ㄧㄢˇ","奄奄一息"]]]
+];
+var RHET = [
+ {k:"🔁 類疊", def:"同一個詞語或句子接連反覆使用，加強表達效果，讓字句有音律之美。",
+  ex:[["身體微微的震動。","用「微微」形容震動的幅度很小。"],["小黑熊慢慢的醒來，緩緩的起身。","用「慢慢」「緩緩」形容小黑熊清醒後的動作。"]],
+  task:"請用類疊（如：輕輕、悄悄、一步一步）寫一句話："},
+ {k:"❓ 設問", def:"刻意設計問句，自問自答或問而不答，強調某個意思，引起注意或思考。",
+  ex:[["「這次有什麼收穫呢？」（奶奶的提問）","讓小男孩思考真正的收穫是內心的成長和幫助別人，也推動情節發展。"]],
+  task:"請用一個問句開頭，再回答：「什麼才是真正的收穫？」"},
+ {k:"🎈 誇飾", def:"用誇張的手法，超過客觀事實來描寫，讓印象更深刻。",
+  ex:[["滿天的星星多到眼睛都裝不下。","星星多到眼睛「裝不下」是誇張的說法，表示數量非常多。"]],
+  task:"請用誇飾的方法，形容「人很多」或「天氣很熱」："},
+ {k:"❗ 感嘆", def:"藉由呼喊的聲音，表達喜怒哀樂，強調內心的驚訝、難過、讚嘆等感覺。",
+  ex:[["上天哪！求求你祝福小黑熊可以醒來，並回復原來的活力。","「上天哪！」向上天呼喊祈求，表達內心急切的期望。"]],
+  task:"請用感嘆的句子，表達你看到美麗風景的心情："}
+];
+var SENTGROUPS = [
+ {k:"㈠ 短語短句", items:[
+  {p:"（名詞）＋咚咚＋作響", t:"短語", d:"用<b>摹聲詞</b>形容聲音。", src:"鐵罐咚咚作響，就可以把小鳥嚇走。", ex:["雷聲隆隆作響","風聲呼呼作響","樹葉沙沙作響"]},
+  {p:"（誰）是（哪裡）的（特色人物）", t:"短句", d:"說明誰是哪裡的特色人物。", src:"爺爺是部落的傳奇獵人。", ex:["媽媽是社區的美食專家。","姐姐是學校的風雲人物。"]}]},
+ {k:"㈡ 詞語造句", items:[
+  {p:"雜草叢生", t:"詞語", d:"野草生長得很多。", src:"雜草叢生的路似乎沒有終點。", ex:["後院荒廢已久，處處雜草叢生。","這片荒地雜草叢生，整理後變成美麗的花園。"]},
+  {p:"從天而降", t:"詞語", d:"比喻事物突如其來，令人意想不到。", src:"突然一道閃電從天而降……", ex:["機會不會從天而降，必須靠努力去爭取。","昨晚我們看到一顆流星從天而降。"]},
+  {p:"奄奄一息", t:"詞語", d:"僅存微弱的一口氣，形容生命垂危。", src:"原來是一隻小黑熊已經奄奄一息。", ex:["這隻受傷的小鳥已經奄奄一息，必須盡快送醫。","志工救出餓得奄奄一息的流浪狗。"]},
+  {p:"小心翼翼", t:"詞語", d:"非常小心謹慎，不敢疏忽。", src:"我小心翼翼的背起小黑熊……", ex:["爸爸小心翼翼的爬上梯子，更換燈泡。","妹妹拿著玻璃杯，小心翼翼的走著。"]}]},
+ {k:"㈢ 句型", items:[
+  {p:"時而……時而……", t:"並列複句", d:"不同現象在一段時間內<b>交替發生</b>。", src:"時而聽聞天地山川的呼喚，時而觀察野生動物的足跡。", ex:["姐姐時而閱讀小說，時而練習鋼琴。","山上的天氣時而晴朗無雲，時而起霧下雨。"]},
+  {p:"除了……還……甚至……", t:"遞進複句", d:"三個分句<b>一個比一個更進一層</b>。", src:"除了會造成食物短缺，還會為家中帶來不幸，甚至導致家族的沒落。", ex:["閱讀除了可以放鬆心情，還可以增廣見聞，甚至培養寫作能力。"]},
+  {p:"……，於是……", t:"承接複句", d:"前面的事發生後，<b>接著</b>發生後面的事。", src:"不能將熊肉棄置於山林裡，於是一個人留在山上把熊肉吃完。", ex:["天空突然下起大雨，於是我們趕緊躲進商店避雨。"]},
+  {p:"每當……就……", t:"習作句型", d:"每次遇到某種情況，<b>就會</b>有相同的反應或結果。", src:"每當金黃色的小米田成熟……就可以把小鳥嚇走。", ex:["每當下課鐘聲響起，同學們就衝向操場。","每當夜晚來臨，山上就變得格外安靜。"]}]}
+];
+var SENT = [];
+var IDIOMS = [
+ ["驚濤駭浪","猛烈的風浪；比喻險惡的環境。","這些年來，他歷盡驚濤駭浪，終於在文壇占有一席之地。","反：風平浪靜"],
+ ["傾國傾城","形容女子極為美麗動人。","這位女明星有傾國傾城之貌，演技也一流。","近：國色天香"],
+ ["步步為營","比喻行動謹慎，防備周全。","我們凡事都應該步步為營，謹慎行事。","近：穩紮穩打"],
+ ["一笑置之","笑一笑就放在一旁，不當一回事。","面對各種謠言，他總是一笑置之。",""],
+ ["如虎添翼","猛虎生出雙翅；比喻強者又增添力量，更強大。","研究計畫網羅了知名專家後，簡直如虎添翼。","近：錦上添花"],
+ ["不翼而飛","沒有翅膀也飛走；多比喻物品無故遺失。","我一下公車，發現口袋裡的皮夾不翼而飛。",""]
+];
+var W6 = [
+ ["👤","人物 Who","小男孩（我）、爺爺（傳奇獵人「達駭黑熊」）、奶奶、小黑熊與黑熊媽媽"],
+ ["📌","事情 What","小男孩跟著爺爺上山打獵，沒有獵到獵物，卻救了一隻受傷的小黑熊"],
+ ["⏰","時間 When","小米收成後 → 天未亮出發 → 下午大雨 → 夜晚說故事、閃電 → 次日清晨唱熊歌 → 回家"],
+ ["📍","地點 Where","部落（小米田、家裡）、山林裡的獵場與獵寮"],
+ ["🤔","原因 Why","小男孩期待跟爺爺走入山林；夢見巨木倒下，爺爺認為是好夢，答應帶他上山"],
+ ["🛠️","經過 How","三次困難：路遠草多、沒獵物又下大雨、巨木壓傷小熊；靠山林智慧、聽故事、救熊與唱熊歌一一解決"]
+];
+var LV = {"提取訊息":["#6bb7ff","答案可以直接在課文找到"],"推論訊息":["#5fcf8f","根據線索自己推敲"],"詮釋整合":["#ffb85c","統整多處內容說出理解"],"比較評估":["#ff8a8a","說出自己的看法和理由"]};
+var THINK = [
+ ["提取訊息","從課文第 2 段到第 8 段，各段的時間和地點分別是什麼？","第 2 段：小米田成熟時，在小米田；第 3 段：天未亮，山林裡；第 4 段：下午到夜晚，獵寮；第 5 段：夜晚，獵寮；第 6 段：夜晚，森林、獵寮內；第 7 段：次日，獵寮；第 8 段：次日，家裡。"],
+ ["詮釋整合","爺爺和小男孩遇到哪些困難？他們如何解決？","第一次：雜草叢生的路似乎沒有終點 → 爺爺沿途教山林智慧。第二次：毫無所獲又大雨傾盆 → 躲進獵寮，聽爺爺說與黑熊搏鬥的故事。第三次：巨木倒下，小黑熊奄奄一息 → 守護小黑熊、唱熊歌，讓黑熊媽媽找到小黑熊。"],
+ ["提取訊息","為什麼爺爺被稱為「達駭黑熊」？","爺爺不得已殺了黑熊後，依照傳統禁忌，不把熊肉帶回部落，也不能丟在山林裡，只好一個人留在山上把熊肉吃完。一個月後回到家，毛髮長得像黑熊，奶奶也嚇了一跳，從此人們就叫他「達駭黑熊」。"],
+ ["推論訊息","你認為爺爺是一個怎麼樣的人？請從課文中舉例說明。","自由作答。例如：爺爺對萬物充滿愛護之心，因為小黑熊受傷時，他整夜守護牠，還向上天祈禱讓小黑熊醒來。"],
+ ["詮釋整合","讀完課文後，你認為小男孩的收穫有哪些？","（一）學到爺爺教的山林智慧；（二）聽爺爺說與黑熊搏鬥的故事；（三）和爺爺一起救了小黑熊。"],
+ ["詮釋整合","課文中哪些敘述，可以說明原住民族從大自然中學習、得到智慧？","例如：用綁滿鐵罐的繩子趕鳥；觀察卡斯卡斯鳥的方向與叫聲判斷吉凶；利用山壁搭獵寮遮風避雨；模仿熊的吼聲唱熊歌，讓黑熊媽媽找到小熊。"],
+ ["比較評估","作者想傳達什麼道理？你認為原住民族文化有什麼特點？","道理：尊重原住民族特有的文化與山林智慧，學習與自然共存。特點（自由作答）：例如從山林中學習生活智慧，與山林共生共存，敬畏山林。"],
+ ["推論訊息","爺爺不但沒有因為殺過黑熊而自豪，還拚命救小黑熊。這兩件事有什麼共同的想法？","都顯示爺爺尊重生命、敬畏山林：殺熊是不得已又違反禁忌，所以不自豪；遇到受傷的小熊，就盡全力救牠。"]
+];
+var PMQ = [
+ ["瞬間一道閃電落在森林裡，巨木倒下，震動整片山林。","面","寫閃電、森林、整片山林的大場景，營造驚險的氣氛。"],
+ ["只見一道黑影站起來又倒下，原來是一隻小黑熊已經奄奄一息……","點","聚焦在小黑熊的樣子和聲音細節。"],
+ ["我與爺爺合力把樹枝移開，隨後我小心翼翼的背起小黑熊……","點","聚焦在人物的動作。"]
+];
+var STORY = [
+ ["① 背景","出現哪些角色？主角是誰？（長相或性格）時間和地點？","我、爺爺（黑黑壯壯，臉上有疤痕）、奶奶；小米收成後，山上獵場、部落"],
+ ["② 起因","發生什麼特別的事？主角有什麼感覺或想法？","跟著爺爺上山；很期待和爺爺一起打獵"],
+ ["③ 經過","主角經歷了哪些事？至少三個困難，如何克服？","困難一：路遠草多 → 學山林智慧；困難二：沒獵物又下雨 → 躲獵寮聽故事；困難三：小熊受傷 → 守護、唱熊歌"],
+ ["④ 結果","結果是什麼？主角有什麼感受？得到或失去什麼？","救了小黑熊，帶著滿滿的收穫回家"]
+];
+</script>
+<script>
+var $ = function(s){return document.querySelector(s);};
+var store = {get:function(k){try{return localStorage.getItem(STORE_KEY+k)||"";}catch(e){return "";}},
+             set:function(k,v){try{localStorage.setItem(STORE_KEY+k,v);}catch(e){}}};
+function revealBtn(label, html){
+  return '<button class="reveal" onclick="var a=this.nextElementSibling;a.classList.toggle(\'show\');this.textContent=a.classList.contains(\'show\')?\'🙈 收起來\':\''+label+'\'">'+label+'</button><div class="ans">'+html+'</div>';
+}
+function paraHTML(p){
+  var c="var(--"+p.c+")", d="var(--"+p.c+"d)", bg="var(--"+p.c+"bg)";
+  return '<div class="para" id="p'+p.n+'" style="--c:'+c+';--d:'+d+';--bgc:'+bg+'">'+
+    '<div class="para-head"><div class="n">'+(p.sn||p.n)+'</div><div><div class="role">'+p.role+'</div><h3>'+p.title+'</h3></div></div>'+
+    '<div class="para-body">'+
+      '<div class="quote">'+p.quote+'<small>課文關鍵句</small></div>'+
+      '<div><div class="label">🔤 重要詞語（點一下看解釋）</div><div class="chips">'+
+        p.words.map(function(w){return '<button class="chip" onclick="this.classList.toggle(\'open\')"><b>'+w[0]+'</b><span class="m">'+w[1]+'</span></button>';}).join("")+
+      '</div></div>'+
+      '<div><div class="label">📘 讀懂這一段</div>'+p.read+'</div>'+(p.extra||"")+
+      '<div class="gist"><div class="label">📝 段落大意</div>'+p.gist+'</div>'+
+      '<div><div class="label">🤔 想一想</div>'+p.q+
+        (p.input?'<textarea data-k="p'+p.n+'" placeholder="寫下你學到的…"></textarea><div class="saved"></div>':'<br>')+
+        revealBtn("👀 看參考答案",p.a)+'</div>'+
+    '</div></div>';
+}
+$("#paras1").innerHTML = PARAS1.map(paraHTML).join("");
+if($("#paras2")) $("#paras2").innerHTML = PARAS2.map(paraHTML).join("");
+
+function showChar(i){
+  var c=CHARS[i];
+  document.querySelectorAll(".ch").forEach(function(b,j){b.classList.toggle("on",i===j);});
+  $("#charDetail").innerHTML='<div style="display:flex;gap:16px;align-items:center"><div class="big">'+c[0]+'</div><div class="muted">部首：<b style="color:var(--ink)">'+c[1]+'</b><br>'+c[2].length+' 種用法</div></div><ol>'+
+    c[2].map(function(m){return '<li><b>'+m[0]+'</b><span class="pos">'+m[1]+'</span>'+m[2]+'</li>';}).join("")+'</ol>';
+}
+$("#charGrid").innerHTML = CHARS.map(function(c,i){return '<button class="ch" onclick="showChar('+i+')">'+c[0]+'<small>'+c[1]+'部</small></button>';}).join("");
+showChar(0);
+
+$("#lookGrid").innerHTML = LOOK.map(function(l){
+  return '<div class="tile"><div class="look"><span class="main">'+l[0]+'</span><span class="muted" style="font-size:14px">'+l[1]+'</span><span class="vs">≠</span>'+
+    l[2].map(function(o){return '<span class="o"><b>'+o[0]+'</b> <small>'+o[1]+'</small></span>';}).join("")+'</div></div>';
+}).join("");
+$("#polyGrid").innerHTML = POLY.map(function(p){
+  return '<div class="tile" style="--bgc:var(--bluebg);--bd:var(--blue)"><h3><span style="font-size:30px">'+p[0]+'</span></h3>'+
+    p[1].map(function(r){return '<div><b>'+r[0]+'</b>　'+r[1]+'</div>';}).join("")+'</div>';
+}).join("");
+
+function showRhet(i){
+  var r=RHET[i];
+  document.querySelectorAll("#rhetTabs button").forEach(function(b,j){b.classList.toggle("on",i===j);});
+  $("#rhetBox").innerHTML='<div class="label">📌 定義</div>'+r.def+
+    r.ex.map(function(e){return '<div class="quote" style="--c:var(--purple);--bgc:var(--purplebg);margin-top:12px">'+e[0]+'<small>課文舉例</small></div><div class="muted" style="margin-top:4px">💡 '+e[1]+'</div>';}).join("")+
+    '<div class="label" style="margin-top:14px">✏️ 小試身手</div>'+r.task+'<textarea data-k="rhet'+i+'" placeholder="寫在這裡…"></textarea><div class="saved"></div>';
+  bindText();
+}
+$("#rhetTabs").innerHTML = RHET.map(function(r,i){return '<button onclick="showRhet('+i+')">'+r.k+'</button>';}).join("");
+
+if(SENT.length) $("#sentGrid").innerHTML = SENT.map(function(s,i){
+  return '<div class="tile" style="--bgc:var(--orangebg);--bd:var(--orange)"><h3 style="font-size:20px">'+s.p+'</h3><span class="pos" style="background:#fff;color:var(--oranged);margin:0">'+s.t+'</span>'+
+    '<p style="margin:8px 0">'+s.d+'</p><div class="quote" style="--c:var(--orange);--bgc:#fff;font-size:15px">'+s.src+'<small>課文原句</small></div>'+
+    revealBtn("💡 看參考例句", s.ex.join("<br>"))+
+    '<div class="label" style="margin-top:10px">✏️ 自己造句</div><textarea data-k="sent'+i+'" placeholder="'+s.p+'"></textarea><div class="saved"></div></div>';
+}).join("");
+
+$("#idiomGrid").innerHTML = IDIOMS.map(function(d){
+  return '<div class="flip" onclick="this.classList.toggle(\'on\')"><div class="inner">'+
+    '<div class="f"><div><div class="w">'+d[0]+'</div><small class="muted">👆 點我翻面</small></div></div>'+
+    '<div class="b"><div class="w">'+d[0]+'</div>'+d[1]+'<div class="muted" style="margin-top:6px">例：'+d[2]+'</div>'+(d[3]?'<div style="margin-top:4px;color:var(--pinkd)">'+d[3]+'</div>':'')+'</div></div></div>';
+}).join("");
+
+$("#w6Grid").innerHTML = W6.map(function(w){
+  return '<div class="tile" style="--bgc:var(--greenbg);--bd:var(--green)"><div class="q">'+w[0]+'</div><h3>'+w[1]+'</h3>'+revealBtn("👀 想好了，看答案",w[2])+'</div>';
+}).join("");
+
+$("#lvLegend").innerHTML = Object.keys(LV).map(function(k,i){return '<span class="chip" style="--c:'+LV[k][0]+';cursor:default"><span class="lv" style="background:'+LV[k][0]+'">'+(i+1)+'</span><b>'+k+'</b><span class="m" style="display:block">'+LV[k][1]+'</span></span>';}).join("");
+$("#thinkGrid").innerHTML = THINK.map(function(t,i){
+  return '<div class="tile"><div><span class="lv" style="background:'+LV[t[0]][0]+'">'+t[0]+'</span><b>第 '+(i+1)+' 題</b></div><div style="margin:6px 0">'+t[1]+'</div>'+
+    '<textarea data-k="think'+i+'" placeholder="先寫下你的答案…"></textarea><div class="saved"></div>'+revealBtn("👀 看參考答案",t[2])+'</div>';
+}).join("");
+
+function bindText(){
+  document.querySelectorAll("textarea[data-k]").forEach(function(t){
+    if(t._b) return; t._b=1;
+    t.value = store.get(t.dataset.k);
+    var tm; t.addEventListener("input",function(){
+      store.set(t.dataset.k,t.value);
+      var s=t.nextElementSibling; if(s&&s.classList.contains("saved")){s.textContent="✓ 已儲存"; clearTimeout(tm); tm=setTimeout(function(){s.textContent="";},1200);}
+    });
+  });
+}
+showRhet(0);
+bindText();
+/* 語句句型分頁 */
+function showSent(g){
+  document.querySelectorAll("#sentTabs button").forEach(function(b,j){b.classList.toggle("on",g===j);});
+  $("#sentGrid").innerHTML = SENTGROUPS[g].items.map(function(s,i){
+    var k="sent"+g+"_"+i;
+    return '<div class="tile" style="--bgc:var(--orangebg);--bd:var(--orange)"><h3 style="font-size:19px">'+s.p+'</h3><span class="pos" style="background:#fff;color:var(--oranged);margin:0">'+s.t+'</span>'+
+      '<p style="margin:8px 0">'+s.d+'</p><div class="quote" style="--c:var(--orange);--bgc:#fff;font-size:15px">'+s.src+'<small>課文原句</small></div>'+
+      revealBtn("💡 看參考例句", s.ex.join("<br>"))+
+      '<div class="label" style="margin-top:10px">✏️ 自己造句</div><textarea data-k="'+k+'" placeholder="寫在這裡…"></textarea><div class="saved"></div></div>';
+  }).join("");
+  bindText();
+}
+$("#sentTabs").innerHTML = SENTGROUPS.map(function(g,i){return '<button onclick="showSent('+i+')">'+g.k+'</button>';}).join("");
+showSent(2);
+
+/* 點面結合小測驗 */
+$("#pmQuiz").innerHTML = PMQ.map(function(q,i){
+  return '<div class="tile pmq" data-a="'+q[1]+'"><div class="quote" style="--c:var(--purple);--bgc:var(--purplebg)">'+q[0]+'</div>'+
+    '<div class="opts"><button class="o" data-v="面">🏞️ 遠景（面）</button><button class="o" data-v="點">🔍 特寫（點）</button></div><div class="fb" style="margin-top:6px"></div></div>';
+}).join("");
+document.querySelectorAll(".pmq").forEach(function(box,i){
+  box.querySelectorAll("button.o").forEach(function(b){
+    b.onclick=function(){
+      box.querySelectorAll("button.o").forEach(function(x){x.classList.remove("ok","no");});
+      var right = b.dataset.v===box.dataset.a;
+      b.classList.add(right?"ok":"no");
+      box.querySelector(".fb").innerHTML = (right?'✅ <b style="color:var(--greend)">答對了！</b>':'🤔 <b style="color:var(--redd)">再想想看～</b>')+(right?' '+PMQ[i][2]:'');
+    };
+  });
+});
+
+/* 故事大綱 */
+$("#storyGrid").innerHTML = STORY.map(function(s,i){
+  return '<div class="box story-row"><div><div class="st">'+s[0]+'</div><div class="muted" style="font-size:13px">'+s[1]+'</div></div>'+
+    '<div><div class="label">📖 本課示範</div><div style="font-size:15px">'+s[2]+'</div></div>'+
+    '<div><div class="label">✏️ 我的〈○○○尋寶記〉</div><textarea data-k="story'+i+'" placeholder="寫在這裡…"></textarea><div class="saved"></div></div></div>';
+}).join("");
+bindText();
+</script>
+</body>
+</html>

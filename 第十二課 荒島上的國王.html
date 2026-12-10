@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>五上 第十二課《荒島上的國王》</title>
+<style>
+  :root{--bg:#fff9ef;--card:#fff;--ink:#3a3530;--muted:#8a8277;--line:#efe6d6;
+    --red:#ff8a8a;--redd:#e06767;--redbg:#fff0f0;
+    --blue:#6bb7ff;--blued:#4795df;--bluebg:#eef6ff;
+    --green:#5fcf8f;--greend:#3daf6e;--greenbg:#ebf9f1;
+    --orange:#ffb85c;--oranged:#e2973a;--orangebg:#fff5e6;
+    --purple:#b48cff;--purpled:#946bdf;--purplebg:#f3ecff;
+    --pink:#ff9ccf;--pinkd:#e17bb0;--pinkbg:#fff0f7}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.75;
+    font-family:"jf-openhuninn","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+    background-image:radial-gradient(#f3e6cc 1.2px,transparent 1.2px);background-size:22px 22px}
+  .wrap{max-width:960px;margin:0 auto;padding:0 16px 60px}
+  button{font-family:inherit;cursor:pointer}
+  .top{padding:14px 0 0}
+  .home{color:var(--muted);text-decoration:none;font-size:14px}
+
+  /* 標題區 */
+  .hero{background:linear-gradient(135deg,#ff9a8a,#ffb85c);color:#fff;border-radius:26px;padding:26px 24px;margin-top:12px;position:relative;overflow:hidden;box-shadow:0 5px 0 #e2876a}
+  .hero::after{content:"🔥";position:absolute;right:18px;bottom:-14px;font-size:110px;opacity:.25}
+  .hero .tag{display:inline-block;background:rgba(255,255,255,.3);border-radius:999px;padding:2px 12px;font-size:14px}
+  .hero h1{margin:8px 0 4px;font-size:34px;letter-spacing:.05em}
+  .hero p{margin:0;opacity:.95}
+
+  /* 目錄 */
+  nav{position:sticky;top:0;z-index:5;background:rgba(255,249,239,.92);backdrop-filter:blur(6px);padding:10px 0;margin:10px 0 0;display:flex;gap:6px;overflow-x:auto}
+  nav a{flex:none;text-decoration:none;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px}
+  nav a:hover{border-color:var(--orange)}
+
+  /* 區塊 */
+  section{margin-top:30px;scroll-margin-top:60px}
+  h2{display:flex;align-items:center;gap:10px;font-size:23px;margin:0 0 14px}
+  h2 .no{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#fff;font-size:20px;background:var(--c);box-shadow:0 3px 0 var(--d);flex:none}
+  .box{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px 20px}
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .tile{border-radius:20px;padding:16px 18px;background:var(--bgc,#fff);border:2px solid var(--bd,var(--line))}
+  .tile h3{margin:0 0 6px;font-size:17px;display:flex;align-items:center;gap:6px}
+  .muted{color:var(--muted)}
+  b.hl{background:linear-gradient(transparent 55%,#ffe08a 55%);font-weight:700}
+
+  /* 揭曉按鈕 */
+  .reveal{border:2px dashed var(--bd,var(--line));background:#fff;border-radius:12px;padding:6px 14px;font-size:14px;color:var(--ink);margin-top:8px}
+  .reveal:hover{border-style:solid}
+  .ans{display:none;margin-top:8px;padding:10px 14px;border-radius:12px;background:#fffbe9;border-left:5px solid #ffd36b}
+  .ans.show{display:block;animation:pop .25s}
+  @keyframes pop{from{transform:scale(.97);opacity:0}to{transform:none;opacity:1}}
+
+  /* 結構流程 */
+  .flow{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+  .flow a{flex:1;min-width:150px;text-decoration:none;color:var(--ink);border-radius:18px;padding:14px;background:var(--bgc);border:2px solid var(--c);transition:.15s}
+  .flow a:hover{transform:translateY(-3px)}
+  .flow .k{font-weight:700;color:var(--d)}
+  .flow .arrow{flex:none;align-self:center;font-size:22px;color:var(--muted)}
+  @media(max-width:640px){.flow .arrow{transform:rotate(90deg);width:100%;text-align:center}}
+
+  /* 段落卡 */
+  .para{border-radius:24px;background:#fff;border:2px solid var(--line);overflow:hidden;margin-bottom:18px}
+  .para-head{background:var(--bgc);padding:14px 20px;display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--line)}
+  .para-head .n{width:46px;height:46px;border-radius:50%;background:var(--c);color:#fff;font-size:20px;font-weight:700;display:grid;place-items:center;box-shadow:0 3px 0 var(--d);flex:none}
+  .para-head .role{font-size:13px;color:var(--d);font-weight:700}
+  .para-head h3{margin:0;font-size:19px}
+  .para-body{padding:16px 20px;display:grid;gap:14px}
+  .quote{border-left:5px solid var(--c);background:var(--bgc);border-radius:0 14px 14px 0;padding:10px 14px;font-size:17px}
+  .quote small{display:block;color:var(--muted);font-size:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:2px solid var(--c);background:#fff;border-radius:14px;padding:6px 12px;font-size:16px;text-align:left;color:var(--ink);min-width:90px;transition:.15s}
+  .chip .m{display:none;font-size:13px;color:var(--muted)}
+  .chip.open{background:var(--bgc)}
+  .chip.open .m{display:block}
+  .label{font-size:13px;font-weight:700;color:var(--d);margin-bottom:2px}
+  .gist{background:#fffbe9;border-radius:14px;padding:10px 14px}
+
+  /* 時間軸 */
+  .timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .tl{border-radius:16px;padding:10px 12px;background:#fff;border:2px solid var(--line);text-align:center}
+  .tl .y{font-weight:700;font-size:18px}
+  .tl .e{font-size:28px}
+  .tl.win{border-color:#ffd36b;background:#fffbe9}
+
+  /* 生字 */
+  .chars{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px}
+  .ch{aspect-ratio:1;border-radius:18px;border:2px solid var(--line);background:#fff;font-size:34px;font-weight:700;display:grid;place-items:center;position:relative;color:var(--ink)}
+  .ch small{position:absolute;bottom:4px;font-size:11px;color:var(--muted);font-weight:normal}
+  .ch:hover,.ch.on{border-color:var(--blue);background:var(--bluebg)}
+  .detail{margin-top:14px}
+  .detail .big{font-size:56px;font-weight:700;line-height:1;color:var(--blued)}
+  .detail ol{margin:8px 0 0;padding-left:22px}
+  .detail li{margin:4px 0}
+  .pos{display:inline-block;font-size:12px;background:var(--bluebg);color:var(--blued);border-radius:6px;padding:0 6px;margin:0 4px}
+
+  /* 形近字 */
+  .look{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .look .main{font-size:30px;font-weight:700;color:var(--blued)}
+  .look .vs{color:var(--muted)}
+  .look .o{background:#f6f2ea;border-radius:10px;padding:2px 10px}
+  .look .o b{font-size:20px}
+
+  /* 修辭分頁 */
+  .tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+  .tabs button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:8px 16px;font-size:16px;color:var(--ink)}
+  .tabs button.on{background:var(--purple);border-color:var(--purple);color:#fff;box-shadow:0 3px 0 var(--purpled)}
+
+  textarea{width:100%;min-height:64px;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-family:inherit;font-size:16px;resize:vertical;background:#fffdf8;outline:none;margin-top:6px}
+  textarea:focus{border-color:var(--orange)}
+  .saved{font-size:12px;color:var(--greend);height:16px}
+
+  /* 成語翻牌 */
+  .flip{perspective:900px;height:200px;cursor:pointer}
+  .flip .inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+  .flip.on .inner{transform:rotateY(180deg)}
+  .flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;padding:16px;border:2px solid var(--pink)}
+  .flip .f{background:var(--pinkbg);display:grid;place-items:center;text-align:center}
+  .flip .f .w{font-size:30px;font-weight:700;letter-spacing:.1em}
+  .flip .b{background:#fff;transform:rotateY(180deg);font-size:14px;overflow:auto}
+  .flip .b .w{font-weight:700;color:var(--pinkd)}
+
+  /* 六何法 */
+  .w6 .tile .q{font-size:28px}
+
+  /* 思辨題 */
+  .lv{display:inline-block;font-size:12px;border-radius:8px;padding:1px 8px;color:#fff;margin-right:6px}
+
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:36px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="home" href="00%20%E5%9C%8B%E8%AA%9E%E7%9B%AE%E9%8C%84.html">← 國語目錄</a>　<a class="home" href="../">🏠 Kyle 學習站</a></div>
+
+  <div class="hero" style="background:linear-gradient(135deg,#4795df,#6bd3d3);box-shadow:0 5px 0 #2f78bd">
+    <span class="tag">國語五上 · 第十二課 · 記敘文（故事）</span>
+    <h1>荒島上的國王</h1>
+    <p>作者：丹尼爾．笛福（英國）　｜　改寫自《魯賓遜漂流記》　｜　全文共八段</p>
+  </div>
+  <style>.hero::after{content:"🏝️"}</style>
+
+  <nav>
+    <a href="#warm">🏝️ 暖身</a><a href="#main">🎯 重點</a><a href="#map">🗺️ 結構</a><a href="#p1">📖 逐段精讀</a><a href="#mood">📈 心情折線圖</a>
+    <a href="#chars">✏️ 生字</a><a href="#look">🔍 字形字音</a><a href="#rhet">🎨 修辭</a><a href="#sent">🧱 語句句型</a>
+    <a href="#idiom">🃏 成語</a><a href="#w6">❓ 六何法</a><a href="#think">🧠 思辨</a><a href="#write">✍️ 動手寫</a>
+  </nav>
+
+  <section id="warm" style="--c:var(--orange);--d:var(--oranged)">
+    <h2><span class="no">🏝️</span>暖身：荒島生活大挑戰</h2>
+    <p style="margin-top:-6px">如果有一天，你漂流到一座無人島上，可能會遇到哪些問題？</p>
+    <div class="chips" style="--c:var(--orange);margin-bottom:12px">
+      <span class="chip">🍖 怎麼取得食物？</span><span class="chip">🧥 冷的時候怎麼辦？</span><span class="chip">🛖 住在哪裡？</span><span class="chip">🧰 需要哪些用具？</span>
+      <span class="chip">🤒 生病怎麼辦？</span><span class="chip">🐺 遇到危險怎麼保護自己？</span><span class="chip">⛵ 怎麼離開這座島？</span>
+    </div>
+    <div class="tile"><h3>💭 想一想：如果是你，會先做哪三件事？</h3>
+      <textarea data-k="warm1" placeholder="1. ……　2. ……　3. ……"></textarea><div class="saved"></div></div>
+  </section>
+
+  <section id="main" style="--c:var(--red);--d:var(--redd)">
+    <h2><span class="no">🎯</span>課文重點速覽</h2>
+    <div class="grid g3">
+      <div class="tile" style="--bgc:var(--bluebg);--bd:var(--blue)"><h3>📄 文體</h3><span style="font-size:24px;font-weight:700">記敘文（故事）</span><div class="muted">第一人稱「我」，像日記一樣</div></div>
+      <div class="tile" style="grid-column:span 2;--bgc:#fffbe9;--bd:#ffd36b"><h3>⭐ 主旨</h3>面對挑戰和挫折時，抱著<b class="hl">永不放棄</b>的精神，不斷接受磨練、設法解決難題，就能像魯賓遜一樣<b class="hl">主宰自我命運</b>，建立屬於自己的王國。
+        <div class="muted" style="margin-top:6px">換句話說：遇到再大的困難，只要不放棄、肯動腦筋、一步一步解決，就能在最艱困的地方建立自己的天地。</div></div>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="box"><h3 style="margin:0 0 6px">✏️ 寫作手法</h3>依「<b>背景 → 起因 → 經過 → 結果 → 轉折</b>」安排故事；用<b>摹寫、設問、感嘆</b>讓讀者跟著主角心情起伏；結尾用「腳印」<b>製造懸念</b>。</div>
+      <div class="box" style="background:var(--bluebg);border-color:var(--blue)"><h3 style="margin:0 0 6px">✍️ 作者：丹尼爾．笛福</h3>（1660—1731）英國小說家和新聞記者，被譽為「<b>英國小說之父</b>」。《魯賓遜漂流記》用主角自己回憶、敘述的寫法，開啟了冒險故事的先鋒，魯賓遜也成了冒險家的代名詞。</div>
+    </div>
+  </section>
+
+  <section id="map" style="--c:var(--blue);--d:var(--blued)">
+    <h2><span class="no">🗺️</span>課文結構：魯賓遜的荒島生活</h2>
+    <p class="muted" style="margin-top:-6px">困難由小而大、由近而遠，情節越來越緊張。點方塊可以跳到那一段</p>
+    <div class="flow">
+      <a href="#p1" style="--c:var(--blue);--d:var(--blued);--bgc:var(--bluebg)"><div class="k">背景</div>第 1 段<br><small>⛵ 愛冒險，19 歲出海</small></a>
+      <span class="arrow">➜</span>
+      <a href="#p2" style="--c:var(--orange);--d:var(--oranged);--bgc:var(--orangebg)"><div class="k">起因</div>第 2～3 段<br><small>🌊 船難 → 找物資</small></a>
+    </div>
+    <div class="label" style="margin-top:14px;font-size:15px">🏝️ 經過：食衣住行大挑戰（第 4～6 段）</div>
+    <div class="grid g3">
+      <a class="tile" href="#p4" style="text-decoration:none;color:inherit;--bgc:var(--greenbg);--bd:var(--green)"><h3>🛖 住</h3>山洞遇地震倒塌 → 改在平地蓋木屋</a>
+      <a class="tile" href="#p5" style="text-decoration:none;color:inherit;--bgc:var(--greenbg);--bd:var(--green)"><h3>🍞 食衣住</h3>養動物作伴、打獵農作、做器具，自給自足</a>
+      <a class="tile" href="#p6" style="text-decoration:none;color:inherit;--bgc:var(--greenbg);--bd:var(--green)"><h3>🛶 行</h3>十年後環島遇急流，奮力划回岸邊</a>
+    </div>
+    <div class="flow" style="margin-top:12px"><span class="arrow" style="flex:none">⬇️</span>
+      <a href="#p7" style="--c:var(--purple);--d:var(--purpled);--bgc:var(--purplebg)"><div class="k">結果</div>第 7 段<br><small>👑 像島上的國王</small></a>
+      <span class="arrow">➜</span>
+      <a href="#p8" style="--c:var(--red);--d:var(--redd);--bgc:var(--redbg)"><div class="k">轉折</div>第 8 段<br><small>👣 沙灘上出現腳印……</small></a>
+    </div>
+  </section>
+
+  <section>
+    <h2 style="--c:var(--green);--d:var(--greend)"><span class="no">📖</span>逐段精讀</h2>
+    <p class="muted" style="margin-top:-6px">💡 點詞語方塊可以看解釋；課文全文請對照課本。</p>
+    <div id="paras1"></div>
+  </section>
+
+  <section id="mood" style="--c:var(--purple);--d:var(--purpled)">
+    <h2><span class="no">📈</span>語文讀寫：主角心情折線圖</h2>
+    <p class="muted" style="margin-top:-6px">依照故事事件，把魯賓遜的心情高低畫成點、連成線。起伏最大的地方，往往就是故事的轉折點！點圖上的圓點可以看說明。</p>
+    <div class="box" style="padding:12px 8px"><div id="chart"></div><div id="chartNote" class="gist" style="margin:8px 10px 0">👆 點一下圖上的圓點</div></div>
+    <h3 style="margin:18px 0 10px">🔎 動手做：找出心情的證據</h3>
+    <div class="grid" id="moodTask"></div>
+  </section>
+
+  <section id="chars" style="--c:var(--blue);--d:var(--blued)">
+    <h2><span class="no">✏️</span>生字一字多義（19 字）</h2>
+    <p class="muted" style="margin-top:-6px">點一個字，看看它在不同詞語裡的意思</p>
+    <div class="chars" id="charGrid"></div>
+    <div class="box detail" id="charDetail"></div>
+  </section>
+
+  <section id="look" style="--c:var(--blue);--d:var(--blued)">
+    <h2><span class="no">🔍</span>字音字形大挑戰</h2>
+    <h3 style="margin:0 0 10px">㈠ 形近字：長得很像，別寫錯！</h3>
+    <div class="grid g2" id="lookGrid"></div>
+    <h3 style="margin:20px 0 10px">㈡ 多音字</h3>
+    <div class="grid g3" id="polyGrid"></div>
+  </section>
+
+  <section id="rhet" style="--c:var(--purple);--d:var(--purpled)">
+    <h2><span class="no">🎨</span>修辭大解密</h2>
+    <div class="tabs" id="rhetTabs"></div>
+    <div class="box" id="rhetBox"></div>
+  </section>
+
+  <section id="sent" style="--c:var(--orange);--d:var(--oranged)">
+    <h2><span class="no">🧱</span>語句與句型練習</h2>
+    <div class="tabs" id="sentTabs"></div>
+    <div class="grid g3" id="sentGrid"></div>
+  </section>
+
+  <section id="idiom" style="--c:var(--pink);--d:var(--pinkd)">
+    <h2><span class="no">🃏</span>生字延伸成語</h2>
+    <p class="muted" style="margin-top:-6px">先猜猜看意思，再點卡片翻面！</p>
+    <div class="grid g3" id="idiomGrid"></div>
+  </section>
+
+  <section id="w6" style="--c:var(--green);--d:var(--greend)">
+    <h2><span class="no">❓</span>六何法讀懂全文</h2>
+    <div class="grid g3 w6" id="w6Grid"></div>
+  </section>
+
+  <section id="think" style="--c:var(--red);--d:var(--redd)">
+    <h2><span class="no">🧠</span>思辨大挑戰</h2>
+    <div class="chips" style="margin-bottom:12px" id="lvLegend"></div>
+    <div class="grid" id="thinkGrid"></div>
+  </section>
+
+  <section id="write" style="--c:var(--orange);--d:var(--oranged)">
+    <h2><span class="no">✍️</span>動手寫：我的荒島求生計畫</h2>
+    <p class="muted" style="margin-top:-6px">想像你漂流到一座無人島，寫出三個挑戰（食、衣、住、行、禦敵、生病）、解決方法，以及當時的心情。</p>
+    <div class="grid g3" id="islandGrid"></div>
+  </section>
+
+  <footer>內容整理自自編深度學習講義；課文全文請對照課本。寫在框框裡的答案會自動存在這台裝置上。</footer>
+</div>
+<style>
+  @media(max-width:640px){[style*="grid-column:span 2"]{grid-column:auto!important}}
+  #chart svg{width:100%;height:auto;display:block}
+  #chart .pt{cursor:pointer}
+  .mrow{display:grid;grid-template-columns:1.3fr 1fr 1.6fr;gap:10px;align-items:start}
+  @media(max-width:700px){.mrow{grid-template-columns:1fr}}
+</style>
+
+<script>
+var STORE_KEY = "kyle-ch12-";
+var PARAS1 = [
+ {n:1, role:"背景", title:"喜歡冒險的少年", c:"blue",
+  quote:"……眼前一輪火紅的夕陽、閃著金光的波浪，還有如畫般的雲彩……",
+  words:[["暈船","乘船時因搖晃而頭暈，甚至嘔吐"],["劇烈","猛烈、強烈"],["黃昏","太陽將落，天快黑的時候"],["船艙","船內部容納人員或貨物的地方"],["任性","放任自己的性子，不受約束"]],
+  read:"魯賓遜從小愛冒險，十九歲不顧父母反對出海。一開始風浪大、暈船吐了又吐，他甚至氣惱自己任性；但黃昏時風浪平靜，海上的美景讓他忘了不舒服，反而<b class='hl'>更堅定航海夢</b>。這裡用<b class='hl'>視覺摹寫</b>寫出海上景色，也鋪陳他「冒險」與「堅持」的個性。",
+  gist:"魯賓遜十九歲不顧反對出海，雖然暈船，卻因海上的美景更堅定航海夢。",
+  q:"魯賓遜從出海到堅定航海夢，這個過程順利嗎？",
+  a:"不太順利。一開始風浪大、暈船很不舒服，他還氣惱自己任性；但風浪平靜後，海上的美景讓他忘了不適，從此更堅定了航海夢。"},
+ {n:2, role:"起因", title:"暴風雨與船難", c:"orange",
+  quote:"我懷著既哀傷又感恩的心情……",
+  words:[["載浮載沉","忽浮忽沉，起落不定"],["捲","自然界或人的力量將東西掀起或帶走"],["昏迷","喪失知覺，神志不清"],["命喪大海","在海上失去生命"]],
+  read:"人生的<b class='hl'>轉折點</b>：前往非洲的航程遇上暴風雨，船被巨浪捲起又拋下。他載浮載沉，用僅存的力量游向陸地，醒來發現自己被沖上岸，同伴全都死了。他在海灘立柱刻字，紀念上岸的日子（1659 年）。「<b class='hl'>既哀傷又感恩</b>」寫出劫後餘生的複雜心情。",
+  gist:"魯賓遜在暴風雨的船難中，只有自己被沖上岸，同伴全部喪生。",
+  q:"魯賓遜為什麼說自己的心情是「既哀傷又感恩」？",
+  a:"因為同伴都在船難中喪生，他很哀傷；但自己卻能活下來，所以又很感恩、覺得幸運。"},
+ {n:3, role:"起因（續）", title:"尋找生存物資", c:"orange",
+  quote:"雖然渾身是傷，但我沒時間喪氣……",
+  words:[["野獸","生長在山野間、沒有人工飼養的獸類"],["渾身","全身"],["喪氣","失去志氣或勇氣，精神頹喪"],["擱淺","船隻因水位太低而無法行進"],["礁岩","暗藏或突出水面的岩石"],["木筏","木材平紮成的水上交通工具"]],
+  read:"喜悅很快消失，他冷靜想到：這裡安全嗎？有野獸嗎？雖然渾身是傷，卻告訴自己<b class='hl'>沒時間喪氣</b>。先寫「擔心」，再寫「行動」，表現他務實、冷靜、不輕易放棄；最後爬上山頂，才發現這是一座<b class='hl'>孤島</b>。",
+  extra:'<div><div class="label">🛠️ 搬運物資三步驟</div><div class="timeline"><div class="tl"><div class="e">🏊</div><div class="y">① 趁退潮</div>游向擱淺的船，抓繩索爬上去</div><div class="tl"><div class="e">🪵</div><div class="y">② 拆木板</div>綁在一起做成木筏</div><div class="tl win"><div class="e">📦</div><div class="y">③ 分次運回</div>存糧、衣物、獵槍、斧頭</div></div></div>',
+  gist:"魯賓遜不顧傷痛，回到擱淺的船上搬運物資，並發現自己身處孤島。",
+  q:"魯賓遜在島上做的第一件事是什麼？為什麼？",
+  a:"他回到擱淺的船上尋找物資，因為要活下去，必須先找到生存必需品，例如糧食、衣物和工具。"},
+ {n:4, role:"經過一 · 住", title:"住所的難題", c:"green",
+  quote:"原來洞穴並不安全，到平地上再蓋一間木屋吧！",
+  words:[["傷痕累累","受傷後留下的傷痕很多"],["突如其來","突然發生，讓人沒有準備"],["回神","恢復精神、回過神來"],["塌","垮落、倒落"]],
+  read:"第一個生活難題是「<b class='hl'>住</b>」。他花將近一年整理山洞，沒想到地震讓洞頂倒塌，被落石打得傷痕累累。最後那句用了<b class='hl'>感嘆</b>，表現對失敗的無奈，但也看出他很快調整想法、從錯誤中學習。",
+  gist:"山洞因地震倒塌，魯賓遜決定改在平地上蓋木屋。",
+  q:"魯賓遜是怎麼解決「住」的問題的？",
+  a:"一開始他住在山洞，但山洞被地震震塌，所以他改在平地上用木頭蓋一間木屋。"},
+ {n:5, role:"經過二 · 食衣住", title:"自給自足的生活", c:"green",
+  quote:"……也能在自給自足的生活中自得其樂。",
+  words:[["鸚哥","鳥名，會學人說話"],["捏","用手指將軟東西搓捻成某種形狀"],["木臼","中間下凹的舂米器具"],["烤爐","用來烘烤食物的爐子"],["自給自足","可以獨立營生，不必仰賴他人"],["自得其樂","自己能體會其中的樂趣"]],
+  read:"他養貓、狗和鸚哥作伴，克服孤單；從沒做過木工、打獵、農作的他，學會了好多本領。作者用「<b class='hl'>過去……如今……</b>」的對比凸顯他的成長，心情從孤單漸漸變成<b class='hl'>樂觀與自得其樂</b>。",
+  extra:'<div><div class="label">🧰 魯賓遜學會的本領</div><div class="chips" style="--c:var(--green)"><span class="chip">🐱🐶🦜 養動物作伴</span><span class="chip">🛖 搭建房子</span><span class="chip">🏹 獵捕鳥獸</span><span class="chip">🌾 種植農作物</span><span class="chip">🏺 捏陶燒容器</span><span class="chip">🪵 木臼磨麥</span><span class="chip">🍞 石塊烤爐烤麵包</span></div></div>',
+  gist:"魯賓遜養動物作伴，學會打獵、農作、製作器物，過著自給自足的生活。",
+  q:"魯賓遜在島上的兩年生活是怎麼過的？",
+  a:"他養小動物陪伴自己，學會獵捕鳥獸和種植農作物，還自己製作容器、木臼和烤爐，過著自給自足的生活。"},
+ {n:6, role:"經過三 · 行", title:"環島航行遇險", c:"green",
+  quote:"難道這就是我生命的終點？不！我得努力救自己！",
+  words:[["躍躍欲試","心動技癢，急切的想嘗試一下"],["獨木舟","用一整根木頭挖成的小船"],["急流","水流很快、很猛的水"],["驚恐萬分","非常驚懼害怕"]],
+  read:"安穩十年後，愛冒險的心又<b class='hl'>躍躍欲試</b>。他做獨木舟想環島，卻被礁石擋住、被急流沖向大海。生死關頭的大喊是<b class='hl'>設問</b>（自問自答），喊出疑惑也喊出決心；「<b class='hl'>雖然……仍……</b>」表現轉折：體力快耗盡，仍奮力划回岸邊。",
+  gist:"魯賓遜製作獨木舟環島，遇到急流差點翻船，最後奮力划回岸邊。",
+  q:"「難道這就是我生命的終點？不！我得努力救自己！」用了什麼修辭？有什麼作用？",
+  a:"用了設問。他先問自己，再自己回答，把讀者心中想問的問題寫出來，引起共鳴，也表現他在危急時不放棄的決心。"},
+ {n:7, role:"結果", title:"荒島上的國王", c:"purple",
+  quote:"……覺得自己就像是這島上的國王……",
+  words:[["一望無際","一眼望去看不著邊際，形容寬廣"],["溫順","溫和順從"],["山珍海味","山野海洋出產的珍美食品"],["與世無爭","生性淡泊，與世人毫無爭執"]],
+  read:"回想一路走來，魯賓遜得到<b class='hl'>心靈的滿足</b>，覺得自己像「島上的國王」——這也是題目的由來。「獨享」「與世無爭」寫出他享受自由、不受打擾的心情。",
+  extra:'<div><div class="label">👑 國王擁有的一切</div><div class="grid g3"><div class="tile" style="--bgc:var(--purplebg);--bd:var(--purple);text-align:center"><div style="font-size:28px">🌊</div><b>國土</b><br><span class="muted">一望無際的海洋</span></div><div class="tile" style="--bgc:var(--purplebg);--bd:var(--purple);text-align:center"><div style="font-size:28px">🐱🐶🦜</div><b>子民</b><br><span class="muted">溫順的動物</span></div><div class="tile" style="--bgc:var(--purplebg);--bd:var(--purple);text-align:center"><div style="font-size:28px">🍖</div><b>美食</b><br><span class="muted">任我取用的山珍海味</span></div></div></div>',
+  gist:"魯賓遜覺得自己像島上的國王，獨享與世無爭的自由天地。",
+  q:"魯賓遜為什麼覺得自己像是島上的國王？",
+  a:"因為他回想為了求生所打造的一切，內心得到滿足，覺得自己擁有一望無際的海洋、溫順的子民和任意取用的山珍海味，整座島都是他的土地，可以獨享自由天地。"},
+ {n:8, role:"轉折", title:"沙灘上的腳印", c:"red",
+  quote:"直到有一天，在沙灘上突然出現一個人的腳印……。",
+  words:[["腳印","腳踩過留下的痕跡"],["……","刪節號：話沒說完，留下想像空間"]],
+  read:"全文<b class='hl'>最短</b>的一段，卻是<b class='hl'>最大的轉折</b>！作者在句尾用刪節號，不說接下來會怎樣，讓讀者自己猜：是朋友還是敵人？他會開心還是擔心？這種<b class='hl'>懸念</b>的寫法，吸引讀者想繼續讀《魯賓遜漂流記》。",
+  gist:"平靜的荒島生活，因沙灘上出現腳印而起了變化。",
+  q:"作者為什麼在最後用刪節號收尾？",
+  a:"用刪節號製造懸念，讓讀者想知道腳印是誰的、魯賓遜會有什麼反應，引起繼續閱讀的興趣。"}
+];
+var PARAS2 = [];
+
+var CHARS = [
+ ["烈","火",[["烈火、猛烈","形","威猛、強勁"],["剛烈、烈士","形","剛直、正義"],["烈酒","形","味道或成分很濃"],["革命先烈","名","為正義而犧牲性命的人"],["豐功偉烈","名","功業"]]],
+ ["暈","日",[["暈機、暈車","動","因外在環境產生昏亂的感覺"],["暈倒、暈厥","動","昏迷"],["頭暈眼花","形","昏亂的"]]],
+ ["昏","日",[["黃昏","名","傍晚，日暮的時候"],["昏暗、昏黃","形","光線不明"],["老眼昏花","形","不明、不清楚"],["頭昏","形","神志不清的"],["昏庸、昏君","形","不明事理的"],["昏迷、昏厥","動","喪失知覺"]]],
+ ["艙","舟",[["船艙、機艙、貨艙","名","船或飛機裡容納客人及貨物的空間"]]],
+ ["途","辵",[["旅途、半途而廢","名","道路"],["用途","名","方面、範圍"],["途徑","名","方法、方針"]]],
+ ["捲","手",[["席捲、捲起塵土","動","將東西掀起或帶走"],["捲曲、捲竹簾","動","把物品彎曲成圓筒狀"],["捲款潛逃","動","收拾後占為己有"]]],
+ ["喪","口",[["喪命、喪志、垂頭喪氣","動","失去、丟掉"]]],
+ ["獸","犬",[["野獸、禽獸、走獸","名","四足而全身有毛的脊椎動物"],["獸性、獸行","形","野蠻、不合禮法的"]]],
+ ["渾","水",[["渾身、渾然","形","全部、整個"],["渾水、渾濁","形","汙濁、不清"],["渾渾噩噩","形","糊塗"],["渾然忘我","副","完全、簡直"]]],
+ ["擱","手",[["擱置","動","放置、安放"],["延擱、耽擱","動","停留、停滯"]]],
+ ["礁","石",[["暗礁、礁石","名","水面下或浮出水面的岩石"],["珊瑚礁","名","珊瑚蟲遺骸堆積而成的岩狀物"]]],
+ ["筏","竹",[["木筏、竹筏、膠筏","名","併排編成、用來渡河的簡易交通工具"]]],
+ ["塌","土",[["倒塌、坍塌、塌陷","動","垮落、倒落"],["臉頰都塌進去了","動","低下、凹陷"]]],
+ ["捏","手",[["捏麵人、捏餃子","動","把軟東西搓捻成某種形狀"],["捏鼻子、捏一把冷汗","動","用手指夾住"],["捏造事實","動","虛構"]]],
+ ["燒","火",[["燒飯、燒水","動","加熱使物體變化"],["燃燒","動","使東西著火"],["紅燒鯉魚","動","一種烹調方法"],["燒烤、叉燒","動","烤"],["燒餅、燒鴨","形","燒烤的"],["發燒","名","體溫失常，發生高熱"]]],
+ ["臼","臼",[["石臼、磨臼","名","中間下凹的舂米器具"],["臼齒","形","形狀像臼的"]]],
+ ["烤","火",[["烤肉、烤番薯","動","放在熱源附近使其燻熟"],["拿去烤乾","動","用火烘乾"],["烤手、烤火","動","藉火取暖"]]],
+ ["爐","火",[["電爐、圍爐、瓦斯爐","名","供燃燒用的設備、器具"]]],
+ ["欲","欠",[["欲哭無淚、暢所欲言","副","想要"],["搖搖欲墜","副","將要"],["欲望、食欲","名","想得到滿足的意念"]]]
+];
+var LOOK = [
+ ["暈","暈船、暈倒",[["葷","葷食"]]],
+ ["昏","黃昏、昏暗",[["婚","結婚、婚禮"]]],
+ ["艙","船艙、貨艙",[["滄","滄桑、滄海"]]],
+ ["途","途中、用途",[["塗","糊塗、塗鴉"]]],
+ ["擱","擱淺、擱置",[["閣","閣樓、閣下"]]],
+ ["礁","礁岩、礁石",[["焦","焦急、烤焦"],["蕉","香蕉"]]],
+ ["筏","木筏、膠筏",[["伐","伐木、步伐"]]],
+ ["燒","燃燒、發燒",[["澆","澆花、澆灌"]]],
+ ["烤","烤爐、烤肉",[["拷","拷貝、拷問"]]],
+ ["爐","烤爐、圍爐",[["蘆","蘆筍、蘆葦"]]]
+];
+var POLY = [
+ ["暈",[["ㄩㄣ","暈船、暈倒、頭暈眼花"],["ㄩㄣˋ","月暈、暈開"]]],
+ ["喪",[["ㄙㄤˋ","喪命、喪失（失去）"],["ㄙㄤ","喪事、喪家"]]],
+ ["渾",[["ㄏㄨㄣˊ","渾身、渾濁"]]]
+];
+var RHET = [
+ {k:"👀 摹寫（視覺）", def:"把看到、聽到、聞到、嚐到、摸到的感受，用文字具體寫出來。描寫眼睛看見的，叫視覺摹寫。",
+  ex:[["眼前一輪火紅的夕陽、閃著金光的波浪，還有如畫般的雲彩……","用「火紅的夕陽」「如畫般的雲彩」寫天空，「閃著金光的波浪」寫海面，讓讀者自然產生畫面。"]],
+  task:"請用視覺摹寫，描寫你看到的一個美麗景色："},
+ {k:"❓ 設問", def:"刻意設計問句，自問自答或問而不答，強調某個意思，引起注意或思考。",
+  ex:[["難道這就是我生命的終點？不！我得努力救自己！","自問自答，把讀者想問的寫出來，引起共鳴。"],["不知道這裡有沒有其他人？有可怕的野獸和食人族嗎？","用問句寫出他醒來後對陌生環境的擔心。"]],
+  task:"請用「自問自答」的方式，寫出你遇到困難時的想法："},
+ {k:"❗ 感嘆", def:"碰到喜怒哀樂的事時，借助感嘆的方式強調內心情感，引起讀者共鳴。",
+  ex:[["原來洞穴並不安全，到平地上再蓋一間木屋吧！","表現對困境的感嘆；句尾的「！」也表達重新下定決心的心情。"]],
+  task:"請用感嘆的句子，表達你遇到意外狀況時的心情："}
+];
+var SENTGROUPS = [
+ {k:"㈠ 短語", items:[
+  {p:"一＋量詞＋形容詞＋的＋名詞", t:"短語", d:"加上量詞和形容詞，描繪事物的特質。", src:"一輪火紅的夕陽", ex:["一本精采的小說","一朵嬌豔的玫瑰","一碗熱騰騰的湯"]},
+  {p:"（動作）＋的＋名詞", t:"短語", d:"描繪事物的特性或狀態。", src:"閃著金光的波浪", ex:["寫滿回憶的日記","冒著白煙的熱湯","飄著花香的庭院"]}]},
+ {k:"㈡ 詞語造句（10 個）", items:[
+  {p:"載浮載沉", t:"詞語", d:"忽浮忽沉，起落不定。", src:"載浮載沉的我與巨浪對抗……", ex:["他在商場上奮鬥數年，載浮載沉，吃了不少苦。"]},
+  {p:"死裡逃生", t:"詞語", d:"從非常危險的情況中脫身。", src:"然而，死裡逃生的喜悅很快就消失了。", ex:["地震當天，大家及時跑到空曠處，才能死裡逃生。"]},
+  {p:"傷痕累累", t:"詞語", d:"受傷後留下的傷痕很多。", src:"被落石打得傷痕累累……", ex:["經過數十年的使用，這張桌子已是傷痕累累。"]},
+  {p:"自給自足", t:"詞語", d:"可以獨立營生，不必仰賴他人。", src:"在自給自足的生活中自得其樂。", ex:["這個小村莊物產豐饒，多年來都能自給自足。"]},
+  {p:"自得其樂", t:"詞語", d:"自己能體會其中的樂趣。", src:"……也能在自給自足的生活中自得其樂。", ex:["別人覺得古書難懂，他卻沉浸其中，自得其樂。"]},
+  {p:"躍躍欲試", t:"詞語", d:"心動技癢，急切的想嘗試一下。", src:"一顆想探險的心躍躍欲試。", ex:["得知自行車大賽要舉行，各路好手都躍躍欲試。"]},
+  {p:"驚恐萬分", t:"詞語", d:"非常驚懼害怕。", src:"那生死一瞬間的畫面仍令人驚恐萬分。", ex:["飛機引擎故障的消息一傳出，乘客都驚恐萬分。"]},
+  {p:"一望無際", t:"詞語", d:"一眼望去看不到邊際，形容寬廣。", src:"擁有一望無際的海洋。", ex:["一望無際的麥苗在向我們招手。"]},
+  {p:"山珍海味", t:"詞語", d:"泛指珍異豐盛的菜肴。", src:"還有任我取用的山珍海味。", ex:["縱使有山珍海味，還是比不過與家人一同用餐的溫暖。"]},
+  {p:"與世無爭", t:"詞語", d:"生性淡泊，與世人毫無爭執。", src:"我一個人獨享這與世無爭的自由天地。", ex:["他功成身退，從此做個與世無爭的人。"]}]},
+ {k:"㈢ 句型", items:[
+  {p:"雖然……仍……", t:"轉折複句", d:"後面的意思和前面<b>相反或相對</b>。", src:"雖然體力已快耗盡，我仍奮力向岸邊划。", ex:["雖然火勢已控制住，消防人員仍細心檢查是否還有餘燼。","雖然天氣很冷，同學們仍準時到操場集合。"]}]}
+];
+var SENT = [];
+var IDIOMS = [
+ ["老馬識途","比喻有經驗的人熟悉情況，容易把事情做好。","攀登這座山峰，少了老馬識途的人帶路，很容易迷路。",""],
+ ["捲土重來","失敗後重新整頓，再次來過。","我軍戰敗後毫不氣餒，立刻重整旗鼓，捲土重來。","近：東山再起｜反：一蹶不振"],
+ ["垂頭喪氣","低垂著頭，意氣消沉的樣子。","與其垂頭喪氣，不如振作精神，重新出發。","近：愁眉苦臉｜反：揚眉吐氣"],
+ ["困獸猶鬥","被圍困的野獸仍作最後搏鬥；比喻處於絕境仍奮力抵抗。","敵人雖然已被包圍，仍在作困獸猶鬥的掙扎。","反：束手就擒"],
+ ["死心塌地","心意已定，不再改變。","災民還是死心塌地守著殘破的家園，不肯離開。","反：三心二意"],
+ ["另起爐灶","另立門戶；或捨棄舊事物，重新來過。","他原本在餐廳當廚師，如今另起爐灶，開了一間餐廳。","反：墨守成規"]
+];
+var W6 = [
+ ["👤","人物 Who","魯賓遜（我）；船難中喪生的同伴；島上陪伴他的貓、狗、鸚哥"],
+ ["📌","事情 What","魯賓遜船難後漂流到荒島，克服食衣住行的種種難題，建立屬於自己的小天地"],
+ ["⏰","時間 When","19 歲出海 → 多年後遇暴風雨（1659 年）→ 島上兩年 → 安穩十年後環島遇險 → 有一天出現腳印"],
+ ["📍","地點 Where","英國約克夏（故鄉）→ 海上 → 荒島（山洞、木屋、海灘）"],
+ ["🤔","原因 Why","從小愛冒險，不顧父母反對出海；遇船難後，為了活下去必須自己想辦法"],
+ ["🛠️","經過 How","找物資 → 山洞遇地震 → 蓋木屋 → 養動物、打獵、農作、製器具 → 環島遇急流 → 像國王 → 發現腳印"]
+];
+var LV = {"提取訊息":["#6bb7ff","答案可以直接在課文找到"],"推論訊息":["#5fcf8f","根據線索自己推敲"],"詮釋整合":["#ffb85c","統整多處內容說出理解"],"比較評估":["#ff8a8a","說出自己的看法和理由"]};
+var THINK = [
+ ["提取訊息","魯賓遜從小就喜歡什麼事？他有什麼夢想？","魯賓遜從小就喜歡冒險，他想要出海航行。"],
+ ["推論訊息","魯賓遜從出海到堅定他的航海夢，這當中的過程順利嗎？","不順利。一開始因為暈船不舒服而氣惱自己的任性，但風平浪靜後，海上的美景讓他忘記不適，從此堅定了航海夢。"],
+ ["提取訊息","魯賓遜航行多年後，碰上什麼事件，讓人生有了很大的轉折？","在前往非洲的航程中遇上暴風雨，同伴全都喪生，只有他被沖上岸死裡逃生，之後一個人在荒島上展開全新的生活。"],
+ ["詮釋整合","魯賓遜在面臨各種生存挑戰時，心情可能有哪些變化？","自由作答。例如：暴風雨時驚恐 → 活下來激動 → 同伴死了悲傷 → 地震時害怕 → 有動物陪伴欣慰 → 學會本領滿足 → 獨木舟遇險恐懼 → 安穩後平靜 → 看到腳印疑惑。"],
+ ["提取訊息","魯賓遜為什麼覺得自己像是島上的國王？","他回想為了求生所打造的一切，得到心靈的滿足，覺得自己擁有一望無際的海洋、溫順的子民和任他取用的山珍海味，整座島都是他的土地。"],
+ ["推論訊息","當魯賓遜突然看見海灘上的腳印時，你覺得他可能有什麼反應？","自由作答。例如：開心——島上可能有人作伴；奇怪——以前從未見過別人的腳印；擔心——不知道腳印的主人是友善還是有敵意。"],
+ ["詮釋整合","你在魯賓遜身上看到了哪些人格特質？請從課文找出證據。","自由作答。例如：任性固執（19 歲堅持出海）；勇敢堅強（船沉後努力游向荒島）；沉著冷靜（雖然害怕仍冷靜分析狀況）；樂觀勤奮（努力獵捕、農作，樂觀面對一切）。"],
+ ["比較評估","作者透過魯賓遜的故事，傳遞了哪些值得我們學習的訊息？","自由作答。例如：身處逆境更要冷靜思考、勇敢面對；孤立無援時要抱持希望；要有永不放棄的意志力，努力想辦法解決困難。"],
+ ["比較評估","主角遭遇的困難可以調換順序嗎？作者為什麼這樣安排？","不適合調換。困難依序是找物資 → 找住所 → 克服孤單 → 覓食 → 冒險環島，由小而大、由近而遠，從食衣住行到挑戰大自然，難度越來越高，情節越來越緊張；調換順序會降低故事的流暢與精采。"]
+];
+var MOOD = [
+ ["首次航行",4,"興奮","風浪平靜後看見美景，更堅定航海夢"],
+ ["遇到船難",0,"驚嚇","暴風雨把船捲起又拋入海中"],
+ ["死裡逃生",3,"感恩","同伴喪生很哀傷，但自己活下來很感恩"],
+ ["設法生存",1,"擔心","擔心有沒有野獸和食人族，發現是孤島"],
+ ["自給自足",4,"快樂","烤出麵包，快樂得無法形容"],
+ ["環島遇險",0,"驚恐","被急流沖向大海，差點翻船"],
+ ["獨享荒島",4,"滿足","覺得自己像島上的國王"],
+ ["發現腳印",1,"不安","沙灘上突然出現陌生人的腳印……"]
+];
+var MOODTASK = [
+ ["🌊 船被暴風雨打翻，同伴喪生，自己被沖上岸","既哀傷又感恩：同伴都喪生很哀傷，自己活下來很感恩（「我懷著既哀傷又感恩的心情」）。"],
+ ["🍞 用泥土捏出容器、烤出香氣十足的麵包","快樂、滿足：「當下的快樂簡直無法形容」。"],
+ ["👣 沙灘上突然出現一個人的腳印","疑惑、不安或期待：島上以前只有他一個人，不知道腳印的主人是誰、是不是友善。"]
+];
+</script>
+<script>
+var $ = function(s){return document.querySelector(s);};
+var store = {get:function(k){try{return localStorage.getItem(STORE_KEY+k)||"";}catch(e){return "";}},
+             set:function(k,v){try{localStorage.setItem(STORE_KEY+k,v);}catch(e){}}};
+function revealBtn(label, html){
+  return '<button class="reveal" onclick="var a=this.nextElementSibling;a.classList.toggle(\'show\');this.textContent=a.classList.contains(\'show\')?\'🙈 收起來\':\''+label+'\'">'+label+'</button><div class="ans">'+html+'</div>';
+}
+function paraHTML(p){
+  var c="var(--"+p.c+")", d="var(--"+p.c+"d)", bg="var(--"+p.c+"bg)";
+  return '<div class="para" id="p'+p.n+'" style="--c:'+c+';--d:'+d+';--bgc:'+bg+'">'+
+    '<div class="para-head"><div class="n">'+(p.sn||p.n)+'</div><div><div class="role">'+p.role+'</div><h3>'+p.title+'</h3></div></div>'+
+    '<div class="para-body">'+
+      '<div class="quote">'+p.quote+'<small>課文關鍵句</small></div>'+
+      '<div><div class="label">🔤 重要詞語（點一下看解釋）</div><div class="chips">'+
+        p.words.map(function(w){return '<button class="chip" onclick="this.classList.toggle(\'open\')"><b>'+w[0]+'</b><span class="m">'+w[1]+'</span></button>';}).join("")+
+      '</div></div>'+
+      '<div><div class="label">📘 讀懂這一段</div>'+p.read+'</div>'+(p.extra||"")+
+      '<div class="gist"><div class="label">📝 段落大意</div>'+p.gist+'</div>'+
+      '<div><div class="label">🤔 想一想</div>'+p.q+
+        (p.input?'<textarea data-k="p'+p.n+'" placeholder="寫下你學到的…"></textarea><div class="saved"></div>':'<br>')+
+        revealBtn("👀 看參考答案",p.a)+'</div>'+
+    '</div></div>';
+}
+$("#paras1").innerHTML = PARAS1.map(paraHTML).join("");
+if($("#paras2")) $("#paras2").innerHTML = PARAS2.map(paraHTML).join("");
+
+function showChar(i){
+  var c=CHARS[i];
+  document.querySelectorAll(".ch").forEach(function(b,j){b.classList.toggle("on",i===j);});
+  $("#charDetail").innerHTML='<div style="display:flex;gap:16px;align-items:center"><div class="big">'+c[0]+'</div><div class="muted">部首：<b style="color:var(--ink)">'+c[1]+'</b><br>'+c[2].length+' 種用法</div></div><ol>'+
+    c[2].map(function(m){return '<li><b>'+m[0]+'</b><span class="pos">'+m[1]+'</span>'+m[2]+'</li>';}).join("")+'</ol>';
+}
+$("#charGrid").innerHTML = CHARS.map(function(c,i){return '<button class="ch" onclick="showChar('+i+')">'+c[0]+'<small>'+c[1]+'部</small></button>';}).join("");
+showChar(0);
+
+$("#lookGrid").innerHTML = LOOK.map(function(l){
+  return '<div class="tile"><div class="look"><span class="main">'+l[0]+'</span><span class="muted" style="font-size:14px">'+l[1]+'</span><span class="vs">≠</span>'+
+    l[2].map(function(o){return '<span class="o"><b>'+o[0]+'</b> <small>'+o[1]+'</small></span>';}).join("")+'</div></div>';
+}).join("");
+if($("#polyGrid")) $("#polyGrid").innerHTML = POLY.map(function(p){
+  return '<div class="tile" style="--bgc:var(--bluebg);--bd:var(--blue)"><h3><span style="font-size:30px">'+p[0]+'</span></h3>'+
+    p[1].map(function(r){return '<div><b>'+r[0]+'</b>　'+r[1]+'</div>';}).join("")+'</div>';
+}).join("");
+
+function showRhet(i){
+  var r=RHET[i];
+  document.querySelectorAll("#rhetTabs button").forEach(function(b,j){b.classList.toggle("on",i===j);});
+  $("#rhetBox").innerHTML='<div class="label">📌 定義</div>'+r.def+
+    r.ex.map(function(e){return '<div class="quote" style="--c:var(--purple);--bgc:var(--purplebg);margin-top:12px">'+e[0]+'<small>課文舉例</small></div><div class="muted" style="margin-top:4px">💡 '+e[1]+'</div>';}).join("")+
+    '<div class="label" style="margin-top:14px">✏️ 小試身手</div>'+r.task+'<textarea data-k="rhet'+i+'" placeholder="寫在這裡…"></textarea><div class="saved"></div>';
+  bindText();
+}
+$("#rhetTabs").innerHTML = RHET.map(function(r,i){return '<button onclick="showRhet('+i+')">'+r.k+'</button>';}).join("");
+
+if(SENT.length) $("#sentGrid").innerHTML = SENT.map(function(s,i){
+  return '<div class="tile" style="--bgc:var(--orangebg);--bd:var(--orange)"><h3 style="font-size:20px">'+s.p+'</h3><span class="pos" style="background:#fff;color:var(--oranged);margin:0">'+s.t+'</span>'+
+    '<p style="margin:8px 0">'+s.d+'</p><div class="quote" style="--c:var(--orange);--bgc:#fff;font-size:15px">'+s.src+'<small>課文原句</small></div>'+
+    revealBtn("💡 看參考例句", s.ex.join("<br>"))+
+    '<div class="label" style="margin-top:10px">✏️ 自己造句</div><textarea data-k="sent'+i+'" placeholder="'+s.p+'"></textarea><div class="saved"></div></div>';
+}).join("");
+
+$("#idiomGrid").innerHTML = IDIOMS.map(function(d){
+  return '<div class="flip" onclick="this.classList.toggle(\'on\')"><div class="inner">'+
+    '<div class="f"><div><div class="w">'+d[0]+'</div><small class="muted">👆 點我翻面</small></div></div>'+
+    '<div class="b"><div class="w">'+d[0]+'</div>'+d[1]+'<div class="muted" style="margin-top:6px">例：'+d[2]+'</div>'+(d[3]?'<div style="margin-top:4px;color:var(--pinkd)">'+d[3]+'</div>':'')+'</div></div></div>';
+}).join("");
+
+$("#w6Grid").innerHTML = W6.map(function(w){
+  return '<div class="tile" style="--bgc:var(--greenbg);--bd:var(--green)"><div class="q">'+w[0]+'</div><h3>'+w[1]+'</h3>'+revealBtn("👀 想好了，看答案",w[2])+'</div>';
+}).join("");
+
+$("#lvLegend").innerHTML = Object.keys(LV).map(function(k,i){return '<span class="chip" style="--c:'+LV[k][0]+';cursor:default"><span class="lv" style="background:'+LV[k][0]+'">'+(i+1)+'</span><b>'+k+'</b><span class="m" style="display:block">'+LV[k][1]+'</span></span>';}).join("");
+$("#thinkGrid").innerHTML = THINK.map(function(t,i){
+  return '<div class="tile"><div><span class="lv" style="background:'+LV[t[0]][0]+'">'+t[0]+'</span><b>第 '+(i+1)+' 題</b></div><div style="margin:6px 0">'+t[1]+'</div>'+
+    '<textarea data-k="think'+i+'" placeholder="先寫下你的答案…"></textarea><div class="saved"></div>'+revealBtn("👀 看參考答案",t[2])+'</div>';
+}).join("");
+
+function bindText(){
+  document.querySelectorAll("textarea[data-k]").forEach(function(t){
+    if(t._b) return; t._b=1;
+    t.value = store.get(t.dataset.k);
+    var tm; t.addEventListener("input",function(){
+      store.set(t.dataset.k,t.value);
+      var s=t.nextElementSibling; if(s&&s.classList.contains("saved")){s.textContent="✓ 已儲存"; clearTimeout(tm); tm=setTimeout(function(){s.textContent="";},1200);}
+    });
+  });
+}
+showRhet(0);
+bindText();
+/* 語句句型分頁 */
+if (typeof SENTGROUPS !== "undefined") {
+  window.showSent = function(g){
+    document.querySelectorAll("#sentTabs button").forEach(function(b,j){b.classList.toggle("on",g===j);});
+    $("#sentGrid").innerHTML = SENTGROUPS[g].items.map(function(s,i){
+      var k="sent"+g+"_"+i;
+      return '<div class="tile" style="--bgc:var(--orangebg);--bd:var(--orange)"><h3 style="font-size:19px">'+s.p+'</h3><span class="pos" style="background:#fff;color:var(--oranged);margin:0">'+s.t+'</span>'+
+        '<p style="margin:8px 0">'+s.d+'</p><div class="quote" style="--c:var(--orange);--bgc:#fff;font-size:15px">'+s.src+'<small>課文原句</small></div>'+
+        revealBtn("💡 看參考例句", s.ex.join("<br>"))+
+        '<div class="label" style="margin-top:10px">✏️ 自己造句</div><textarea data-k="'+k+'" placeholder="寫在這裡…"></textarea><div class="saved"></div></div>';
+    }).join("");
+    bindText();
+  };
+  $("#sentTabs").innerHTML = SENTGROUPS.map(function(g,i){return '<button onclick="showSent('+i+')">'+g.k+'</button>';}).join("");
+  showSent(SENTGROUPS.length-1);
+}
+
+/* 心情折線圖 */
+if (typeof MOOD !== "undefined") {
+  var LEVELS=["😱 害怕","😟 擔心","😐 普通","😌 平靜安心","😄 很愉快"];
+  var W=820,H=350,L=120,R=20,T=48,B=58, n=MOOD.length;
+  var x=function(i){return L+(W-L-R)*(i+.5)/n;}, y=function(v){return T+(H-T-B)*(4-v)/4;};
+  var svg='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" font-family="inherit">';
+  LEVELS.forEach(function(l,v){svg+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#efe6d6" stroke-dasharray="4 4"/><text x="'+(L-10)+'" y="'+(y(v)+5)+'" text-anchor="end" font-size="14" fill="#8a8277">'+l+'</text>';});
+  svg+='<polyline fill="none" stroke="#b48cff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" points="'+MOOD.map(function(m,i){return x(i)+","+y(m[1]);}).join(" ")+'"/>';
+  MOOD.forEach(function(m,i){
+    var c=m[1]>=3?"#5fcf8f":m[1]<=0?"#ff8a8a":"#ffb85c";
+    svg+='<g class="pt" data-i="'+i+'"><circle cx="'+x(i)+'" cy="'+y(m[1])+'" r="16" fill="'+c+'" stroke="#fff" stroke-width="3"/><text x="'+x(i)+'" y="'+(y(m[1])-24)+'" text-anchor="middle" font-size="14" font-weight="700" fill="#3a3530" stroke="#fff" stroke-width="5" paint-order="stroke">'+m[2]+'</text></g>'+
+      '<text x="'+x(i)+'" y="'+(H-B+28)+'" text-anchor="middle" font-size="14" fill="#3a3530">'+m[0]+'</text>';
+  });
+  $("#chart").innerHTML = svg+'</svg>';
+  document.querySelectorAll("#chart .pt").forEach(function(g){
+    g.onclick=function(){var m=MOOD[+g.dataset.i]; $("#chartNote").innerHTML='<b>'+m[0]+'：'+m[2]+'</b>　'+m[3];};
+  });
+  $("#moodTask").innerHTML = MOODTASK.map(function(t,i){
+    return '<div class="tile mrow"><div><b>'+t[0]+'</b></div><div><div class="label">魯賓遜的心情</div><textarea data-k="mood'+i+'a" style="min-height:44px" placeholder="心情"></textarea><div class="saved"></div></div>'+
+      '<div><div class="label">我的理由（課文哪裡看得出來？）</div><textarea data-k="mood'+i+'b" style="min-height:44px" placeholder="理由"></textarea><div class="saved"></div>'+revealBtn("💡 參考",t[1])+'</div></div>';
+  }).join("");
+  $("#islandGrid").innerHTML = ["一","二","三"].map(function(c,i){
+    return '<div class="tile" style="--bgc:var(--orangebg);--bd:var(--orange)"><h3>🏝️ 挑戰'+c+'</h3>'+
+      '<div class="label">挑戰</div><textarea data-k="isl'+i+'a" style="min-height:44px" placeholder="例如：找不到乾淨的水"></textarea><div class="saved"></div>'+
+      '<div class="label">解決方法</div><textarea data-k="isl'+i+'b" style="min-height:44px" placeholder="我會……"></textarea><div class="saved"></div>'+
+      '<div class="label">當時的心情</div><textarea data-k="isl'+i+'c" style="min-height:44px" placeholder="心情"></textarea><div class="saved"></div></div>';
+  }).join("");
+  bindText();
+}
+</script>
+</body>
+</html>

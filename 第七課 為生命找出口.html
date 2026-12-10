@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>五上 第七課《為生命找出口》</title>
+<style>
+  :root{--bg:#fff9ef;--card:#fff;--ink:#3a3530;--muted:#8a8277;--line:#efe6d6;
+    --red:#ff8a8a;--redd:#e06767;--redbg:#fff0f0;
+    --blue:#6bb7ff;--blued:#4795df;--bluebg:#eef6ff;
+    --green:#5fcf8f;--greend:#3daf6e;--greenbg:#ebf9f1;
+    --orange:#ffb85c;--oranged:#e2973a;--orangebg:#fff5e6;
+    --purple:#b48cff;--purpled:#946bdf;--purplebg:#f3ecff;
+    --pink:#ff9ccf;--pinkd:#e17bb0;--pinkbg:#fff0f7}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.75;
+    font-family:"jf-openhuninn","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+    background-image:radial-gradient(#f3e6cc 1.2px,transparent 1.2px);background-size:22px 22px}
+  .wrap{max-width:960px;margin:0 auto;padding:0 16px 60px}
+  button{font-family:inherit;cursor:pointer}
+  .top{padding:14px 0 0}
+  .home{color:var(--muted);text-decoration:none;font-size:14px}
+
+  /* 標題區 */
+  .hero{background:linear-gradient(135deg,#ff9a8a,#ffb85c);color:#fff;border-radius:26px;padding:26px 24px;margin-top:12px;position:relative;overflow:hidden;box-shadow:0 5px 0 #e2876a}
+  .hero::after{content:"🔥";position:absolute;right:18px;bottom:-14px;font-size:110px;opacity:.25}
+  .hero .tag{display:inline-block;background:rgba(255,255,255,.3);border-radius:999px;padding:2px 12px;font-size:14px}
+  .hero h1{margin:8px 0 4px;font-size:34px;letter-spacing:.05em}
+  .hero p{margin:0;opacity:.95}
+
+  /* 目錄 */
+  nav{position:sticky;top:0;z-index:5;background:rgba(255,249,239,.92);backdrop-filter:blur(6px);padding:10px 0;margin:10px 0 0;display:flex;gap:6px;overflow-x:auto}
+  nav a{flex:none;text-decoration:none;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px}
+  nav a:hover{border-color:var(--orange)}
+
+  /* 區塊 */
+  section{margin-top:30px;scroll-margin-top:60px}
+  h2{display:flex;align-items:center;gap:10px;font-size:23px;margin:0 0 14px}
+  h2 .no{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#fff;font-size:20px;background:var(--c);box-shadow:0 3px 0 var(--d);flex:none}
+  .box{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px 20px}
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .tile{border-radius:20px;padding:16px 18px;background:var(--bgc,#fff);border:2px solid var(--bd,var(--line))}
+  .tile h3{margin:0 0 6px;font-size:17px;display:flex;align-items:center;gap:6px}
+  .muted{color:var(--muted)}
+  b.hl{background:linear-gradient(transparent 55%,#ffe08a 55%);font-weight:700}
+
+  /* 揭曉按鈕 */
+  .reveal{border:2px dashed var(--bd,var(--line));background:#fff;border-radius:12px;padding:6px 14px;font-size:14px;color:var(--ink);margin-top:8px}
+  .reveal:hover{border-style:solid}
+  .ans{display:none;margin-top:8px;padding:10px 14px;border-radius:12px;background:#fffbe9;border-left:5px solid #ffd36b}
+  .ans.show{display:block;animation:pop .25s}
+  @keyframes pop{from{transform:scale(.97);opacity:0}to{transform:none;opacity:1}}
+
+  /* 結構流程 */
+  .flow{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+  .flow a{flex:1;min-width:150px;text-decoration:none;color:var(--ink);border-radius:18px;padding:14px;background:var(--bgc);border:2px solid var(--c);transition:.15s}
+  .flow a:hover{transform:translateY(-3px)}
+  .flow .k{font-weight:700;color:var(--d)}
+  .flow .arrow{flex:none;align-self:center;font-size:22px;color:var(--muted)}
+  @media(max-width:640px){.flow .arrow{transform:rotate(90deg);width:100%;text-align:center}}
+
+  /* 段落卡 */
+  .para{border-radius:24px;background:#fff;border:2px solid var(--line);overflow:hidden;margin-bottom:18px}
+  .para-head{background:var(--bgc);padding:14px 20px;display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--line)}
+  .para-head .n{width:46px;height:46px;border-radius:50%;background:var(--c);color:#fff;font-size:20px;font-weight:700;display:grid;place-items:center;box-shadow:0 3px 0 var(--d);flex:none}
+  .para-head .role{font-size:13px;color:var(--d);font-weight:700}
+  .para-head h3{margin:0;font-size:19px}
+  .para-body{padding:16px 20px;display:grid;gap:14px}
+  .quote{border-left:5px solid var(--c);background:var(--bgc);border-radius:0 14px 14px 0;padding:10px 14px;font-size:17px}
+  .quote small{display:block;color:var(--muted);font-size:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:2px solid var(--c);background:#fff;border-radius:14px;padding:6px 12px;font-size:16px;text-align:left;color:var(--ink);min-width:90px;transition:.15s}
+  .chip .m{display:none;font-size:13px;color:var(--muted)}
+  .chip.open{background:var(--bgc)}
+  .chip.open .m{display:block}
+  .label{font-size:13px;font-weight:700;color:var(--d);margin-bottom:2px}
+  .gist{background:#fffbe9;border-radius:14px;padding:10px 14px}
+
+  /* 時間軸 */
+  .timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .tl{border-radius:16px;padding:10px 12px;background:#fff;border:2px solid var(--line);text-align:center}
+  .tl .y{font-weight:700;font-size:18px}
+  .tl .e{font-size:28px}
+  .tl.win{border-color:#ffd36b;background:#fffbe9}
+
+  /* 生字 */
+  .chars{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px}
+  .ch{aspect-ratio:1;border-radius:18px;border:2px solid var(--line);background:#fff;font-size:34px;font-weight:700;display:grid;place-items:center;position:relative;color:var(--ink)}
+  .ch small{position:absolute;bottom:4px;font-size:11px;color:var(--muted);font-weight:normal}
+  .ch:hover,.ch.on{border-color:var(--blue);background:var(--bluebg)}
+  .detail{margin-top:14px}
+  .detail .big{font-size:56px;font-weight:700;line-height:1;color:var(--blued)}
+  .detail ol{margin:8px 0 0;padding-left:22px}
+  .detail li{margin:4px 0}
+  .pos{display:inline-block;font-size:12px;background:var(--bluebg);color:var(--blued);border-radius:6px;padding:0 6px;margin:0 4px}
+
+  /* 形近字 */
+  .look{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .look .main{font-size:30px;font-weight:700;color:var(--blued)}
+  .look .vs{color:var(--muted)}
+  .look .o{background:#f6f2ea;border-radius:10px;padding:2px 10px}
+  .look .o b{font-size:20px}
+
+  /* 修辭分頁 */
+  .tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+  .tabs button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:8px 16px;font-size:16px;color:var(--ink)}
+  .tabs button.on{background:var(--purple);border-color:var(--purple);color:#fff;box-shadow:0 3px 0 var(--purpled)}
+
+  textarea{width:100%;min-height:64px;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-family:inherit;font-size:16px;resize:vertical;background:#fffdf8;outline:none;margin-top:6px}
+  textarea:focus{border-color:var(--orange)}
+  .saved{font-size:12px;color:var(--greend);height:16px}
+
+  /* 成語翻牌 */
+  .flip{perspective:900px;height:200px;cursor:pointer}
+  .flip .inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+  .flip.on .inner{transform:rotateY(180deg)}
+  .flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;padding:16px;border:2px solid var(--pink)}
+  .flip .f{background:var(--pinkbg);display:grid;place-items:center;text-align:center}
+  .flip .f .w{font-size:30px;font-weight:700;letter-spacing:.1em}
+  .flip .b{background:#fff;transform:rotateY(180deg);font-size:14px;overflow:auto}
+  .flip .b .w{font-weight:700;color:var(--pinkd)}
+
+  /* 六何法 */
+  .w6 .tile .q{font-size:28px}
+
+  /* 思辨題 */
+  .lv{display:inline-block;font-size:12px;border-radius:8px;padding:1px 8px;color:#fff;margin-right:6px}
+
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:36px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="home" href="00%20%E5%9C%8B%E8%AA%9E%E7%9B%AE%E9%8C%84.html">← 國語目錄</a>　<a class="home" href="../">🏠 Kyle 學習站</a></div>
+
+  <div class="hero" style="background:linear-gradient(135deg,#6bb7ff,#5fcf8f);box-shadow:0 5px 0 #3d9ac9">
+    <span class="tag">國語五上 · 第七課 · 記敘文</span>
+    <h1>為生命找出口</h1>
+    <p>作者：劉俠（杏林子）　｜　改寫自《生之歌》　｜　兩個故事共八段</p>
+  </div>
+  <style>.hero::after{content:"🦅"}</style>
+
+  <nav>
+    <a href="#warm">🐟 暖身</a><a href="#main">🎯 重點</a><a href="#map">🗺️ 結構</a><a href="#s1">🦅 一路逆風</a><a href="#s2">🕷️ 小蜘蛛</a>
+    <a href="#chars">✏️ 生字</a><a href="#look">🔍 字形字音</a><a href="#rhet">🎨 修辭</a><a href="#sent">🧱 句型</a>
+    <a href="#idiom">🃏 成語</a><a href="#w6">❓ 六何法</a><a href="#think">🧠 思辨</a><a href="#write">✍️ 寫作</a>
+  </nav>
+
+  <!-- 暖身 -->
+  <section id="warm" style="--c:var(--orange);--d:var(--oranged)">
+    <h2><span class="no">🐟</span>暖身：你會怎麼做？</h2>
+    <div class="grid g2">
+      <div class="tile" style="--bgc:var(--orangebg);--bd:var(--orange)">
+        <h3>🎨 漫畫情境</h3>
+        一群鮭魚準備<b class="hl">逆流而上</b>，返鄉的路上充滿挑戰。有的鮭魚一路衝上來，也彼此加油打氣。
+      </div>
+      <div class="tile">
+        <h3>💭 想一想</h3>
+        動物遇到環境的考驗，會努力克服困難延續生命。當<b>你</b>遇到困難時，可以怎麼做？
+        <textarea data-k="warm1" placeholder="寫下你的想法…"></textarea><div class="saved"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 重點 -->
+  <section id="main" style="--c:var(--red);--d:var(--redd)">
+    <h2><span class="no">🎯</span>課文重點速覽</h2>
+    <div class="grid g3">
+      <div class="tile" style="--bgc:var(--bluebg);--bd:var(--blue)"><h3>📄 文體</h3><span style="font-size:26px;font-weight:700">記敘文</span><div class="muted">藉故事說出人生的道理</div></div>
+      <div class="tile" style="grid-column:span 2;--bgc:#fffbe9;--bd:#ffd36b"><h3>⭐ 主旨</h3>順境使人<b class="hl">好逸惡勞</b>，只有在<b class="hl">逆境</b>中，才能磨練出堅強的意志；遇到困難時，要像小鷹、小蜘蛛一樣，不害怕、不放棄。
+        <div class="muted" style="margin-top:6px">換句話說：困難不是壞事，而是一種訓練。</div></div>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="box"><h3 style="margin:0 0 6px">✏️ 寫作手法</h3>兩個故事都<b>先把事情寫清楚</b>，最後<b>再說出自己的體悟</b>，讓讀者從故事中得到啟示。</div>
+      <div class="box" style="background:#fffbe9;border-color:#ffd36b"><h3 style="margin:0 0 6px">💬 名言小語</h3>
+        <div style="font-size:18px;font-weight:700">逆境是通往真理的一條道路。</div><div class="muted">——英國　拜倫</div>
+        <div style="margin-top:6px;font-size:14px">意思：困難和不順利的處境，反而是讓人認識真理、獲得成長的道路。</div></div>
+    </div>
+  </section>
+
+  <!-- 結構 -->
+  <section id="map" style="--c:var(--blue);--d:var(--blued)">
+    <h2><span class="no">🗺️</span>課文結構地圖</h2>
+    <p class="muted" style="margin-top:-6px">兩個故事都是「先寫事例，最後說出想法」。點方塊可以跳到那一段</p>
+    <div class="label" style="color:var(--blued);font-size:15px">🦅 〈一路逆風〉</div>
+    <div class="flow">
+      <a href="#p1" style="--c:var(--blue);--d:var(--blued);--bgc:var(--bluebg)"><div class="k">事例：飛機</div>第 1 段<br><small>✈️ 起降要逆風才平穩</small></a>
+      <span class="arrow">➜</span>
+      <a href="#p2" style="--c:var(--blue);--d:var(--blued);--bgc:var(--bluebg)"><div class="k">事例：老鷹</div>第 2～3 段<br><small>🦅 峭壁上頂風練飛</small></a>
+      <span class="arrow">➜</span>
+      <a href="#p4" style="--c:var(--purple);--d:var(--purpled);--bgc:var(--purplebg)"><div class="k">作者體悟</div>第 4 段<br><small>💡 逆境磨練堅強意志</small></a>
+    </div>
+    <div class="label" style="color:var(--greend);font-size:15px;margin-top:14px">🕷️ 〈小蜘蛛〉</div>
+    <div class="flow">
+      <a href="#p5" style="--c:var(--green);--d:var(--greend);--bgc:var(--greenbg)"><div class="k">介紹</div>第 1～2 段<br><small>🏠 新鄰居・網破了又織</small></a>
+      <span class="arrow">➜</span>
+      <a href="#p7" style="--c:var(--green);--d:var(--greend);--bgc:var(--greenbg)"><div class="k">經過</div>第 3 段<br><small>🎪🏃 堅持織完整面網</small></a>
+      <span class="arrow">➜</span>
+      <a href="#p8" style="--c:var(--purple);--d:var(--purpled);--bgc:var(--purplebg)"><div class="k">作者提問</div>第 4 段<br><small>❓ 我們學到了什麼？</small></a>
+    </div>
+  </section>
+
+  <!-- 逐段精讀 -->
+  <section id="s1">
+    <h2 style="--c:var(--blue);--d:var(--blued)"><span class="no">🦅</span>故事一〈一路逆風〉</h2>
+    <p class="muted" style="margin-top:-6px">💡 點詞語方塊可以看解釋；課文全文請對照課本。</p>
+    <div id="paras1"></div>
+  </section>
+  <section id="s2">
+    <h2 style="--c:var(--green);--d:var(--greend)"><span class="no">🕷️</span>故事二〈小蜘蛛〉</h2>
+    <div id="paras2"></div>
+  </section>
+
+  <!-- 生字 -->
+  <section id="chars" style="--c:var(--blue);--d:var(--blued)">
+    <h2><span class="no">✏️</span>生字一字多義（19 字）</h2>
+    <p class="muted" style="margin-top:-6px">點一個字，看看它在不同詞語裡的意思</p>
+    <div class="chars" id="charGrid"></div>
+    <div class="box detail" id="charDetail"></div>
+  </section>
+
+  <!-- 字形字音 -->
+  <section id="look" style="--c:var(--blue);--d:var(--blued)">
+    <h2><span class="no">🔍</span>字音字形大挑戰</h2>
+    <h3 style="margin:0 0 10px">㈠ 形近字：長得很像，別寫錯！</h3>
+    <div class="grid g2" id="lookGrid"></div>
+    <h3 style="margin:20px 0 10px">㈡ 多音字</h3>
+    <div class="grid g3" id="polyGrid"></div>
+  </section>
+
+  <!-- 修辭 -->
+  <section id="rhet" style="--c:var(--purple);--d:var(--purpled)">
+    <h2><span class="no">🎨</span>修辭大解密</h2>
+    <div class="tabs" id="rhetTabs"></div>
+    <div class="box" id="rhetBox"></div>
+  </section>
+
+  <!-- 句型 -->
+  <section id="sent" style="--c:var(--orange);--d:var(--oranged)">
+    <h2><span class="no">🧱</span>句型練習</h2>
+    <div class="grid g3" id="sentGrid"></div>
+  </section>
+
+  <!-- 成語 -->
+  <section id="idiom" style="--c:var(--pink);--d:var(--pinkd)">
+    <h2><span class="no">🃏</span>生字延伸成語</h2>
+    <p class="muted" style="margin-top:-6px">先猜猜看意思，再點卡片翻面！</p>
+    <div class="grid g3" id="idiomGrid"></div>
+  </section>
+
+  <!-- 六何法 -->
+  <section id="w6" style="--c:var(--green);--d:var(--greend)">
+    <h2><span class="no">❓</span>六何法讀懂全文</h2>
+    <div class="grid g3 w6" id="w6Grid"></div>
+  </section>
+
+  <!-- 思辨 -->
+  <section id="think" style="--c:var(--red);--d:var(--redd)">
+    <h2><span class="no">🧠</span>思辨大挑戰</h2>
+    <div class="chips" style="margin-bottom:12px" id="lvLegend"></div>
+    <div class="grid" id="thinkGrid"></div>
+  </section>
+
+  <!-- 寫作 -->
+  <section id="write" style="--c:var(--purple);--d:var(--purpled)">
+    <h2><span class="no">✍️</span>語文讀寫：從故事歸納作者觀點</h2>
+    <p class="muted" style="margin-top:-6px">作者常藉故事表達觀點。照兩個步驟，就能找出作者真正想說的話。</p>
+    <h3 style="margin:10px 0">步驟一：摘取故事要點（誰＋逆境＋如何做＋結果）</h3>
+    <div class="grid g2">
+      <div class="tile" style="--bgc:var(--bluebg);--bd:var(--blue)">
+        <h3>🦅 小鷹</h3>
+        <div class="srow"><span class="pos">逆境</span>在有氣流、強風的峭壁練習飛行</div>
+        <div class="srow"><span class="pos">如何做</span>一次一次的練習</div>
+        <div class="srow"><span class="pos">結果</span>飛得更高、更遠，磨練出強健的體格</div>
+      </div>
+      <div class="tile" style="--bgc:var(--greenbg);--bd:var(--green)">
+        <h3>🕷️ 小蜘蛛</h3>
+        <div class="srow"><span class="pos">逆境</span>蜘蛛網太脆弱，一不小心就破了</div>
+        <div class="srow"><span class="pos">如何做</span>織了又破，破了又織，堅持下去</div>
+        <div class="srow"><span class="pos">結果</span>整面網都織好了</div>
+      </div>
+    </div>
+    <h3 style="margin:18px 0 10px">步驟二：找出作者觀點</h3>
+    <div class="grid g2">
+      <div class="box">〈一路逆風〉👉 順境使我們好逸惡勞，在<b class="hl">逆境中才能磨練堅強的意志</b>。</div>
+      <div class="box">〈小蜘蛛〉👉 遇到挫折不要放棄，<b class="hl">堅持下去，才能完成目標</b>。</div>
+    </div>
+    <h3 style="margin:20px 0 10px">🛠️ 動手做：整理「鮭魚逆流而上」的故事</h3>
+    <div class="box">
+      <div class="grid g3">
+        <div><div class="label">🐟 誰</div><div style="font-size:18px;font-weight:700">鮭魚</div></div>
+        <div><div class="label">逆境</div><textarea data-k="s1" placeholder="遇到什麼困難？"></textarea><div class="saved"></div></div>
+        <div><div class="label">如何做</div><textarea data-k="s2" placeholder="牠們怎麼面對？"></textarea><div class="saved"></div></div>
+        <div><div class="label">結果</div><textarea data-k="s3" placeholder="最後怎麼了？"></textarea><div class="saved"></div></div>
+        <div style="grid-column:span 2"><div class="label">💡 我的觀點</div><textarea data-k="s4" placeholder="從鮭魚的故事，我認為……"></textarea><div class="saved"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>內容整理自自編深度學習講義；課文全文請對照課本。寫在框框裡的答案會自動存在這台裝置上。</footer>
+</div>
+<style>
+  .srow{margin-top:4px}.srow .pos{background:#fff;min-width:52px;text-align:center}
+  @media(max-width:640px){[style*="grid-column:span 2"]{grid-column:auto!important}}
+</style>
+
+<script>
+var PARAS1 = [
+ {n:1, role:"〈一路逆風〉第 1 段", title:"朋友的「逆風」祝福", c:"blue",
+  quote:"你錯了，應該是『一路逆風』。",
+  words:[["逆風","迎面對著風。與「順風」相對"],["打趣","開玩笑"],["起降","起飛和降落"],["可憐","令人憐憫、同情；這裡是作者自嘲不懂科學"]],
+  read:"作者用一段有趣的對話開頭：朋友回香港，作者祝他「一路順風」，朋友卻笑說應該是「<b class='hl'>一路逆風</b>」。古人坐船靠順風，現代飛機起降卻要<b class='hl'>逆風而進</b>，才能飛得又平又穩。這段先給「逆風」一個出人意料的好處，引出「逆境不一定是壞事」的想法。",
+  extra:'<div class="grid g2"><div class="tile" style="--bgc:#fff;text-align:center"><div style="font-size:34px">⛵</div><b>古人坐船</b><br><span class="muted">順風而行</span></div><div class="tile" style="--bgc:var(--bluebg);--bd:var(--blue);text-align:center"><div style="font-size:34px">✈️</div><b>現代搭飛機</b><br><span class="muted">逆風起降，又平又穩</span></div></div>',
+  gist:"朋友說飛機起降要逆風而進，才能飛得又平又穩，所以要祝「一路逆風」。",
+  q:"為什麼朋友要說「一路逆風」，而不是「一路順風」？",
+  a:"因為現代人搭飛機，起降時需要迎著風飛，才能飛得又平又穩，所以對飛機來說，逆風反而有幫助。"},
+ {n:2, role:"〈一路逆風〉第 2 段", title:"母鷹在峭壁訓練小鷹", c:"blue",
+  quote:"只有最困難的環境，最嚴格的訓練，才能使牠的孩子……保持一個永遠不敗的地位。",
+  words:[["峭壁","山勢險峻的石壁"],["風厲如刀","風又強又冷，像刀子一樣銳利"],["憐惜","愛護、疼惜"],["物競天擇","物種互相競爭，適應自然者生存，不適應者被淘汰"]],
+  read:"作者說出一個聽來的故事：老鷹把巢築在<b class='hl'>草木不生、風厲如刀</b>的峭壁上，還在那裡訓練小鷹飛行。從人的眼裡看，母鷹好像不疼孩子；但母鷹心裡明白——只有最困難的環境、最嚴格的訓練，才能讓孩子在物競天擇的自然界生存下去。",
+  gist:"母鷹在草木不生、風厲如刀的峭壁上訓練小鷹，因為只有最困難的環境、最嚴格的訓練，才能讓孩子立於不敗之地。",
+  q:"在人的眼裡，母鷹似乎「不太憐惜」孩子，但其實母鷹為什麼這麼做？",
+  a:"因為母鷹知道，只有在最困難的環境裡接受最嚴格的訓練，小鷹才有能力在競爭激烈的自然界生存，所以這樣的嚴格其實是真正的疼愛。"},
+ {n:3, role:"〈一路逆風〉第 3 段", title:"小鷹頂風練飛的成果", c:"blue",
+  quote:"強大的阻力將把牠們的雙翅訓練得堅韌有力……",
+  words:[["氣流","流動的空氣"],["抗","抵禦、抵擋"],["阻力","阻擋物體前進的力量"],["堅韌","堅固而有韌性"],["強者","強大有力的人或物"]],
+  read:"小鷹才剛會站，母鷹就帶牠們<b class='hl'>頂著氣流、抗著強風</b>，一次又一次練習。強大的阻力反而讓小鷹變強——逆境讓小鷹成為動物中少見的強者，是這一段的重點。",
+  extra:'<div><div class="label">💪 強風阻力帶來的三個好處</div><div class="grid g3"><div class="tile" style="--bgc:var(--bluebg);--bd:var(--blue)"><h3>🪽 雙翅</h3>堅韌有力</div><div class="tile" style="--bgc:var(--bluebg);--bd:var(--blue)"><h3>🚀 飛行</h3>飛得更高、更遠</div><div class="tile" style="--bgc:var(--bluebg);--bd:var(--blue)"><h3>🏜️🏔️ 體格</h3>強健，酷熱沙漠和寒冷高山都能生存</div></div></div>',
+  gist:"小鷹在強風與阻力中反覆練習，雙翅堅韌有力，體格強健，成為少見的強者。",
+  q:"強大的阻力對小鷹帶來了哪些好處？",
+  a:"阻力讓小鷹的雙翅堅韌有力，能飛得更高、更遠；也磨練出強健的體格，最酷熱的沙漠或最寒冷的高山都能生存。"},
+ {n:4, role:"〈一路逆風〉第 4 段", title:"作者的體悟", c:"purple",
+  quote:"順境往往使我們好逸惡勞，只有在逆境中，才能磨練出我們堅強的意志……",
+  words:[["好逸惡勞","貪圖安逸，討厭勞動"],["逆境","不順利、困苦的環境。與「順境」相對"],["磨練","在艱苦的環境中鍛鍊自己"],["奮勇","鼓起勇氣，勇往直前"]],
+  read:"作者從小鷹聯想到人：人是不是也應該這樣？順利的環境容易讓人貪圖安逸，只有在困境中，才能磨練出堅強的意志和奮勇向上的力量。這句話把前面飛機和老鷹的例子整理成一個觀點：<b class='hl'>逆境是成長的助力</b>。",
+  extra:'<div class="grid g2"><div class="tile" style="--bgc:#f6f2ea;text-align:center"><div style="font-size:30px">🛋️</div><b>順境</b><br><span class="muted">容易好逸惡勞</span></div><div class="tile" style="--bgc:var(--purplebg);--bd:var(--purple);text-align:center"><div style="font-size:30px">⛰️</div><b>逆境</b><br><span class="muted">磨練堅強意志、奮勇向上</span></div></div>',
+  gist:"作者體悟到：順境使人好逸惡勞，只有在逆境中，才能磨練出堅強的意志和奮勇向上的力量。",
+  q:"作者為什麼說「順境往往使我們好逸惡勞」？",
+  a:"環境太舒服、太順利時，人容易貪圖安逸，不想努力；沒有壓力，也就沒有機會鍛鍊自己，所以意志不容易變得堅強。"}
+];
+var PARAS2 = [
+ {n:5, sn:1, role:"〈小蜘蛛〉第 1 段", title:"新鄰居出現了", c:"green",
+  quote:"這兩天，來了一位新鄰居，一隻小蜘蛛在上面結網。",
+  words:[["鄰居","住處相近的人家"],["結網","織網"]],
+  read:"第二個故事從身邊的小事開始。作者把書桌燈上結網的小蜘蛛當成「<b class='hl'>新鄰居</b>」，用了<b class='hl'>擬人</b>的寫法，語氣親切，也表現出作者對小蜘蛛的喜愛與關注。",
+  gist:"作者書桌的燈上，來了一隻小蜘蛛在結網，成了作者的「新鄰居」。",
+  q:"作者為什麼把小蜘蛛叫做「新鄰居」？",
+  a:"把蜘蛛當成人來看待，是擬人的寫法，表現作者對小蜘蛛感到親切，也讓文章更生動有趣。"},
+ {n:6, sn:2, role:"〈小蜘蛛〉第 2 段", title:"脆弱的網，不放棄的小蜘蛛", c:"green",
+  quote:"織了又破，破了又織……",
+  words:[["脈絡","條理、系統；原指血管的統稱"],["精緻","精巧細緻"],["脆弱","不堅固的；禁不起打擊的"],["噴嚏","鼻子受刺激，急遽噴氣出聲的動作"],["忙碌","事情太多，不得休息"],["憐惜","愛護、疼惜"]],
+  read:"先寫小蜘蛛小得可愛、網織得<b class='hl'>脈絡分明，小巧精緻</b>，再用「只可惜」一轉，說這張網太<b class='hl'>脆弱</b>了。但小蜘蛛「一點兒也不介意」，仍然織了又破、破了又織。牠的堅持，讓全家人都關心憐惜牠，連朋友都被請來欣賞。",
+  extra:'<div><div class="label">💥 破網大魔王（一碰網就破！）</div><div class="chips" style="--c:var(--green)"><span class="chip">🌬️ 一陣風</span><span class="chip">🤧 一個噴嚏</span><span class="chip">🧽 抹布一掃</span><span class="chip">📕 書角一碰</span><span class="chip">🦋 大飛蛾經過</span></div></div>',
+  gist:"小蜘蛛的網小巧精緻卻很脆弱，常常被弄破，但牠不介意，織了又破、破了又織，持續忙碌。",
+  q:"「織了又破，破了又織」這句話寫出了小蜘蛛怎樣的特質？",
+  a:"寫出小蜘蛛遇到挫折也不氣餒、不放棄，反覆重來的堅持與毅力。"},
+ {n:7, sn:3, role:"〈小蜘蛛〉第 3 段", title:"高空飛人與長跑健將", c:"green",
+  quote:"……牠像是個藝高膽大的高空飛人……接著，又變成長跑健將……",
+  words:[["聚精會神","集中精神，專心一意"],["興味盎然","興趣很高昂的樣子"],["藝高膽大","本領高強，膽子也大"],["經度線","蜘蛛網由中心向外延伸的線"],["精疲力盡","精神疲累，力氣耗盡"]],
+  read:"作者和父親<b class='hl'>聚精會神</b>的觀察小蜘蛛織網，用兩個<b class='hl'>譬喻</b>把過程寫得生動。就算幾次放慢腳步、讓作者替牠著急，牠仍堅持到整面網織好，最後累得動也不能動。",
+  extra:'<div><div class="label">🕸️ 小蜘蛛的織網三步驟</div><div class="timeline"><div class="tl"><div class="e">🎪</div><div class="y">一開始</div>像<b>高空飛人</b><br><small class="muted">用絲索盪下來，固定四周的經度線</small></div><div class="tl"><div class="e">🏃</div><div class="y">接著</div>像<b>長跑健將</b><br><small class="muted">繞著經度線一圈圈向內跑</small></div><div class="tl win"><div class="e">🕸️</div><div class="y">直到</div>整面網織好！<br><small class="muted">累得比跑馬拉松還累</small></div></div></div>',
+  gist:"小蜘蛛先像高空飛人固定四周的線，再像長跑健將一圈圈織網，堅持到整面網織好，累得精疲力盡。",
+  q:"作者把小蜘蛛比喻成「高空飛人」和「長跑健將」，有什麼好處？",
+  a:"這是譬喻的寫法，讓讀者想像出小蜘蛛盪下來、繞圈織網的動作，畫面更清楚生動；也寫出小蜘蛛有膽量、有耐力的特質。"},
+ {n:8, sn:4, role:"〈小蜘蛛〉第 4 段", title:"作者的提問", c:"purple",
+  quote:"……我們是否也學到一些什麼呢？",
+  words:[["蛛網","蜘蛛織成的網"]],
+  read:"作者用一個<b class='hl'>問句收尾</b>，沒有直接說出答案，而是留給讀者思考：從小蜘蛛不怕脆弱、織了又破仍堅持的表現，我們能學到什麼？答案其實就在前文。",
+  gist:"作者望著蛛網，提問：我們是否也從小蜘蛛身上學到些什麼？",
+  q:"你從小蜘蛛的故事中，學到了什麼？",
+  a:"自由作答。例如：遇到困難和失敗時，不要輕易放棄，像小蜘蛛一樣一次次重新來過，只要堅持下去，最後就會成功。", input:true}
+];
+
+var CHARS = [
+ ["逆","辵",[["倒行逆施、反向逆行","副","反、倒"],["逆境、逆風","形","不順的"],["忤逆、忠言逆耳","動","違背、不順從"],["逆賊、討逆","名","背叛者"]]],
+ ["穩","禾",[["安穩、平穩、穩如泰山","形","固定不動搖、安全"],["穩當、十拿九穩","形","妥當、妥貼"],["穩健、穩重","形","沉著不輕浮"],["穩住情緒","動","控制，使安定"],["穩操勝算","副","一定、準"]]],
+ ["憐","心",[["可憐、同病相憐","動","憐憫、同情"],["憐惜、我見猶憐","動","愛、疼惜"]]],
+ ["競","立",[["競爭、競賽、競選","動","比賽、爭逐"]]],
+ ["抗","手",[["反抗、抗敵、抗暴","動","抵禦、抵擋"],["抗命、抗議、抗爭","動","違逆、不順從"],["抗衡、分庭抗禮","動","對等、匹敵"]]],
+ ["逸","辵",[["閒情逸致、以逸待勞、好逸惡勞","形","舒適、安樂"],["逸才、俊逸、飄逸","形","超群的、超絕的"],["逃逸","動","逃亡、逃跑"],["散逸、亡逸","動","散失"]]],
+ ["鄰","邑",[["鄰居、鄰國、鄰村","形","附近的、接壤的"],["左鄰右舍、敦親睦鄰","名","住處相近的人家"],["鄰里","名","戶籍編制單位，現為里以下的單位"],["鄰近","動","接近"]]],
+ ["脈","肉",[["葉脈、山脈、礦脈","名","像血管一樣有條理分支的事物"],["動脈、靜脈","名","使血液流通循環的血管"],["一脈單傳","名","血統支系"],["脈診、把脈","名","脈搏"]]],
+ ["絡","糸",[["脈絡、經絡","名","中醫指人體的血管和神經系統"],["橘絡、絲瓜絡","名","瓜果內的網狀纖維"],["聯絡、籠絡人心","動","維繫、聯繫"]]],
+ ["緻","糸",[["精緻、細緻","形","精細、細密"],["標緻","形","美好、秀麗"]]],
+ ["弱","弓",[["柔弱","形","纖柔、不夠堅強"],["軟弱、弱國、體弱多病","形","體力或能力差，與「強」相對"],["微弱、弱酸","形","輕微、程度不強的"],["弱齡","形","年紀小的"],["十分之一弱","形","數量不足"]]],
+ ["噴","口",[["噴水、噴氣、噴火","動","急遽湧射而出"],["噴雲吐霧","動","吐出"],["噴壺、噴泉、噴嘴","形","具湧射功能的"]]],
+ ["嚏","口",[["噴嚏、打噴嚏","名","鼻子受刺激，急遽噴氣出聲的動作"]]],
+ ["織","糸",[["編織、紡織、織布","動","用絲、麻、棉、毛等編製物品"],["組織、愛恨交織","動","結合、組成"]]],
+ ["碌","石",[["忙碌、勞碌","形","繁忙"]]],
+ ["盎","皿",[["興趣盎然、興味盎然","副","充滿的、盈溢的"]]],
+ ["膽","肉",[["膽怯、壯膽","名","勇氣"],["膽囊","名","內臟器官之一，儲存膽汁幫助消化"],["熱水瓶的內膽","名","器物的內部"]]],
+ ["圈","囗",[["三圈鐵絲、繞場一圈","量","計算環繞次數的單位"],["項圈、花圈","名","外圓中空的東西或形狀"],["電影圈、演藝圈","名","特定的行業範疇"],["圈點、圈選","動","畫圈作記號"],["把這塊地圈起來","動","把四周包圍起來"]]],
+ ["疲","疒",[["精疲力盡、疲累、疲勞","形","勞累、困乏的樣子"],["樂此不疲","動","厭倦"]]]
+];
+
+var LOOK = [
+ ["穩","安穩、穩重",[["隱","隱形、隱藏"]]],
+ ["憐","可憐、憐惜",[["鄰","鄰居、鄰近"],["鱗","魚鱗、櫛比鱗次"],["遴","遴選、遴聘"]]],
+ ["競","競爭、物競天擇",[["兢","戰戰兢兢、兢兢業業"]]],
+ ["抗","反抗、抗衡",[["坑","坑洞、礦坑"]]],
+ ["脈","脈絡、山脈",[["派","派別、推派"]]],
+ ["絡","脈絡、經絡",[["駱","駱駝、駱馬"]]],
+ ["織","編織、組織",[["識","認識、學識"],["職","官職、兼職"],["幟","旗幟、標幟"]]],
+ ["碌","忙碌、勞碌",[["錄","記錄、抄錄"],["祿","俸祿、利祿"],["綠","綠葉、翠綠"]]]
+];
+var POLY = [
+ ["脈",[["ㄇㄞˋ","脈絡、山脈、動脈"],["ㄇㄛˋ","含情脈脈"]]],
+ ["圈",[["ㄑㄩㄢ","項圈、圈選、一圈圈"],["ㄐㄩㄢˋ","豬圈、牛圈（飼養牲畜的欄舍）"]]],
+ ["噴",[["ㄆㄣ","噴嚏、噴水"],["ㄆㄣˋ","噴鼻、香噴噴"]]]
+];
+
+var RHET = [
+ {k:"🪞 譬喻", def:"把兩種有相似點的事物拿來比較，用熟悉的事物說明不熟悉的事物，讓描寫更生動。",
+  ex:[["一開始，牠像是個藝高膽大的高空飛人，……接著，又變成長跑健將，……","把小蜘蛛的動作比成「高空飛人」和「長跑健將」，讓讀者想像出牠盪下、繞圈織網的樣子。"]],
+  task:"請用「像……」造一個譬喻句，形容一個正在努力的人："},
+ {k:"🧸 擬人", def:"把動物、植物或事物當成人來描寫，讓牠們有人的動作、感情或身分（轉化的一種）。",
+  ex:[["這兩天，來了一位新鄰居，一隻小蜘蛛在上面結網。","把小蜘蛛說成「新鄰居」，讓讀者感受到作者對小蜘蛛的親切與喜愛。"]],
+  task:"請把一種動物當成人，寫一句擬人的句子："},
+ {k:"❓ 設問", def:"用問句引起讀者注意與思考。有的問句有答案，有的把答案留給讀者自己想。",
+  ex:[["我思索著人不也應如此嗎？","用問句把小鷹的故事帶到人的身上，引起讀者思考。"],["望著這面小小的蛛網，我在想，我們是否也學到一些什麼呢？","用問句收尾，沒有直接給答案，讓讀者自己從故事中找答案。"]],
+  task:"讀完課文，你會用什麼問句，提醒大家要有面對困難的勇氣？"}
+];
+
+var SENT = [
+ {p:"只有……才能……", t:"條件複句", d:"前面是<b>唯一的條件</b>，做到了才會有後面的結果。", src:"只有最困難的環境，最嚴格的訓練，才能使牠的孩子……保持一個永遠不敗的地位。", ex:["只有每天認真練習，才能把這首曲子彈得流暢動聽。","只有勇敢面對失敗，才能從中學到經驗。"]},
+ {p:"一開始……接著……直到……", t:"順承複句", d:"依照<b>時間先後</b>，說明事情發展的過程。", src:"一開始，牠像是個藝高膽大的高空飛人……接著，又變成長跑健將……直至整面網都織好。", ex:["一開始，弟弟緊張得說不出話；接著，他慢慢放鬆；直到最後，他把整首詩流暢的朗誦完。","一開始，他走得很慢；接著，他越走越穩；直到終點，他都沒有停下來。"]},
+ {p:"……了又……，……了又……", t:"反覆", d:"相反的動作接連出現，表示<b>一再反覆</b>，強調持續不放棄。", src:"織了又破，破了又織。", ex:["他寫了又擦，擦了又寫，終於把作文改到滿意。","海浪沖了又退，退了又沖，不停拍打著沙灘。"]}
+];
+
+var IDIOMS = [
+ ["莫逆之交","指心意相投的朋友。","長期的工作夥伴關係，讓他倆成為莫逆之交。","近：刎頸之交｜反：點頭之交"],
+ ["十拿九穩","比喻很有把握。","這件事交給他辦，十拿九穩，你大可放心。","近：萬無一失、穩操勝券"],
+ ["同病相憐","有同樣不幸遭遇的人互相同情。","這對同病相憐的朋友總是甘苦與共，感情十分深厚。","近：惺惺相惜"],
+ ["分庭抗禮","以平等的禮節相見；比喻地位相當。","經過一年多的嚴格訓練，我終於能與上屆冠軍分庭抗禮。","近：勢均力敵、旗鼓相當"],
+ ["絡繹不絕","形容連續不斷的樣子。","今天是假日，到博物館參觀的人絡繹不絕。","近：川流不息｜反：三三兩兩"],
+ ["弱肉強食","動物中弱者被強者吞食；比喻強者欺凌弱者。","在自然界裡，優勝劣敗，弱肉強食，是很常見的現象。",""]
+];
+
+var W6 = [
+ ["👤","人物 Who","作者劉俠、朋友、母鷹與小鷹、作者和父親、一家人、小蜘蛛"],
+ ["📌","事情 What","從飛機逆風起降、小鷹頂風練飛、小蜘蛛織了又破的故事，說出逆境能磨練意志的道理"],
+ ["⏰","時間 When","〈一路逆風〉朋友告別時與平時聽聞的故事；〈小蜘蛛〉這兩天，特別是昨晚燈下"],
+ ["📍","地點 Where","機場與天空、峭壁、作者家中的書桌燈架"],
+ ["🤔","原因 Why","逆境能磨練堅強意志，順境使人好逸惡勞；小蜘蛛不介意網被弄破，所以能完成蜘蛛網"],
+ ["🛠️","經過 How","朋友的玩笑話引入「逆風」→ 母鷹訓練小鷹、說出體悟 → 小蜘蛛屢破屢織織成整面網 → 以提問收尾"]
+];
+
+var LV = {"提取訊息":["#6bb7ff","答案可以直接在課文找到"],"推論訊息":["#5fcf8f","根據線索自己推敲"],"詮釋整合":["#ffb85c","統整多處內容說出理解"],"比較評估":["#ff8a8a","說出自己的看法和理由"]};
+var THINK = [
+ ["提取訊息","飛機在什麼情況下，才能飛得又平又穩？","飛機起降時需要逆風而進，才能飛得又平又穩。"],
+ ["提取訊息","母鷹在哪裡訓練小鷹？小鷹經過訓練後有什麼變化？","在草木不生、風厲如刀的峭壁上。小鷹的雙翅變得堅韌有力，能飛得更高更遠，體格也變得強健，酷熱的沙漠和寒冷的高山都能生存。"],
+ ["提取訊息","小蜘蛛的網遇到了哪些干擾？","一陣風或一個噴嚏就能把網吹跑，抹布一掃、書角一碰，或一隻較大的飛蛾經過，都會把網弄破。"],
+ ["推論訊息","從人的眼裡看，母鷹「似乎不太憐惜」孩子，作者為什麼用「似乎」這個詞？","因為母鷹表面上很嚴格，其實是為了讓孩子有能力生存，是另一種更深的疼愛，所以只是「看起來」不憐惜，並不是真的不愛孩子。"],
+ ["推論訊息","作者「幾次看牠放緩腳步，以為牠跑不動了，不由暗暗為牠發急」，表現出作者什麼心情？","表現出作者非常關心小蜘蛛，一邊替牠擔心，一邊期待牠成功完成這件事。"],
+ ["詮釋整合","小鷹和小蜘蛛面對逆境的方式有什麼共同點？","兩者都沒有逃避，而是一次又一次的練習或重做，堅持不放棄，最後有了成果：小鷹變成強者，小蜘蛛織成整面網。"],
+ ["比較評估","你覺得順境和逆境，哪一種對成長比較有幫助？請說說你的看法與理由。","自由作答。例如：逆境比較有幫助，因為遇到困難時才需要思考和努力，就像小鷹在強風中練習才能飛得更高更遠；但在困難中也要有人鼓勵，才不容易放棄。"]
+];
+</script>
+<script>
+var $ = function(s){return document.querySelector(s);};
+var store = {get:function(k){try{return localStorage.getItem("kyle-ch7-"+k)||"";}catch(e){return "";}},
+             set:function(k,v){try{localStorage.setItem("kyle-ch7-"+k,v);}catch(e){}}};
+function revealBtn(label, html){
+  return '<button class="reveal" onclick="var a=this.nextElementSibling;a.classList.toggle(\'show\');this.textContent=a.classList.contains(\'show\')?\'🙈 收起來\':\''+label+'\'">'+label+'</button><div class="ans">'+html+'</div>';
+}
+function paraHTML(p){
+  var c="var(--"+p.c+")", d="var(--"+p.c+"d)", bg="var(--"+p.c+"bg)";
+  return '<div class="para" id="p'+p.n+'" style="--c:'+c+';--d:'+d+';--bgc:'+bg+'">'+
+    '<div class="para-head"><div class="n">'+(p.sn||p.n)+'</div><div><div class="role">'+p.role+'</div><h3>'+p.title+'</h3></div></div>'+
+    '<div class="para-body">'+
+      '<div class="quote">'+p.quote+'<small>課文關鍵句</small></div>'+
+      '<div><div class="label">🔤 重要詞語（點一下看解釋）</div><div class="chips">'+
+        p.words.map(function(w){return '<button class="chip" onclick="this.classList.toggle(\'open\')"><b>'+w[0]+'</b><span class="m">'+w[1]+'</span></button>';}).join("")+
+      '</div></div>'+
+      '<div><div class="label">📘 讀懂這一段</div>'+p.read+'</div>'+(p.extra||"")+
+      '<div class="gist"><div class="label">📝 段落大意</div>'+p.gist+'</div>'+
+      '<div><div class="label">🤔 想一想</div>'+p.q+
+        (p.input?'<textarea data-k="p'+p.n+'" placeholder="寫下你學到的…"></textarea><div class="saved"></div>':'<br>')+
+        revealBtn("👀 看參考答案",p.a)+'</div>'+
+    '</div></div>';
+}
+$("#paras1").innerHTML = PARAS1.map(paraHTML).join("");
+$("#paras2").innerHTML = PARAS2.map(paraHTML).join("");
+
+function showChar(i){
+  var c=CHARS[i];
+  document.querySelectorAll(".ch").forEach(function(b,j){b.classList.toggle("on",i===j);});
+  $("#charDetail").innerHTML='<div style="display:flex;gap:16px;align-items:center"><div class="big">'+c[0]+'</div><div class="muted">部首：<b style="color:var(--ink)">'+c[1]+'</b><br>'+c[2].length+' 種用法</div></div><ol>'+
+    c[2].map(function(m){return '<li><b>'+m[0]+'</b><span class="pos">'+m[1]+'</span>'+m[2]+'</li>';}).join("")+'</ol>';
+}
+$("#charGrid").innerHTML = CHARS.map(function(c,i){return '<button class="ch" onclick="showChar('+i+')">'+c[0]+'<small>'+c[1]+'部</small></button>';}).join("");
+showChar(0);
+
+$("#lookGrid").innerHTML = LOOK.map(function(l){
+  return '<div class="tile"><div class="look"><span class="main">'+l[0]+'</span><span class="muted" style="font-size:14px">'+l[1]+'</span><span class="vs">≠</span>'+
+    l[2].map(function(o){return '<span class="o"><b>'+o[0]+'</b> <small>'+o[1]+'</small></span>';}).join("")+'</div></div>';
+}).join("");
+$("#polyGrid").innerHTML = POLY.map(function(p){
+  return '<div class="tile" style="--bgc:var(--bluebg);--bd:var(--blue)"><h3><span style="font-size:30px">'+p[0]+'</span></h3>'+
+    p[1].map(function(r){return '<div><b>'+r[0]+'</b>　'+r[1]+'</div>';}).join("")+'</div>';
+}).join("");
+
+function showRhet(i){
+  var r=RHET[i];
+  document.querySelectorAll("#rhetTabs button").forEach(function(b,j){b.classList.toggle("on",i===j);});
+  $("#rhetBox").innerHTML='<div class="label">📌 定義</div>'+r.def+
+    r.ex.map(function(e){return '<div class="quote" style="--c:var(--purple);--bgc:var(--purplebg);margin-top:12px">'+e[0]+'<small>課文舉例</small></div><div class="muted" style="margin-top:4px">💡 '+e[1]+'</div>';}).join("")+
+    '<div class="label" style="margin-top:14px">✏️ 小試身手</div>'+r.task+'<textarea data-k="rhet'+i+'" placeholder="寫在這裡…"></textarea><div class="saved"></div>';
+  bindText();
+}
+$("#rhetTabs").innerHTML = RHET.map(function(r,i){return '<button onclick="showRhet('+i+')">'+r.k+'</button>';}).join("");
+
+$("#sentGrid").innerHTML = SENT.map(function(s,i){
+  return '<div class="tile" style="--bgc:var(--orangebg);--bd:var(--orange)"><h3 style="font-size:20px">'+s.p+'</h3><span class="pos" style="background:#fff;color:var(--oranged);margin:0">'+s.t+'</span>'+
+    '<p style="margin:8px 0">'+s.d+'</p><div class="quote" style="--c:var(--orange);--bgc:#fff;font-size:15px">'+s.src+'<small>課文原句</small></div>'+
+    revealBtn("💡 看參考例句", s.ex.join("<br>"))+
+    '<div class="label" style="margin-top:10px">✏️ 自己造句</div><textarea data-k="sent'+i+'" placeholder="'+s.p+'"></textarea><div class="saved"></div></div>';
+}).join("");
+
+$("#idiomGrid").innerHTML = IDIOMS.map(function(d){
+  return '<div class="flip" onclick="this.classList.toggle(\'on\')"><div class="inner">'+
+    '<div class="f"><div><div class="w">'+d[0]+'</div><small class="muted">👆 點我翻面</small></div></div>'+
+    '<div class="b"><div class="w">'+d[0]+'</div>'+d[1]+'<div class="muted" style="margin-top:6px">例：'+d[2]+'</div>'+(d[3]?'<div style="margin-top:4px;color:var(--pinkd)">'+d[3]+'</div>':'')+'</div></div></div>';
+}).join("");
+
+$("#w6Grid").innerHTML = W6.map(function(w){
+  return '<div class="tile" style="--bgc:var(--greenbg);--bd:var(--green)"><div class="q">'+w[0]+'</div><h3>'+w[1]+'</h3>'+revealBtn("👀 想好了，看答案",w[2])+'</div>';
+}).join("");
+
+$("#lvLegend").innerHTML = Object.keys(LV).map(function(k,i){return '<span class="chip" style="--c:'+LV[k][0]+';cursor:default"><span class="lv" style="background:'+LV[k][0]+'">'+(i+1)+'</span><b>'+k+'</b><span class="m" style="display:block">'+LV[k][1]+'</span></span>';}).join("");
+$("#thinkGrid").innerHTML = THINK.map(function(t,i){
+  return '<div class="tile"><div><span class="lv" style="background:'+LV[t[0]][0]+'">'+t[0]+'</span><b>第 '+(i+1)+' 題</b></div><div style="margin:6px 0">'+t[1]+'</div>'+
+    '<textarea data-k="think'+i+'" placeholder="先寫下你的答案…"></textarea><div class="saved"></div>'+revealBtn("👀 看參考答案",t[2])+'</div>';
+}).join("");
+
+function bindText(){
+  document.querySelectorAll("textarea[data-k]").forEach(function(t){
+    if(t._b) return; t._b=1;
+    t.value = store.get(t.dataset.k);
+    var tm; t.addEventListener("input",function(){
+      store.set(t.dataset.k,t.value);
+      var s=t.nextElementSibling; if(s&&s.classList.contains("saved")){s.textContent="✓ 已儲存"; clearTimeout(tm); tm=setTimeout(function(){s.textContent="";},1200);}
+    });
+  });
+}
+showRhet(0);
+bindText();
+</script>
+</body>
+</html>

@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>五上 第八課《最勇敢的女孩》</title>
+<style>
+  :root{--bg:#fff9ef;--card:#fff;--ink:#3a3530;--muted:#8a8277;--line:#efe6d6;
+    --red:#ff8a8a;--redd:#e06767;--redbg:#fff0f0;
+    --blue:#6bb7ff;--blued:#4795df;--bluebg:#eef6ff;
+    --green:#5fcf8f;--greend:#3daf6e;--greenbg:#ebf9f1;
+    --orange:#ffb85c;--oranged:#e2973a;--orangebg:#fff5e6;
+    --purple:#b48cff;--purpled:#946bdf;--purplebg:#f3ecff;
+    --pink:#ff9ccf;--pinkd:#e17bb0;--pinkbg:#fff0f7}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.75;
+    font-family:"jf-openhuninn","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+    background-image:radial-gradient(#f3e6cc 1.2px,transparent 1.2px);background-size:22px 22px}
+  .wrap{max-width:960px;margin:0 auto;padding:0 16px 60px}
+  button{font-family:inherit;cursor:pointer}
+  .top{padding:14px 0 0}
+  .home{color:var(--muted);text-decoration:none;font-size:14px}
+
+  /* 標題區 */
+  .hero{background:linear-gradient(135deg,#ff9a8a,#ffb85c);color:#fff;border-radius:26px;padding:26px 24px;margin-top:12px;position:relative;overflow:hidden;box-shadow:0 5px 0 #e2876a}
+  .hero::after{content:"🔥";position:absolute;right:18px;bottom:-14px;font-size:110px;opacity:.25}
+  .hero .tag{display:inline-block;background:rgba(255,255,255,.3);border-radius:999px;padding:2px 12px;font-size:14px}
+  .hero h1{margin:8px 0 4px;font-size:34px;letter-spacing:.05em}
+  .hero p{margin:0;opacity:.95}
+
+  /* 目錄 */
+  nav{position:sticky;top:0;z-index:5;background:rgba(255,249,239,.92);backdrop-filter:blur(6px);padding:10px 0;margin:10px 0 0;display:flex;gap:6px;overflow-x:auto}
+  nav a{flex:none;text-decoration:none;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px}
+  nav a:hover{border-color:var(--orange)}
+
+  /* 區塊 */
+  section{margin-top:30px;scroll-margin-top:60px}
+  h2{display:flex;align-items:center;gap:10px;font-size:23px;margin:0 0 14px}
+  h2 .no{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#fff;font-size:20px;background:var(--c);box-shadow:0 3px 0 var(--d);flex:none}
+  .box{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px 20px}
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .tile{border-radius:20px;padding:16px 18px;background:var(--bgc,#fff);border:2px solid var(--bd,var(--line))}
+  .tile h3{margin:0 0 6px;font-size:17px;display:flex;align-items:center;gap:6px}
+  .muted{color:var(--muted)}
+  b.hl{background:linear-gradient(transparent 55%,#ffe08a 55%);font-weight:700}
+
+  /* 揭曉按鈕 */
+  .reveal{border:2px dashed var(--bd,var(--line));background:#fff;border-radius:12px;padding:6px 14px;font-size:14px;color:var(--ink);margin-top:8px}
+  .reveal:hover{border-style:solid}
+  .ans{display:none;margin-top:8px;padding:10px 14px;border-radius:12px;background:#fffbe9;border-left:5px solid #ffd36b}
+  .ans.show{display:block;animation:pop .25s}
+  @keyframes pop{from{transform:scale(.97);opacity:0}to{transform:none;opacity:1}}
+
+  /* 結構流程 */
+  .flow{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+  .flow a{flex:1;min-width:150px;text-decoration:none;color:var(--ink);border-radius:18px;padding:14px;background:var(--bgc);border:2px solid var(--c);transition:.15s}
+  .flow a:hover{transform:translateY(-3px)}
+  .flow .k{font-weight:700;color:var(--d)}
+  .flow .arrow{flex:none;align-self:center;font-size:22px;color:var(--muted)}
+  @media(max-width:640px){.flow .arrow{transform:rotate(90deg);width:100%;text-align:center}}
+
+  /* 段落卡 */
+  .para{border-radius:24px;background:#fff;border:2px solid var(--line);overflow:hidden;margin-bottom:18px}
+  .para-head{background:var(--bgc);padding:14px 20px;display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--line)}
+  .para-head .n{width:46px;height:46px;border-radius:50%;background:var(--c);color:#fff;font-size:20px;font-weight:700;display:grid;place-items:center;box-shadow:0 3px 0 var(--d);flex:none}
+  .para-head .role{font-size:13px;color:var(--d);font-weight:700}
+  .para-head h3{margin:0;font-size:19px}
+  .para-body{padding:16px 20px;display:grid;gap:14px}
+  .quote{border-left:5px solid var(--c);background:var(--bgc);border-radius:0 14px 14px 0;padding:10px 14px;font-size:17px}
+  .quote small{display:block;color:var(--muted);font-size:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:2px solid var(--c);background:#fff;border-radius:14px;padding:6px 12px;font-size:16px;text-align:left;color:var(--ink);min-width:90px;transition:.15s}
+  .chip .m{display:none;font-size:13px;color:var(--muted)}
+  .chip.open{background:var(--bgc)}
+  .chip.open .m{display:block}
+  .label{font-size:13px;font-weight:700;color:var(--d);margin-bottom:2px}
+  .gist{background:#fffbe9;border-radius:14px;padding:10px 14px}
+
+  /* 時間軸 */
+  .timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .tl{border-radius:16px;padding:10px 12px;background:#fff;border:2px solid var(--line);text-align:center}
+  .tl .y{font-weight:700;font-size:18px}
+  .tl .e{font-size:28px}
+  .tl.win{border-color:#ffd36b;background:#fffbe9}
+
+  /* 生字 */
+  .chars{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px}
+  .ch{aspect-ratio:1;border-radius:18px;border:2px solid var(--line);background:#fff;font-size:34px;font-weight:700;display:grid;place-items:center;position:relative;color:var(--ink)}
+  .ch small{position:absolute;bottom:4px;font-size:11px;color:var(--muted);font-weight:normal}
+  .ch:hover,.ch.on{border-color:var(--blue);background:var(--bluebg)}
+  .detail{margin-top:14px}
+  .detail .big{font-size:56px;font-weight:700;line-height:1;color:var(--blued)}
+  .detail ol{margin:8px 0 0;padding-left:22px}
+  .detail li{margin:4px 0}
+  .pos{display:inline-block;font-size:12px;background:var(--bluebg);color:var(--blued);border-radius:6px;padding:0 6px;margin:0 4px}
+
+  /* 形近字 */
+  .look{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .look .main{font-size:30px;font-weight:700;color:var(--blued)}
+  .look .vs{color:var(--muted)}
+  .look .o{background:#f6f2ea;border-radius:10px;padding:2px 10px}
+  .look .o b{font-size:20px}
+
+  /* 修辭分頁 */
+  .tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+  .tabs button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:8px 16px;font-size:16px;color:var(--ink)}
+  .tabs button.on{background:var(--purple);border-color:var(--purple);color:#fff;box-shadow:0 3px 0 var(--purpled)}
+
+  textarea{width:100%;min-height:64px;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-family:inherit;font-size:16px;resize:vertical;background:#fffdf8;outline:none;margin-top:6px}
+  textarea:focus{border-color:var(--orange)}
+  .saved{font-size:12px;color:var(--greend);height:16px}
+
+  /* 成語翻牌 */
+  .flip{perspective:900px;height:200px;cursor:pointer}
+  .flip .inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+  .flip.on .inner{transform:rotateY(180deg)}
+  .flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;padding:16px;border:2px solid var(--pink)}
+  .flip .f{background:var(--pinkbg);display:grid;place-items:center;text-align:center}
+  .flip .f .w{font-size:30px;font-weight:700;letter-spacing:.1em}
+  .flip .b{background:#fff;transform:rotateY(180deg);font-size:14px;overflow:auto}
+  .flip .b .w{font-weight:700;color:var(--pinkd)}
+
+  /* 六何法 */
+  .w6 .tile .q{font-size:28px}
+
+  /* 思辨題 */
+  .lv{display:inline-block;font-size:12px;border-radius:8px;padding:1px 8px;color:#fff;margin-right:6px}
+
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:36px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="home" href="00%20%E5%9C%8B%E8%AA%9E%E7%9B%AE%E9%8C%84.html">← 國語目錄</a>　<a class="home" href="../">🏠 Kyle 學習站</a></div>
+
+  <div class="hero" style="background:linear-gradient(135deg,#b48cff,#ff9ccf);box-shadow:0 5px 0 #946bdf">
+    <span class="tag">國語五上 · 第八課 · 記敘文（人物故事）</span>
+    <h1>最勇敢的女孩</h1>
+    <p>作者：黃國珍　｜　全文共五段</p>
+  </div>
+  <style>.hero::after{content:"📚"}</style>
+
+  <nav>
+    <a href="#warm">💭 暖身</a><a href="#main">🎯 重點</a><a href="#map">🗺️ 結構</a><a href="#p1">📖 逐段精讀</a>
+    <a href="#chars">✏️ 生字</a><a href="#look">🔍 字形字音</a><a href="#rhet">🎨 修辭</a><a href="#sent">🧱 句型</a>
+    <a href="#idiom">🃏 成語</a><a href="#w6">❓ 六何法</a><a href="#think">🧠 思辨</a><a href="#write">✍️ 寫作</a>
+  </nav>
+
+  <section id="warm" style="--c:var(--orange);--d:var(--oranged)">
+    <h2><span class="no">💭</span>暖身：你會怎麼做？</h2>
+    <div class="grid g2">
+      <div class="tile" style="--bgc:var(--orangebg);--bd:var(--orange)">
+        <h3>🎨 漫畫情境</h3>
+        小朋友不小心把花盆打破了，心裡很緊張；同伴鼓勵他：「我們一起<b class="hl">鼓起勇氣</b>去向主人道歉吧！」
+      </div>
+      <div class="tile">
+        <h3>💭 想一想</h3>
+        這是真「勇敢」嗎？你覺得什麼樣的行為才算勇敢？
+        <textarea data-k="warm1" placeholder="寫下你的想法…"></textarea><div class="saved"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="main" style="--c:var(--red);--d:var(--redd)">
+    <h2><span class="no">🎯</span>課文重點速覽</h2>
+    <div class="grid g3">
+      <div class="tile" style="--bgc:var(--purplebg);--bd:var(--purple)"><h3>📄 文體</h3><span style="font-size:24px;font-weight:700">記敘文</span><div class="muted">人物故事，兼具說明與議論</div></div>
+      <div class="tile" style="grid-column:span 2;--bgc:#fffbe9;--bd:#ffd36b"><h3>⭐ 主旨</h3>真正的勇敢，<b class="hl">不是沒有恐懼</b>，而是心中有恐懼，<b class="hl">卻還是願意為信念前進</b>。
+        <div class="muted" style="margin-top:6px">換句話說：勇敢不是不怕，而是「怕，也要去做對的事」。</div></div>
+    </div>
+    <div class="grid g3" style="margin-top:14px">
+      <div class="box"><h3 style="margin:0 0 6px">✏️ 寫作手法</h3>依<b>時間先後</b>寫馬拉拉的經歷，最後用<b>設問</b>帶出「什麼是真正的勇敢」，並用<b>人物說的話</b>刻畫形象。</div>
+      <div class="box" style="background:#fffbe9;border-color:#ffd36b"><h3 style="margin:0 0 6px">💬 名言</h3>
+        <div style="font-weight:700">勇氣是對抗恐懼，掌控恐懼，而不是沒有恐懼。</div><div class="muted">——美國　馬克．吐溫</div></div>
+      <div class="box" style="background:var(--pinkbg);border-color:var(--pink)"><h3 style="margin:0 0 6px">🎂 小常識：馬拉拉日</h3>聯合國把每年 <b>7 月 12 日</b>（馬拉拉的生日）訂為「馬拉拉日」，表揚她為女孩爭取受教權的貢獻。</div>
+    </div>
+  </section>
+
+  <section id="map" style="--c:var(--blue);--d:var(--blued)">
+    <h2><span class="no">🗺️</span>課文結構：馬拉拉的勇敢史</h2>
+    <p class="muted" style="margin-top:-6px">課文依照時間先後來寫。點方塊可以跳到那一段</p>
+    <div class="flow">
+      <a href="#p1" style="--c:var(--blue);--d:var(--blued);--bgc:var(--bluebg)"><div class="k">童年與成長</div>第 1 段<br><small>🏡 父親開明，得以上學</small></a>
+      <span class="arrow">➜</span>
+      <a href="#p2" style="--c:var(--orange);--d:var(--oranged);--bgc:var(--orangebg)"><div class="k">挺身抗議</div>第 2 段<br><small>📢 2008～2009</small></a>
+      <span class="arrow">➜</span>
+      <a href="#p3" style="--c:var(--red);--d:var(--redd);--bgc:var(--redbg)"><div class="k">遭遇槍擊</div>第 3 段<br><small>🏥 2012 康復後更努力</small></a>
+      <span class="arrow">➜</span>
+      <a href="#p4" style="--c:var(--green);--d:var(--greend);--bgc:var(--greenbg)"><div class="k">獲得肯定</div>第 4 段<br><small>🏅 2013～2014</small></a>
+      <span class="arrow">➜</span>
+      <a href="#p5" style="--c:var(--purple);--d:var(--purpled);--bgc:var(--purplebg)"><div class="k">點出主旨</div>第 5 段<br><small>💡 什麼是真正的勇敢</small></a>
+    </div>
+    <div class="label" style="margin-top:16px;font-size:15px">📅 馬拉拉時間軸</div>
+    <div class="timeline">
+      <div class="tl"><div class="e">🚫</div><div class="y">2008</div>11 歲，恐怖組織控制家鄉<br><small class="muted">不准女孩上學</small></div>
+      <div class="tl"><div class="e">💻</div><div class="y">2009</div>在網站記錄<br><small class="muted">被控制的生活</small></div>
+      <div class="tl"><div class="e">🏥</div><div class="y">2012</div>遭到槍擊<br><small class="muted">送英國救治，康復</small></div>
+      <div class="tl"><div class="e">🎤</div><div class="y">2013</div>聯合國大會演講<br><small class="muted">全世界最勇敢的女孩</small></div>
+      <div class="tl win"><div class="e">🏅</div><div class="y">2014</div>諾貝爾和平獎<br><small class="muted">17 歲，最年輕得主</small></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 style="--c:var(--green);--d:var(--greend)"><span class="no">📖</span>逐段精讀</h2>
+    <p class="muted" style="margin-top:-6px">💡 點詞語方塊可以看解釋；課文全文請對照課本。</p>
+    <div id="paras1"></div>
+  </section>
+
+  <section id="chars" style="--c:var(--blue);--d:var(--blued)">
+    <h2><span class="no">✏️</span>生字一字多義（18 字）</h2>
+    <p class="muted" style="margin-top:-6px">點一個字，看看它在不同詞語裡的意思</p>
+    <div class="chars" id="charGrid"></div>
+    <div class="box detail" id="charDetail"></div>
+  </section>
+
+  <section id="look" style="--c:var(--blue);--d:var(--blued)">
+    <h2><span class="no">🔍</span>字音字形大挑戰</h2>
+    <h3 style="margin:0 0 10px">㈠ 形近字：長得很像，別寫錯！</h3>
+    <div class="grid g2" id="lookGrid"></div>
+    <h3 style="margin:20px 0 10px">㈡ 多音字</h3>
+    <div class="grid g3" id="polyGrid"></div>
+  </section>
+
+  <section id="rhet" style="--c:var(--purple);--d:var(--purpled)">
+    <h2><span class="no">🎨</span>修辭大解密</h2>
+    <div class="tabs" id="rhetTabs"></div>
+    <div class="box" id="rhetBox"></div>
+  </section>
+
+  <section id="sent" style="--c:var(--orange);--d:var(--oranged)">
+    <h2><span class="no">🧱</span>句型練習</h2>
+    <div class="grid g3" id="sentGrid"></div>
+  </section>
+
+  <section id="idiom" style="--c:var(--pink);--d:var(--pinkd)">
+    <h2><span class="no">🃏</span>生字延伸成語</h2>
+    <p class="muted" style="margin-top:-6px">先猜猜看意思，再點卡片翻面！</p>
+    <div class="grid g3" id="idiomGrid"></div>
+  </section>
+
+  <section id="w6" style="--c:var(--green);--d:var(--greend)">
+    <h2><span class="no">❓</span>六何法讀懂全文</h2>
+    <div class="grid g3 w6" id="w6Grid"></div>
+  </section>
+
+  <section id="think" style="--c:var(--red);--d:var(--redd)">
+    <h2><span class="no">🧠</span>思辨大挑戰</h2>
+    <div class="chips" style="margin-bottom:12px" id="lvLegend"></div>
+    <div class="grid" id="thinkGrid"></div>
+  </section>
+
+  <section id="write" style="--c:var(--purple);--d:var(--purpled)">
+    <h2><span class="no">✍️</span>語文讀寫：刻畫人物形象</h2>
+    <p class="muted" style="margin-top:-6px">一個人說的話，可以表現他的想法和特質。把人物說的話寫出來（語言描寫），就能刻畫人物形象。</p>
+    <h3 style="margin:10px 0">步驟一：找出人物說的話 → 步驟二：想想他是什麼樣的人</h3>
+    <div class="grid g2">
+      <div class="tile" style="--bgc:var(--purplebg);--bd:var(--purple)">
+        <div class="quote" style="--c:var(--purple);--bgc:#fff">「……失去的只是軟弱、害怕和無望，得到的則是堅強、勇氣和希望。」</div>
+        <div style="margin-top:8px">👉 可以看出她：<b class="hl">勇敢堅毅</b></div>
+      </div>
+      <div class="tile" style="--bgc:var(--purplebg);--bd:var(--purple)">
+        <div class="quote" style="--c:var(--purple);--bgc:#fff">「讓我們拾起書本和筆，那是最強大的武器。」</div>
+        <div style="margin-top:8px">👉 可以看出她：<b class="hl">重視教育的力量</b></div>
+      </div>
+    </div>
+    <div class="box" style="margin-top:12px;background:#fffbe9;border-color:#ffd36b">📝 合起來：馬拉拉是一個<b>勇敢堅毅、重視教育力量</b>的人。</div>
+
+    <h3 style="margin:20px 0 10px">🛠️ 動手做：這句話可以看出什麼特質？</h3>
+    <div class="grid g2">
+      <div class="tile"><div class="quote" style="--c:var(--orange);--bgc:var(--orangebg)">「我們一起鼓起勇氣去向主人道歉吧！」<small>課前漫畫</small></div>
+        <textarea data-k="t1" placeholder="可以看出他……"></textarea><div class="saved"></div>
+        <button class="reveal" onclick="var a=this.nextElementSibling;a.classList.toggle('show')">💡 參考</button><div class="ans">例如：勇於承認錯誤、負責任、會鼓勵朋友。</div></div>
+      <div class="tile"><div class="quote" style="--c:var(--orange);--bgc:var(--orangebg)">「就算害怕，我也要站出來。」</div>
+        <textarea data-k="t2" placeholder="可以看出他……"></textarea><div class="saved"></div>
+        <button class="reveal" onclick="var a=this.nextElementSibling;a.classList.toggle('show')">💡 參考</button><div class="ans">例如：勇敢、有正義感、願意為信念行動。</div></div>
+    </div>
+    <h3 style="margin:20px 0 10px">✏️ 動手寫：寫一位你佩服的人</h3>
+    <div class="box">
+      <div class="muted" style="font-size:14px">想一位你佩服的人（家人、老師或同學），寫出他說過的一句話，再說明這句話表現了他什麼特質。</div>
+      <div class="label" style="margin-top:10px">他說：「……」</div><textarea data-k="w1" placeholder="他說過的一句話"></textarea><div class="saved"></div>
+      <div class="label">從這句話可以看出他……</div><textarea data-k="w2" placeholder="是一個……的人"></textarea><div class="saved"></div>
+    </div>
+  </section>
+
+  <footer>內容整理自自編深度學習講義；課文全文請對照課本。寫在框框裡的答案會自動存在這台裝置上。</footer>
+</div>
+<style>@media(max-width:640px){[style*="grid-column:span 2"]{grid-column:auto!important}}</style>
+
+<script>
+var STORE_KEY = "kyle-ch8-";
+var PARAS1 = [
+ {n:1, role:"人物與背景", title:"幸運的馬拉拉", c:"blue",
+  quote:"馬拉拉很幸運，因為她的父親是一位詩人、校長和社會運動家……",
+  words:[["巴基斯坦","國名，位於亞洲南部"],["社會運動家","投入社會改革行動、為理念努力的人"],["輕視","不重視、看不起"],["不公平","待遇不一樣，不合理"]],
+  read:"先交代人物與背景：馬拉拉住在巴基斯坦西北部的小村落，當地大部分女孩沒有機會上學。她是「<b class='hl'>幸運</b>」的，因為父親沒有輕視女性的觀念，所以她能上學。受到父親影響，她也覺得女孩無法受教育<b class='hl'>不公平</b>，為後面她挺身而出做了鋪陳。",
+  extra:'<div class="grid g2"><div class="tile" style="--bgc:#f6f2ea;text-align:center"><div style="font-size:30px">🚫📚</div><b>當地大部分女孩</b><br><span class="muted">沒有機會上學</span></div><div class="tile" style="--bgc:var(--bluebg);--bd:var(--blue);text-align:center"><div style="font-size:30px">👨‍🏫🎒</div><b>馬拉拉</b><br><span class="muted">父親開明，得以上學</span></div></div>',
+  gist:"馬拉拉生長在女孩大多沒機會上學的地方，因為父親的觀念開明才能上學，也對女孩無法受教育感到不公平。",
+  q:"作者為什麼說馬拉拉「很幸運」？",
+  a:"因為當地的女孩大部分都沒有機會上學，但馬拉拉的父親是詩人、校長和社會運動家，沒有輕視女性的觀念，所以她可以上學接受教育。"},
+ {n:2, role:"挺身抗議 · 2008～2009", title:"恐怖組織的控制與馬拉拉的抗議", c:"orange",
+  quote:"馬拉拉和父親都認為這樣的要求不合理……",
+  words:[["恐怖組織","以暴力、威嚇的手段達成目的的團體"],["霸占","強力占有"],["抗議","對不合理的事表示反對"],["控制","操縱、節制"],["暴行","殘暴的行為"]],
+  read:"事情出現轉折：二○○八年恐怖組織霸占了馬拉拉的家鄉，訂下許多不合理的禁令。馬拉拉和父親參加抗議、發表演講；二○○九年，她還在英國廣播公司的網站上記錄被控制的生活，讓世界看見暴行。她從「覺得不公平」，進一步<b class='hl'>化為行動</b>。",
+  extra:'<div><div class="label">⛔ 恐怖組織的禁令</div><div class="chips" style="--c:var(--orange)"><span class="chip">🎒 不准女孩上學</span><span class="chip">💼 不讓婦女工作</span><span class="chip">🎬 不許看電影、電視</span><span class="chip">🎤 不許唱歌、跳舞</span></div>'+
+        '<div class="label" style="margin-top:10px">📢 馬拉拉的行動</div><div class="chips" style="--c:var(--green)"><span class="chip">✊ 參加抗議活動</span><span class="chip">🎙️ 發表演講</span><span class="chip">💻 網站記錄被控制的生活</span></div></div>',
+  gist:"恐怖組織霸占馬拉拉的家鄉並限制女孩上學，馬拉拉參加抗議、發表演講，也透過網站記錄被控制的生活。",
+  q:"馬拉拉為了反對恐怖組織的不合理要求，做了哪些事？",
+  a:"她和父親參加許多抗議活動並發表演講；二○○九年又在英國廣播公司的網站上記錄被控制的生活，透過網路讓世界了解恐怖組織的暴行。"},
+ {n:3, role:"遭遇槍擊 · 2012", title:"被槍擊與重新站起來", c:"red",
+  quote:"康復後的馬拉拉不但沒有放棄，反而更努力……",
+  words:[["生命垂危","生命有危險，快要死亡"],["攻擊","以武力、語言、文字等方式進攻或傷害別人"],["受教權","人民受教育的權利"],["威脅","以權勢威力脅迫"],["不可思議","無法想像，不能理解"],["康復","病癒，恢復健康"]],
+  read:"這是全文最緊張的一段：二○一二年十月九日，馬拉拉搭乘的校車被擋下，她遭人開槍、<b class='hl'>生命垂危</b>。作者用「竟然」「太不可思議了」表達不平。後半出現轉折：她被送到英國救治、幸運存活，而且康復後「<b class='hl'>不但沒有放棄，反而更努力</b>」，說明她的堅強。",
+  gist:"馬拉拉遭到槍擊、生命垂危，後來在英國康復，不但沒有放棄，反而更努力為女孩爭取受教育的權利。",
+  q:"作者說「這太不可思議了」，是什麼意思？",
+  a:"一個只是為了爭取受教育的權利而發聲的女孩，竟然因此遭受槍擊、生命受到威脅，讓人無法理解，也表達作者對這件事的驚訝與不平。"},
+ {n:4, role:"獲得肯定 · 2013～2014", title:"震撼世界的演講與榮耀", c:"green",
+  quote:"讓我們拾起書本和筆，那是最強大的武器。",
+  words:[["壓迫","用權勢或暴力強制別人屈服"],["武器","具有攻擊能力的設備或器械"],["震撼","震動搖撼"],["基金會","為了某個目的，提供財力和資源的組織"],["得主","得獎的人"]],
+  read:"二○一三年馬拉拉在<b class='hl'>聯合國大會</b>演講，她的話震撼了所有人，因此被稱為「全世界最勇敢的女孩」。她和父親成立基金會幫助窮困女孩上學，二○一四年得到<b class='hl'>諾貝爾和平獎</b>，是史上最年輕的得主。作者運用人物說的話，刻畫她的堅毅與重視教育。",
+  extra:'<div><div class="label">⚖️ 演講裡的對比：壓迫讓她……</div><div class="grid g2"><div class="tile" style="--bgc:#f6f2ea"><h3>➖ 失去的</h3><div class="chips"><span class="chip" style="--c:#bdb5a7">軟弱</span><span class="chip" style="--c:#bdb5a7">害怕</span><span class="chip" style="--c:#bdb5a7">無望</span></div></div><div class="tile" style="--bgc:var(--greenbg);--bd:var(--green)"><h3>➕ 得到的</h3><div class="chips"><span class="chip">💪 堅強</span><span class="chip">🦁 勇氣</span><span class="chip">🌈 希望</span></div></div></div>'+
+        '<div class="label" style="margin-top:10px">✏️ 改變世界的四樣東西</div><div class="chips" style="--c:var(--green)"><span class="chip">🧒 一個孩子</span><span class="chip">👩‍🏫 一位老師</span><span class="chip">📖 一本書</span><span class="chip">🖊️ 一枝筆</span></div></div>',
+  gist:"馬拉拉在聯合國演講，被稱為全世界最勇敢的女孩，成立基金會幫助女孩上學，並獲得諾貝爾和平獎。",
+  q:"從馬拉拉的兩段演講，可以看出她是什麼樣的人？",
+  a:"第一段話說她失去的只是軟弱和害怕，得到的是堅強、勇氣和希望，可以看出她勇敢堅毅；第二段話說書本和筆是最強大的武器，可以看出她重視教育的力量。"},
+ {n:5, role:"點出主旨", title:"什麼才是真正的勇敢", c:"purple",
+  quote:"……就算害怕，她也要站出來為沒機會學習的女孩發聲，這才是真正的勇敢。",
+  words:[["保衛","保護、守衛"],["恐懼","惶恐、害怕"],["縱使","即使、就算"],["險惡","危險可怕"],["信念","堅定不移的想法或信仰"]],
+  read:"作者由馬拉拉的故事提出問題：什麼是「勇敢」？先用問句讓讀者思考「沒有恐懼就是勇敢嗎」，再說明不知道害怕可能只是<b class='hl'>無知</b>。馬拉拉心裡也會害怕，但因為有為女孩爭取受教權的目標，所以仍站出來——這一段說出全文的<b class='hl'>主旨</b>。",
+  extra:'<div class="grid g2"><div class="tile" style="--bgc:#f6f2ea;text-align:center"><div style="font-size:30px">🙈</div><b>不知道害怕</b><br><span class="muted">可能只是無知</span></div><div class="tile" style="--bgc:var(--purplebg);--bd:var(--purple);text-align:center"><div style="font-size:30px">🦁</div><b>害怕，仍為信念前進</b><br><span class="muted">這才是真正的勇敢</span></div></div>',
+  gist:"真正的勇敢不是沒有恐懼，而是縱使害怕，仍然願意為信念前進，像馬拉拉一樣。",
+  q:"作者為什麼說「沒有恐懼，不害怕」不一定是勇敢？",
+  a:"因為不知道害怕，有可能是因為無知，並不是真正的勇敢；真正的勇敢是明明知道有危險、心裡也害怕，卻還是為了信念站出來。"}
+];
+var PARAS2 = [];
+
+var CHARS = [
+ ["坦","土",[["坦途、平坦","形","寬平、平穩"],["坦蕩、坦率","形","心胸寬大，沒有私心"]]],
+ ["性","心",[["男性、女性","名","生物的種別或事物的類別"],["本性、人性","名","人或物自然具有的本質"],["韌性、藥性、毒性","名","事物的特質或功能"],["全面性、臨時性","名","範圍、方式"],["任性、率性而為","名","脾氣、性情"]]],
+ ["恐","心",[["驚恐、惶恐、有恃無恐","動","害怕、畏懼"],["恐嚇","動","威脅、使害怕"],["恐怕、恐未必如此","副","大概、或者，表疑慮不定"]]],
+ ["怖","心",[["恐怖、怖懼","動","恐懼、害怕"]]],
+ ["組","糸",[["自然組、社會組","名","性質相同或相近而分的類別"],["宣傳組、廣告組","名","機關社團中的單位"],["一組茶具、分兩組進行","量","計算成套物品或人事編制的單位"],["組閣、組團","動","構成、組織"]]],
+ ["占","卜",[["霸占、攻占、侵占","動","擁有、據有"],["口占","動","口述文辭"]]],
+ ["播","手",[["轉播、直播、點播","動","傳送、放送"],["傳播、散播謠言","動","宣揚、傳布"],["播種","動","撒布種子"]]],
+ ["控","手",[["控制、遙控、操控","動","操縱、支配"],["指控、控訴","動","投訴、告發"]]],
+ ["制","刀",[["管制、限制、節制","動","約束、禁止"],["制裁、專制","動","決斷、裁決"],["因地制宜","動","訂定、規畫"],["法制、制度、體制","名","法度、規定"],["守制","名","父母親的喪事"]]],
+ ["傷","人",[["創傷、療傷止痛","名","受到損害的地方"],["傷身、傷腦筋","動","耗損、毀壞"],["無傷大雅","動","妨礙"],["出口傷人","動","毀謗、得罪"],["悲傷、傷別","動","憂心悲痛"]]],
+ ["攻","攴",[["猛攻、反攻、圍攻","動","出擊"],["攻訐、群起攻之","動","指責"],["以毒攻毒","動","治療"],["攻讀、專攻","動","從事、鑽研"]]],
+ ["擊","手",[["攻擊、襲擊、追擊","動","攻打"],["擊鼓、擊掌、擊球","動","敲打"],["撞擊、目擊","動","碰、接觸"]]],
+ ["權","木",[["人權、投票權","名","法律等所產生的力量與利益"],["權力、大權在握","名","勢力"],["權衡","動","衡量"],["權充、權當","副","暫且"]]],
+ ["脅","肉",[["威脅","動","以威力逼迫"],["兩脅","名","胸部兩側，腋下至肋骨的部位"]]],
+ ["復","彳",[["康復、恢復、收復","動","還原，再回到原來的樣子"],["報復、復仇","動","回報，多指仇恨"],["去而復返、舊病復發","副","再、又"]]],
+ ["武","止",[["武器、武力","形","與軍事、戰鬥有關的"],["勇武、威武","形","勇猛、威風"],["動武、比武、文武雙全","名","戰鬥、軍事"]]],
+ ["撼","手",[["震撼、搖撼、撼動","動","搖動"]]],
+ ["懼","心",[["恐懼、畏懼","動","害怕"]]]
+];
+var LOOK = [
+ ["坦","平坦、巴基斯坦",[["但","但是、但願"]]],
+ ["性","女性、本性",[["姓","姓名、百姓"],["牲","犧牲、牲畜"]]],
+ ["怖","恐怖、可怖",[["布","瀑布、抹布"]]],
+ ["組","組織、組團",[["祖","祖宗、祖父"],["租","房租、出租"]]],
+ ["攻","攻擊、反攻",[["改","改變、改良"]]],
+ ["擊","攻擊、追擊",[["繫","聯繫、維繫"]]],
+ ["權","權力、受教權",[["歡","歡樂、歡喜"],["勸","勸導、勸說"]]],
+ ["復","康復、復健",[["複","重複、複雜"],["腹","腹部、捧腹"]]],
+ ["撼","震撼、搖撼",[["憾","遺憾、缺憾"]]]
+];
+var POLY = [
+ ["占",[["ㄓㄢˋ","霸占、侵占（強力據有）"],["ㄓㄢ","占卜、占夢（推測吉凶）"]]],
+ ["繫",[["ㄒㄧˋ","聯繫、維繫"],["ㄐㄧˋ","繫鞋帶、繫領帶"]]]
+];
+var RHET = [
+ {k:"❓ 設問", def:"用問句引起讀者注意與思考。有的問句有答案，有的把答案留給讀者自己想。",
+  ex:[["什麼是「勇敢」？沒有恐懼，不害怕就是勇敢嗎？","連續提出問句引起思考，接著說出答案：真正的勇敢是縱使害怕，仍為信念前進。"]],
+  task:"請你也用問句開頭，再自己回答：「什麼是____？」"},
+ {k:"⚖️ 對比", def:"把兩種相反或不同的事物放在一起比較，讓差異更明顯。",
+  ex:[["這些壓迫讓我失去的只是軟弱、害怕和無望，得到的則是堅強、勇氣和希望。","「失去」和「得到」對照，突顯馬拉拉不被壓迫打倒的決心。"]],
+  task:"請你也用「失去……得到……」的對比，寫一句話："},
+ {k:"💬 引用", def:"引用名人的話、成語、典故、詩文等，增加說服力，或使文章更生動。",
+  ex:[["她說：「讓我們拾起書本和筆，那是最強大的武器。……」","直接引用馬拉拉的話，讓人物形象更鮮明。"],["勇氣是對抗恐懼，掌控恐懼，而不是沒有恐懼。（馬克．吐溫）","課文旁的名言，和「縱使害怕，仍為信念前進」的主旨互相呼應。"]],
+  task:"請引用一句名言或某人說過的話，支持「努力才會有收穫」的看法："}
+];
+var SENT = [
+ {p:"縱使……卻還是……", t:"讓步轉折", d:"先<b>退一步</b>承認某種情況，但結果不會因此改變。", src:"馬拉拉縱使心中害怕，卻還是願意為信念前進。", ex:["他縱使跌倒了很多次，卻還是堅持學完騎腳踏車。","縱使天氣再冷，我們卻還是準時到了操場。"]},
+ {p:"不但……反而……", t:"遞進轉折", d:"前面說「沒有」出現預期的結果，後面說出<b>相反、更進一步</b>的結果。", src:"康復後的馬拉拉不但沒有放棄，反而更努力的為女孩爭取受教育的權利。", ex:["比賽失敗後，他不但沒有氣餒，反而更認真的練習。","下雨天不但沒有澆熄大家的熱情，反而讓活動更熱鬧。"]},
+ {p:"因為……所以……", t:"因果複句", d:"前面說<b>原因</b>，後面說由原因產生的<b>結果</b>。", src:"因為她的父親……沒有當地輕視女性的觀念，所以她得以上學接受教育。", ex:["因為他每天認真練習，所以在比賽中拿到了好成績。","因為大家同心協力，所以活動辦得非常成功。"]}
+];
+var IDIOMS = [
+ ["爭先恐後","競相爭先，唯恐落後。","活動結束後請依序離開，不可爭先恐後。",""],
+ ["先發制人","先下手取得先機，才能制伏對方。","這場球賽我隊要先發制人，別讓對方搶得先機。",""],
+ ["傷天害理","為人處事違背天理，泯滅人性。","他做盡傷天害理的事，終究難逃法網的制裁。","近：喪心病狂"],
+ ["無懈可擊","沒有任何破綻；形容非常嚴密，沒有缺失。","這項計畫十分嚴謹周密，簡直無懈可擊。","近：天衣無縫｜反：漏洞百出"],
+ ["權宜之計","因應某種時機而暫用的計謀。","這是一時的權宜之計，往後怎麼辦還沒想好。","反：長久之計"],
+ ["蚍蜉撼樹","大螞蟻想搖動大樹；比喻不自量力。","這件事已勢不可遏，想阻擋它就像蚍蜉撼樹。","近：不自量力"]
+];
+var W6 = [
+ ["👤","人物 Who","馬拉拉、她的父親、恐怖組織、全世界關心她的人"],
+ ["📌","事情 What","馬拉拉為爭取女孩受教權而發聲，遭到槍擊仍不放棄，最後獲得諾貝爾和平獎"],
+ ["⏰","時間 When","2008（家鄉被控制）→ 2009（網站記錄）→ 2012（遭槍擊）→ 2013（聯合國演講）→ 2014（諾貝爾和平獎）"],
+ ["📍","地點 Where","巴基斯坦西北部的小村落、英國（救治）、聯合國大會"],
+ ["🤔","原因 Why","她認為女孩無法上學不公平，又堅信教育的力量，所以即使害怕，也要站出來發聲"],
+ ["🛠️","經過 How","依時間先後寫她從抗議、遭槍擊到獲獎的過程，最後說明真正的勇敢是縱使害怕，仍為信念前進"]
+];
+var LV = {"提取訊息":["#6bb7ff","答案可以直接在課文找到"],"推論訊息":["#5fcf8f","根據線索自己推敲"],"詮釋整合":["#ffb85c","統整多處內容說出理解"],"比較評估":["#ff8a8a","說出自己的看法和理由"]};
+var THINK = [
+ ["提取訊息","馬拉拉幼年時住在哪裡？她為什麼可以上學？","她住在巴基斯坦西北部的一個小村落。因為她的父親是詩人、校長和社會運動家，沒有輕視女性的觀念，所以她得以上學。"],
+ ["提取訊息","西元二○○八年，馬拉拉的家鄉發生了什麼事？她覺得不合理，做了什麼事？","恐怖組織霸占了她的家鄉，不准女孩上學、不讓婦女工作，還不許大家看電影、看電視、唱歌和跳舞。馬拉拉和父親參加抗議活動並發表演講，二○○九年又在網站上記錄被控制的生活。"],
+ ["提取訊息","馬拉拉在二○一二年、二○一三年、二○一四年分別遇到什麼事？","二○一二年遭到槍擊；二○一三年在聯合國大會演講，被稱為「全世界最勇敢的女孩」；二○一四年得到諾貝爾和平獎。"],
+ ["推論訊息","「康復後的馬拉拉不但沒有放棄，反而更努力」，可以看出她具有什麼特質？","可以看出她堅強、有毅力，不會因為危險或打擊就放棄信念。"],
+ ["推論訊息","馬拉拉為什麼把書本和筆稱為「最強大的武器」？","因為教育能讓人有知識和力量，可以改變想法與命運；用教育對抗無知和暴力，比用武器更有力量。"],
+ ["詮釋整合","「縱使心中害怕，卻還是願意為信念前進」才是真正的勇敢。請用馬拉拉的例子說明。","馬拉拉被槍擊後心裡一定會害怕，但她心中有為女孩爭取受教權的目標，所以康復後依然站出來發聲。她不是不害怕，而是不被害怕擋住。"],
+ ["比較評估","你覺得「不怕」和「怕，也要去做」，哪一種比較勇敢？請說說你的理由。","自由作答。例如：「怕，也要去做」比較勇敢，因為不怕可能只是不知道危險，明知危險卻還是願意為正確的事去做，更需要勇氣。"]
+];
+</script>
+<script>
+var $ = function(s){return document.querySelector(s);};
+var store = {get:function(k){try{return localStorage.getItem(STORE_KEY+k)||"";}catch(e){return "";}},
+             set:function(k,v){try{localStorage.setItem(STORE_KEY+k,v);}catch(e){}}};
+function revealBtn(label, html){
+  return '<button class="reveal" onclick="var a=this.nextElementSibling;a.classList.toggle(\'show\');this.textContent=a.classList.contains(\'show\')?\'🙈 收起來\':\''+label+'\'">'+label+'</button><div class="ans">'+html+'</div>';
+}
+function paraHTML(p){
+  var c="var(--"+p.c+")", d="var(--"+p.c+"d)", bg="var(--"+p.c+"bg)";
+  return '<div class="para" id="p'+p.n+'" style="--c:'+c+';--d:'+d+';--bgc:'+bg+'">'+
+    '<div class="para-head"><div class="n">'+(p.sn||p.n)+'</div><div><div class="role">'+p.role+'</div><h3>'+p.title+'</h3></div></div>'+
+    '<div class="para-body">'+
+      '<div class="quote">'+p.quote+'<small>課文關鍵句</small></div>'+
+      '<div><div class="label">🔤 重要詞語（點一下看解釋）</div><div class="chips">'+
+        p.words.map(function(w){return '<button class="chip" onclick="this.classList.toggle(\'open\')"><b>'+w[0]+'</b><span class="m">'+w[1]+'</span></button>';}).join("")+
+      '</div></div>'+
+      '<div><div class="label">📘 讀懂這一段</div>'+p.read+'</div>'+(p.extra||"")+
+      '<div class="gist"><div class="label">📝 段落大意</div>'+p.gist+'</div>'+
+      '<div><div class="label">🤔 想一想</div>'+p.q+
+        (p.input?'<textarea data-k="p'+p.n+'" placeholder="寫下你學到的…"></textarea><div class="saved"></div>':'<br>')+
+        revealBtn("👀 看參考答案",p.a)+'</div>'+
+    '</div></div>';
+}
+$("#paras1").innerHTML = PARAS1.map(paraHTML).join("");
+if($("#paras2")) $("#paras2").innerHTML = PARAS2.map(paraHTML).join("");
+
+function showChar(i){
+  var c=CHARS[i];
+  document.querySelectorAll(".ch").forEach(function(b,j){b.classList.toggle("on",i===j);});
+  $("#charDetail").innerHTML='<div style="display:flex;gap:16px;align-items:center"><div class="big">'+c[0]+'</div><div class="muted">部首：<b style="color:var(--ink)">'+c[1]+'</b><br>'+c[2].length+' 種用法</div></div><ol>'+
+    c[2].map(function(m){return '<li><b>'+m[0]+'</b><span class="pos">'+m[1]+'</span>'+m[2]+'</li>';}).join("")+'</ol>';
+}
+$("#charGrid").innerHTML = CHARS.map(function(c,i){return '<button class="ch" onclick="showChar('+i+')">'+c[0]+'<small>'+c[1]+'部</small></button>';}).join("");
+showChar(0);
+
+$("#lookGrid").innerHTML = LOOK.map(function(l){
+  return '<div class="tile"><div class="look"><span class="main">'+l[0]+'</span><span class="muted" style="font-size:14px">'+l[1]+'</span><span class="vs">≠</span>'+
+    l[2].map(function(o){return '<span class="o"><b>'+o[0]+'</b> <small>'+o[1]+'</small></span>';}).join("")+'</div></div>';
+}).join("");
+$("#polyGrid").innerHTML = POLY.map(function(p){
+  return '<div class="tile" style="--bgc:var(--bluebg);--bd:var(--blue)"><h3><span style="font-size:30px">'+p[0]+'</span></h3>'+
+    p[1].map(function(r){return '<div><b>'+r[0]+'</b>　'+r[1]+'</div>';}).join("")+'</div>';
+}).join("");
+
+function showRhet(i){
+  var r=RHET[i];
+  document.querySelectorAll("#rhetTabs button").forEach(function(b,j){b.classList.toggle("on",i===j);});
+  $("#rhetBox").innerHTML='<div class="label">📌 定義</div>'+r.def+
+    r.ex.map(function(e){return '<div class="quote" style="--c:var(--purple);--bgc:var(--purplebg);margin-top:12px">'+e[0]+'<small>課文舉例</small></div><div class="muted" style="margin-top:4px">💡 '+e[1]+'</div>';}).join("")+
+    '<div class="label" style="margin-top:14px">✏️ 小試身手</div>'+r.task+'<textarea data-k="rhet'+i+'" placeholder="寫在這裡…"></textarea><div class="saved"></div>';
+  bindText();
+}
+$("#rhetTabs").innerHTML = RHET.map(function(r,i){return '<button onclick="showRhet('+i+')">'+r.k+'</button>';}).join("");
+
+$("#sentGrid").innerHTML = SENT.map(function(s,i){
+  return '<div class="tile" style="--bgc:var(--orangebg);--bd:var(--orange)"><h3 style="font-size:20px">'+s.p+'</h3><span class="pos" style="background:#fff;color:var(--oranged);margin:0">'+s.t+'</span>'+
+    '<p style="margin:8px 0">'+s.d+'</p><div class="quote" style="--c:var(--orange);--bgc:#fff;font-size:15px">'+s.src+'<small>課文原句</small></div>'+
+    revealBtn("💡 看參考例句", s.ex.join("<br>"))+
+    '<div class="label" style="margin-top:10px">✏️ 自己造句</div><textarea data-k="sent'+i+'" placeholder="'+s.p+'"></textarea><div class="saved"></div></div>';
+}).join("");
+
+$("#idiomGrid").innerHTML = IDIOMS.map(function(d){
+  return '<div class="flip" onclick="this.classList.toggle(\'on\')"><div class="inner">'+
+    '<div class="f"><div><div class="w">'+d[0]+'</div><small class="muted">👆 點我翻面</small></div></div>'+
+    '<div class="b"><div class="w">'+d[0]+'</div>'+d[1]+'<div class="muted" style="margin-top:6px">例：'+d[2]+'</div>'+(d[3]?'<div style="margin-top:4px;color:var(--pinkd)">'+d[3]+'</div>':'')+'</div></div></div>';
+}).join("");
+
+$("#w6Grid").innerHTML = W6.map(function(w){
+  return '<div class="tile" style="--bgc:var(--greenbg);--bd:var(--green)"><div class="q">'+w[0]+'</div><h3>'+w[1]+'</h3>'+revealBtn("👀 想好了，看答案",w[2])+'</div>';
+}).join("");
+
+$("#lvLegend").innerHTML = Object.keys(LV).map(function(k,i){return '<span class="chip" style="--c:'+LV[k][0]+';cursor:default"><span class="lv" style="background:'+LV[k][0]+'">'+(i+1)+'</span><b>'+k+'</b><span class="m" style="display:block">'+LV[k][1]+'</span></span>';}).join("");
+$("#thinkGrid").innerHTML = THINK.map(function(t,i){
+  return '<div class="tile"><div><span class="lv" style="background:'+LV[t[0]][0]+'">'+t[0]+'</span><b>第 '+(i+1)+' 題</b></div><div style="margin:6px 0">'+t[1]+'</div>'+
+    '<textarea data-k="think'+i+'" placeholder="先寫下你的答案…"></textarea><div class="saved"></div>'+revealBtn("👀 看參考答案",t[2])+'</div>';
+}).join("");
+
+function bindText(){
+  document.querySelectorAll("textarea[data-k]").forEach(function(t){
+    if(t._b) return; t._b=1;
+    t.value = store.get(t.dataset.k);
+    var tm; t.addEventListener("input",function(){
+      store.set(t.dataset.k,t.value);
+      var s=t.nextElementSibling; if(s&&s.classList.contains("saved")){s.textContent="✓ 已儲存"; clearTimeout(tm); tm=setTimeout(function(){s.textContent="";},1200);}
+    });
+  });
+}
+showRhet(0);
+bindText();
+</script>
+</body>
+</html>
