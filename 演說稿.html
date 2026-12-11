@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>國語文演說稿（三個題目）</title>
+<style>
+:root{--c:#ff7eb3;--d:#d9558f;--bg:#fff4f9;--ink:#2a2a35;--fs:21px}
+*{box-sizing:border-box}
+body{margin:0;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,#ff9ec8,var(--c));color:#fff;text-align:center;padding:14px 12px 12px}
+header a{color:#fff;opacity:.85;font-size:14px;text-decoration:none}
+h1{margin:4px 0 0;font-size:clamp(20px,5vw,28px)}
+nav{position:sticky;top:0;z-index:10;background:#fff;box-shadow:0 2px 8px rgba(160,40,90,.12);padding:8px}
+.tabs{display:flex;gap:6px;overflow-x:auto}
+.tab{flex:0 0 auto;border:0;background:#ffe3ef;color:var(--d);border-radius:12px;padding:9px 14px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit}
+.tab.on{background:var(--c);color:#fff}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:14px;color:#7a4a60}
+.tools button{border:0;border-radius:10px;padding:6px 11px;font-size:15px;font-weight:700;cursor:pointer;background:#ffe3ef;color:var(--d);font-family:inherit}
+.tools button.go{background:var(--c);color:#fff}
+.timer{font-variant-numeric:tabular-nums;font-size:20px;font-weight:800;color:var(--ink);min-width:62px}
+main{max-width:820px;margin:0 auto;padding:12px 10px 60px}
+article{background:#fff;border-radius:16px;box-shadow:0 2px 12px rgba(160,40,90,.12);padding:26px clamp(18px,5vw,44px) 34px}
+article h2{text-align:center;font-size:calc(var(--fs) + 9px);letter-spacing:3px;margin:0 0 6px}
+.meta{text-align:center;color:#9a7a88;font-size:14px;margin-bottom:22px}
+article p{font-size:var(--fs);line-height:2;margin:0 0 .8em;text-indent:2em;text-align:justify}
+article p.ni{text-indent:0}
+article p.q{text-indent:0;padding-left:1em}
+article p.li{text-indent:-3em;padding-left:3em}
+article h3{font-size:var(--fs);margin:1.1em 0 .3em;color:var(--d)}
+article p.end{text-align:center;text-indent:0;font-weight:800}
+b.k{color:var(--d)}
+@media print{nav,header{display:none}body{background:#fff}article{box-shadow:none}}
+</style>
+</head>
+<body>
+<header>
+  <a href="../">← 回 Kyle 學習站</a>
+  <h1>🎤 國語文演說稿</h1>
+</header>
+<nav>
+  <div class="tabs" id="tabs"></div>
+  <div class="tools">
+    <span>字體</span><button id="fsm">A－</button><button id="fsp">A＋</button>
+    <span style="margin-left:8px">練習計時</span><span class="timer" id="tm">0:00</span>
+    <button class="go" id="tgo">▶ 開始</button><button id="trs">↺ 歸零</button>
+    <span id="info"></span>
+  </div>
+</nav>
+<main><article id="art"></article></main>
+<script>
+const S=[
+{id:'net',t:'我對網路學習的看法',h:`
+<p class="ni">各位老師、各位同學，大家好！</p>
+<p class="ni">我是編號第十號，我今天要演說的題目是〈我對網路學習的看法〉。</p>
+<p>在這個科技日新月異的時代，網路學習早已成為我們生活中不可或缺的一部分。還記得疫情停課的那段日子嗎？大家就是靠著網路，做到了「停課不停學」。網路學習打破了時間與空間的界線，不論清晨或夜晚、山上或海邊，只要打開電腦或平板，就能開始學習。</p>
+<p>此外，網路學習還非常有彈性。遇到聽不懂的地方，可以暫停或重複播放，直到真正弄懂為止；已經學會的部分，也可以直接快轉跳過，讓學習變得更有效率。</p>
+<p>不過，凡事都是一體兩面。網路學習很自由，卻也考驗著我們的自制力。有一次，我想查「全壘打」的英文，結果查著查著，竟然點開了全壘打的影片，就這樣看起棒球比賽來了！還有一次，我舒舒服服地靠在床上看臺灣史的影片，看著看著，眼皮越來越重，不知不覺就睡著了。</p>
+<p>另外，網路學習也有它的限制。像是投籃的姿勢、自由式的換氣，就算看再多教學影片，不親自上場、不實際下水練習，還是學不會的。</p>
+<p>最重要的是，網路學習其實比較孤單。在螢幕前，不能和同學一起討論、分組合作、動手做實驗，也不能馬上舉手發問。那些和老師、同學面對面、充滿溫度的交流，是網路永遠取代不了的。</p>
+<p>那麼，我們應該如何看待網路學習呢？</p>
+<p>我認為，網路學習是一個強大的工具，但無法完全取代實體課堂，兩者應該相輔相成。我們可以用網路拓展知識的廣度、調整學習的節奏；同時，也要珍惜在教室裡真實互動的機會，學習團隊合作，讓思考更加深入。</p>
+<p>在這個資訊爆炸的時代，知識已經不再缺乏，真正缺少的，是我們篩選資訊的能力，以及持續學習的自制力。</p>
+<p>網路學習為我們打開了一扇通往全世界的大門。只要我們善用它的優點、避開它的陷阱，就能在這片無邊無際的知識大海中，航向更好的自己。</p>
+<p>我的演講到此結束，謝謝大家！</p>`},
+{id:'way',t:'為成功找方法',h:`
+<p class="ni">各位老師、各位同學，大家好！</p>
+<p class="ni">我是編號第十號，我今天要演說的題目是〈為成功找方法〉。</p>
+<p class="q">「我遲到了，因為媽媽幫我拿角膜塑型片拿太久，害我來不及刷牙吃早餐！」</p>
+<p class="q">「我們輸球了，因為隊友都沒有幫我掩護！」</p>
+<p class="ni">這些話，是不是聽起來很熟悉呢？遇到問題時，我們總是很習慣找藉口：「我沒時間」、「這太難了」、「運氣不好」。找藉口雖然讓我們暫時好過一點，問題卻還是在那裡，我們也一直停在原地。</p>
+<p class="ni">那麼，要怎麼「為成功找方法」呢？我想跟大家分享三個步驟。</p>
+<h3>第一步：換一句話問自己。</h3>
+<p class="ni">遇到困難時，先把「為什麼不行」換成「怎麼做才行」。只是換一句話，我們的腦袋就會從抱怨，轉向開始想辦法。比如考試考不好，不要說「我就是數學不好」，而是問自己：「我錯在哪裡？下次要怎麼練習？」</p>
+<h3>第二步：把大問題拆成小問題。</h3>
+<p class="ni">像遲到這件事，看起來好像沒辦法解決，但拆開來想：我可以早十分鐘起床嗎？書包可以前一天晚上就整理好嗎？大問題拆成小步驟後，每一步都變得做得到。就像爬一座高山，只要一次走一小步，再遠的山頂也能走到。</p>
+<h3>第三步：一個方法不行，就再換一個。</h3>
+<p class="ni">打籃球時，隊友沒有幫我掩護，我可以自己多跑位；跑位還是被擋住，我就大聲喊隊友，跟他們溝通；如果還是不行，我就回家多練運球，練到自己也能突破防守。方法不會只有一個，只要不放棄，總會找到有用的那一個。</p>
+<p class="ni">NBA 球星柯瑞就是最好的例子。他小時候個子瘦小，很多人都說他不適合打職業籃球。但他沒有找藉口，而是找方法：力氣不夠大，就練出更快的出手速度；身材不夠高，就把投籃練得比別人更準。最後，他成為籃球史上最偉大的射手之一。</p>
+<p class="ni">我發現，藉口和方法，其實只差在一個念頭。藉口讓我們覺得舒服，方法卻能讓我們變得更強。</p>
+<p class="ni">所以，下次遇到困難時，請記得這三個步驟：換一句話問自己、把問題拆開來、一個方法不行就再換一個。</p>
+<p class="ni"><b class="k">失敗的人找藉口，成功的人找方法。讓我們一起，為成功找方法！</b></p>
+<p class="ni">謝謝大家！</p>`},
+{id:'earth',t:'地球只有一個',h:`
+<p>各位老師、各位同學，大家好！我是編號第10號，我今天要演說的題目是〈地球只有一個〉。</p>
+<p>「地球只有一個」，是大家再熟悉不過的口號。但是，大家真的有好好深刻想過這句話的意義嗎？對我而言，地球就像是我們的家。家裡弄髒了，可以打掃；東西壞了，可以修理；可是，如果整個家都被破壞了，我們還能搬到哪裡去呢？</p>
+<p>科學家找了好幾十年，到現在都還沒有找到另一個適合人類居住的星球。火星太冷，金星太熱，月球沒有空氣。地球不是我們的備胎，而是我們唯一的選擇。</p>
+<p>可是，我們是怎麼對待這個唯一的家呢？</p>
+<p>大家還記得今年夏天有多熱嗎？太陽像火爐一樣烤著大地，這就是全球暖化帶來的影響。北極的冰山正在融化，北極熊快要沒有家了。除此之外，我曾經在新聞上看到，一隻海龜的鼻孔裡插著一根吸管，牠痛苦的樣子讓我很難過。一根吸管，我們只用了十分鐘，卻可能要花幾百年才能分解。</p>
+<p>也許有同學會想：「我只是一個小學生，能做什麼呢？」其實，保護地球只要從生活中的小事開始就可以了。</p>
+<p class="li">第一，自備環保餐具，少用塑膠杯和免洗筷。每天少用一個塑膠杯，一年就能少丟三百多個垃圾。</p>
+<p class="li">第二，隨手關燈、關冷氣，節約能源。省下的每一度電，都能讓地球少排放一些二氧化碳。</p>
+<p class="li">第三，珍惜食物，吃多少裝多少。因為每一粒米、每一片菜葉，都是農夫辛苦種出來的。</p>
+<p class="li">第四，做好資源回收，讓垃圾變成資源。一個寶特瓶回收之後，還能變成衣服或書包，重新回到我們身邊。</p>
+<p>一個人的力量也許很小；但是如果全校的同學一起做，全台灣的人一起做，全世界的人都一起做，就能匯聚成改變地球的巨大力量。</p>
+<p>各位老師、各位同學，地球媽媽已經默默照顧了我們好幾百萬年，現在，換我們來照顧她了。讓我們從今天開始，從自己開始，用行動來愛護地球。因為地球只有一個，而我們，只有一次機會！</p>
+<p class="end">謝謝大家！</p>`}];
+const $=s=>document.getElementById(s);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let fs=store.get('speech_fs',21);
+const applyFs=()=>{document.documentElement.style.setProperty('--fs',fs+'px');store.set('speech_fs',fs)};
+$('fsm').onclick=()=>{fs=Math.max(15,fs-2);applyFs()};$('fsp').onclick=()=>{fs=Math.min(34,fs+2);applyFs()};applyFs();
+function render(){
+  const id=location.hash.slice(1);const s=S.find(x=>x.id===id)||S[0];
+  $('tabs').innerHTML=S.map((x,i)=>`<button class="tab${x===s?' on':''}" data-id="${x.id}">題目${'一二三'[i]}｜${x.t}</button>`).join('');
+  $('art').innerHTML=`<h2>${s.t}</h2><div class="meta">編號第10號</div>`+s.h;
+  const n=$('art').innerText.replace(/\s/g,'').length;
+  $('info').textContent=`約 ${n} 字`;
+  document.title=s.t+'｜國語文演說稿';window.scrollTo(0,0);
+}
+$('tabs').onclick=e=>{const b=e.target.closest('[data-id]');if(b)location.hash=b.dataset.id};
+window.addEventListener('hashchange',render);render();
+let t0=null,acc=0,iv=null;
+const show=()=>{const s=Math.floor((acc+(t0?Date.now()-t0:0))/1000);$('tm').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+$('tgo').onclick=()=>{if(t0){acc+=Date.now()-t0;t0=null;clearInterval(iv);$('tgo').textContent='▶ 繼續'}else{t0=Date.now();iv=setInterval(show,250);$('tgo').textContent='⏸ 暫停'}};
+$('trs').onclick=()=>{t0=null;acc=0;clearInterval(iv);show();$('tgo').textContent='▶ 開始'};
+</script>
+</body>
+</html>
