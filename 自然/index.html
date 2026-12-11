@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>自然5上 期末複習｜Kyle 學習站</title>
+<style>
+:root{--g:#2f9e6a;--gd:#1f7a50;--bg:#eefaf3;--ink:#24364d;--ok:#2fa34a;--bad:#e0453a}
+*{box-sizing:border-box}
+body{margin:0;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,#4cc98d,var(--g));color:#fff;padding:14px 16px 12px;text-align:center}
+header a{color:#fff;opacity:.85;font-size:14px;text-decoration:none}
+h1{margin:4px 0 2px;font-size:clamp(20px,5vw,28px)}
+.sub{font-size:14px;opacity:.9}
+nav{position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 2px 8px rgba(20,90,60,.12);padding:8px}
+.row{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.sec{flex:0 0 auto;border:0;background:#e3f4ea;color:var(--gd);border-radius:12px;padding:8px 14px;font-size:16px;font-weight:700;cursor:pointer}
+.sec.on{background:var(--g);color:#fff}
+.tab{flex:0 0 auto;border:2px solid var(--g);background:#fff;color:var(--gd);border-radius:999px;padding:5px 13px;font-size:15px;font-weight:700;cursor:pointer;margin-top:4px}
+.tab.on{background:var(--g);color:#fff}
+main{max-width:900px;margin:0 auto;padding:10px 8px 60px}
+.pjump{display:flex;flex-wrap:wrap;gap:6px;margin:8px 2px}
+.pjump a{font-size:13px;background:#fff;border:1px solid #c6e6d4;border-radius:8px;padding:3px 8px;color:var(--gd);text-decoration:none}
+.page{background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(20,90,60,.12);margin:14px 0;overflow:hidden}
+.ph{padding:6px 12px;background:#f4fbf7;border-bottom:1px solid #dcefe4;font-size:14px}
+.page img{display:block;width:100%;height:auto}
+/* quiz */
+.card{background:#fff;border-radius:16px;box-shadow:0 2px 12px rgba(20,90,60,.13);padding:18px;margin:14px 0}
+.card h2{margin:0 0 10px;font-size:20px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.pick button{border:2px solid var(--g);background:#fff;color:var(--gd);border-radius:12px;padding:10px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.pick button.on{background:var(--g);color:#fff}
+.big{border:0;border-radius:12px;padding:12px 22px;font-size:18px;font-weight:700;color:#fff;background:var(--g);cursor:pointer}
+.big.alt{background:#f08a24}.big.ghost{background:#e3f4ea;color:var(--gd)}
+.meta{display:flex;justify-content:space-between;font-size:14px;color:#5b6b80;margin-bottom:6px}
+.topic{display:inline-block;background:#e3f4ea;color:var(--gd);border-radius:8px;padding:2px 8px;font-size:13px;font-weight:700}
+.q{font-size:clamp(18px,4.6vw,22px);line-height:1.6;margin:10px 0 14px;font-weight:700}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;border:2px solid #cfe3d8;background:#fff;border-radius:12px;padding:12px 14px;font-size:17px;cursor:pointer;color:var(--ink);line-height:1.5}
+.opt:hover{border-color:var(--g)}
+.opt.ok{background:#e6f7ea;border-color:var(--ok)}
+.opt.bad{background:#fdeceb;border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.tf{grid-template-columns:1fr 1fr}.tf .opt{text-align:center;font-size:22px}
+.fb{margin-top:14px;border-radius:12px;padding:12px 14px;line-height:1.6;display:none}
+.fb.ok{display:block;background:#e6f7ea}.fb.bad{display:block;background:#fdeceb}
+.fb b{font-size:18px}
+.fb a{color:var(--gd);font-weight:700}
+.nextbar{margin-top:14px;text-align:right;display:none}
+.bar{height:10px;background:#e1efe7;border-radius:6px;overflow:hidden;margin:4px 0 2px}
+.fill{height:100%;background:linear-gradient(90deg,#5cc06a,#2fa34a);width:0;transition:width .3s}
+.score{font-size:44px;font-weight:800;color:var(--g);margin:6px 0}
+.wrong{margin:10px 0 0;padding-left:20px;line-height:1.7}
+.penguin{width:34px;height:34px;vertical-align:middle}
+</style>
+</head>
+<body>
+<header>
+  <a href="../">← 回 Kyle 學習站</a>
+  <h1><svg class="penguin" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="38" rx="20" ry="22" fill="#24364d"/><ellipse cx="32" cy="42" rx="13" ry="16" fill="#fff"/><circle cx="26" cy="30" r="3" fill="#fff"/><circle cx="38" cy="30" r="3" fill="#fff"/><circle cx="26" cy="30" r="1.6" fill="#000"/><circle cx="38" cy="30" r="1.6" fill="#000"/><path d="M29 35h6l-3 4z" fill="#f5a623"/><path d="M13 22c2-10 36-10 38 0z" fill="#2f7fd8"/><path d="M45 22h12c0 3-4 4-12 3z" fill="#1f5fae"/></svg> 自然5上 期末複習</h1>
+  <div class="sub">南一版｜第三單元 水溶液・第四單元 力與運動</div>
+</header>
+<nav>
+  <div class="row" id="secs"></div>
+  <div class="row" id="tabs"></div>
+</nav>
+<main id="main"></main>
+<script>
+const Q=[
+{"u":3,"t":"溶解現象","k":"mc","q":"把食鹽加進水裡攪拌，食鹽顆粒不見了。下列說法哪一個正確？","o":["食鹽消失了","食鹽還在水中，只是溶解了看不見","食鹽變成水了","食鹽跑到空氣中了"],"a":1,"e":"食鹽溶解後看不見顆粒，但並沒有消失。加鹽後的水溶液比原來的水重，就是證據。","p":65},
+{"u":3,"t":"溶解現象","k":"tf","q":"溶解前「食鹽＋水＋燒杯」的總重量，和溶解後「食鹽水＋燒杯」的總重量一樣。","a":true,"e":"物質溶解後重量不會消失，所以溶解前後的總重量相同。","p":65},
+{"u":3,"t":"溶解現象","k":"mc","q":"在食鹽水中，食鹽和水分別稱為什麼？","o":["食鹽是溶劑，水是溶質","食鹽是溶質，水是溶劑","兩個都是溶質","兩個都是溶劑"],"a":1,"e":"被溶解的物質是溶質（食鹽）；能溶解其他物質的是溶劑（水）。水溶液＝溶質＋溶劑。","p":64},
+{"u":3,"t":"溶解現象","k":"tf","q":"使用電子秤測量重量前，要先「歸零」再測量。","a":true,"e":"課本提醒：使用電子秤時須先歸零，測出來的重量才準確。","p":65},
+{"u":3,"t":"溶解現象","k":"mc","q":"想把溶解在水中的食鹽取回來，最好的方法是？","o":["把食鹽水放進冰箱","把水分蒸發掉","一直攪拌","加入更多的水"],"a":1,"e":"讓水分蒸發後，溶解在水中的食鹽就會再出現，例如晒鹽、熬煮甘蔗汁製糖。","p":66},
+{"u":3,"t":"溶解現象","k":"mc","q":"把食鹽水倒入面積較大的平面容器，目的是什麼？","o":["比較好看","讓水分蒸發得比較快","讓食鹽變多","防止食鹽溶解"],"a":1,"e":"容器面積愈大，水和空氣接觸的面積愈大，水分蒸發得愈快。","p":66},
+{"u":3,"t":"溶解現象","k":"mc","q":"下列哪一個是「把溶解在水中的物質取出再利用」的例子？","o":["用冰塊冰飲料","高溫日晒海水取得粗鹽","用吸管喝果汁","把糖加進紅茶"],"a":1,"e":"高溫日晒讓海水的水分蒸發，留下粗鹽；高溫熬煮甘蔗汁可以取得紅糖。","p":66},
+{"u":3,"t":"水溶液的性質","k":"mc","q":"想知道一瓶不明水溶液的氣味，正確的做法是？","o":["直接用鼻子湊近瓶口聞","用舌頭嘗一點","用手掌往鼻子方向搧聞","倒在手上聞"],"a":2,"e":"不清楚來源的水溶液不可以直接聞或嘗。聞氣味時要用手掌往鼻子方向搧聞。","p":67},
+{"u":3,"t":"水溶液的性質","k":"mc","q":"由兩種以上物質混合而成的東西稱為？","o":["純物質","混合物","溶劑","指示劑"],"a":1,"e":"兩種以上物質混合而成的稱為混合物，例如空氣（氣態）、不鏽鋼（固態）。","p":68},
+{"u":3,"t":"水溶液的性質","k":"tf","q":"空氣是由不同氣體混合而成的，所以空氣也是一種混合物。","a":true,"e":"混合物不只有液態的水溶液，也有固態（不鏽鋼）和氣態（空氣）的混合物。","p":68},
+{"u":3,"t":"水溶液的性質","k":"mc","q":"實驗室配製水溶液時，為什麼常用「純水」而不用自來水？","o":["純水比較便宜","自來水裡的其他物質可能影響酸鹼性，造成誤差","純水溶解比較快","自來水會導電"],"a":1,"e":"自來水中有其他物質，會影響水溶液的酸鹼性。用中性的純水配製可以減少實驗誤差。","p":69},
+{"u":3,"t":"石蕊試紙","k":"mc","q":"拿取石蕊試紙時應該用什麼？","o":["用手直接拿","用鑷子夾","用筷子","用湯匙"],"a":1,"e":"用鑷子夾取石蕊試紙，可以避免手碰到試紙而影響實驗結果。","p":70},
+{"u":3,"t":"石蕊試紙","k":"tf","q":"可以把石蕊試紙直接放進水溶液裡沾取來測試。","a":false,"e":"不可以直接用試紙沾取水溶液，以免影響水溶液原來的性質。應該用滴管吸取，滴在試紙上。","p":70},
+{"u":3,"t":"石蕊試紙","k":"mc","q":"酸性水溶液會讓石蕊試紙產生什麼變化？","o":["紅色試紙變藍色","藍色試紙變紅色","兩種試紙都不變色","兩種試紙都變白色"],"a":1,"e":"酸性：藍色石蕊試紙變紅色，紅色試紙不變色。","p":71},
+{"u":3,"t":"石蕊試紙","k":"mc","q":"鹼性水溶液會讓石蕊試紙產生什麼變化？","o":["紅色試紙變藍色","藍色試紙變紅色","兩種試紙都不變色","兩種試紙都變紅色"],"a":0,"e":"鹼性：紅色石蕊試紙變藍色，藍色試紙不變色。","p":71},
+{"u":3,"t":"石蕊試紙","k":"mc","q":"紅色和藍色石蕊試紙都「不變色」，代表這個水溶液是？","o":["酸性","中性","鹼性","無法判斷"],"a":1,"e":"中性水溶液不會讓紅色或藍色石蕊試紙變色。","p":71},
+{"u":3,"t":"石蕊試紙","k":"mc","q":"下列哪一組都是「酸性」水溶液？","o":["醋、檸檬酸水","小蘇打水、肥皂水","食鹽水、糖水","糖水、醋"],"a":0,"e":"醋和檸檬酸水是酸性；小蘇打水、肥皂水是鹼性；食鹽水、糖水是中性。","p":73},
+{"u":3,"t":"石蕊試紙","k":"mc","q":"下列哪一組都是「鹼性」水溶液？","o":["醋、檸檬酸水","小蘇打水、肥皂水","食鹽水、糖水","肥皂水、食鹽水"],"a":1,"e":"小蘇打水和肥皂水是鹼性，會讓紅色石蕊試紙變藍色。","p":73},
+{"u":3,"t":"石蕊試紙","k":"mc","q":"下列哪一組都是「中性」水溶液？","o":["醋、糖水","小蘇打水、食鹽水","食鹽水、糖水","肥皂水、醋"],"a":2,"e":"食鹽水、糖水（還有純水）都是中性，兩種石蕊試紙都不變色。","p":73},
+{"u":3,"t":"石蕊試紙","k":"mc","q":"只用「藍色」石蕊試紙測試，結果不變色。可以確定這個水溶液是什麼性質嗎？","o":["一定是中性","一定是鹼性","可能是中性或鹼性，不能確定","一定是酸性"],"a":2,"e":"中性和鹼性都不會讓藍色試紙變色，所以還要用紅色試紙才能分辨。","p":73},
+{"u":3,"t":"自製酸鹼指示劑","k":"mc","q":"紫色高麗菜、蝶豆花等植物汁液遇到酸鹼會變色，是因為含有什麼？","o":["葉綠素","花青素","澱粉","食鹽"],"a":1,"e":"這些植物含有花青素，遇到酸性或鹼性水溶液顏色會產生規律的變化。","p":74},
+{"u":3,"t":"自製酸鹼指示劑","k":"mc","q":"把紫色高麗菜汁滴進「醋」裡，顏色會偏向？","o":["偏紅色","偏紫色（不變）","偏藍或綠色","變成白色"],"a":0,"e":"紫色高麗菜汁遇酸性偏紅色，遇中性偏紫色，遇鹼性偏藍色或綠色。","p":83},
+{"u":3,"t":"自製酸鹼指示劑","k":"mc","q":"把紫色高麗菜汁滴進「小蘇打水」裡，顏色會偏向？","o":["偏紅色","偏紫色（不變）","偏藍或綠色","變成黃色"],"a":2,"e":"小蘇打水是鹼性，紫色高麗菜汁遇鹼性會偏藍色或綠色。","p":83},
+{"u":3,"t":"自製酸鹼指示劑","k":"mc","q":"滴入紫色高麗菜汁後，水溶液呈現藍綠色或綠色，這個水溶液可能是？","o":["酸性","中性","鹼性","不能判斷"],"a":2,"e":"紫色高麗菜汁遇鹼性水溶液會偏藍色或綠色。","p":83},
+{"u":3,"t":"自製酸鹼指示劑","k":"tf","q":"植物汁液遇到酸鹼會產生不同顏色，而且變化有規律，所以可以當作酸鹼指示劑。","a":true,"e":"有規律的顏色變化，才能用來判斷水溶液的酸鹼性。","p":75},
+{"u":3,"t":"自製酸鹼指示劑","k":"mc","q":"製作紫色高麗菜汁的步驟順序，哪一個正確？","o":["過濾→剝碎→泡熱水","剝碎→泡熱的純水→過濾","泡冷水→剝碎→煮沸","剝碎→直接使用"],"a":1,"e":"把紫色高麗菜剝成小碎片，泡在熱的純水裡約 10 分鐘，過濾後就完成了。","p":75},
+{"u":3,"t":"自製酸鹼指示劑","k":"mc","q":"蝶豆花茶本來是藍色，遇到酸性水溶液會變成？","o":["藍綠色到綠色","深藍紫到偏紫紅","黃色","不變色"],"a":1,"e":"蝶豆花茶遇酸呈深藍紫到偏紫紅，遇鹼呈藍綠到綠色。","p":63},
+{"u":3,"t":"混合水溶液","k":"mc","q":"混合後的水溶液呈「酸性」，想讓它接近中性，應該加入適量的？","o":["檸檬酸水","小蘇打水","醋","糖水"],"a":1,"e":"酸性的水溶液加入鹼性水溶液（小蘇打水），可能接近中性。","p":76},
+{"u":3,"t":"混合水溶液","k":"mc","q":"混合後的水溶液呈「鹼性」，想讓它接近中性，應該加入適量的？","o":["檸檬酸水","小蘇打水","肥皂水","食鹽水"],"a":0,"e":"鹼性的水溶液加入酸性水溶液（檸檬酸水），可能接近中性。","p":76},
+{"u":3,"t":"生活中的酸鹼","k":"mc","q":"胃酸過多時可以服用胃藥，是因為胃藥裡通常含有？","o":["酸性物質","鹼性物質","中性物質","糖"],"a":1,"e":"胃藥裡通常含有鹼性物質，可以降低胃酸的酸性。","p":77},
+{"u":3,"t":"生活中的酸鹼","k":"mc","q":"想去除熱水瓶內的水垢，可以使用？","o":["小蘇打","檸檬酸","糖","食鹽"],"a":1,"e":"把檸檬酸倒入水中放一段時間，可以去除瓶內的水垢。","p":77},
+{"u":3,"t":"生活中的酸鹼","k":"tf","q":"飯後用鹼性牙膏刷牙，可以中和口中的酸性。","a":true,"e":"這是生活中利用酸鹼互相作用的例子。","p":77},
+{"u":3,"t":"生活中的酸鹼","k":"mc","q":"不小心碰到強酸或強鹼水溶液，應該怎麼做？","o":["馬上用酸或鹼把它中和掉","用大量清水沖洗，並盡速送醫","用衛生紙擦一擦就好","塗上牙膏"],"a":1,"e":"要馬上用大量清水沖洗並盡速送醫，千萬不能用酸鹼混合的方式處理，以免造成傷害。","p":77},
+{"u":3,"t":"導電性","k":"mc","q":"使用發光二極體（LED）時，長腳端要接在哪裡？","o":["由電池負極出來的電線","由電池正極出來的電線","哪一邊都可以","不用接"],"a":1,"e":"LED 長腳接電池正極那條電線，短腳接負極那條電線。","p":78},
+{"u":3,"t":"導電性","k":"mc","q":"在電路中放入一個物體後，LED 亮了，代表這個物體？","o":["不容易導電","容易導電，電路形成通路","是酸性","是中性"],"a":1,"e":"LED 發亮代表電路形成通路，這個物體是好的導電物。","p":78},
+{"u":3,"t":"導電性","k":"mc","q":"根據課本實驗，下列哪一個水溶液「不容易」導電？","o":["食鹽水","小蘇打水","醋","糖水"],"a":3,"e":"食鹽水、小蘇打水、醋容易導電，LED 會亮；糖水不容易導電。","p":83},
+{"u":3,"t":"導電性","k":"tf","q":"酸性和鹼性的水溶液容易導電，中性水溶液則不一定會導電。","a":true,"e":"例如食鹽水是中性卻會導電，糖水是中性卻不容易導電。","p":83},
+{"u":3,"t":"導電性","k":"mc","q":"做水溶液導電實驗時，電線前端要保留較多裸露的銅線，是為了？","o":["比較好看","增加和水溶液的接觸面積","讓電線變短","避免 LED 發亮"],"a":1,"e":"裸露的銅線多一點，和水溶液的接觸面積就比較大。另外，兩條電線不可以互相碰觸。","p":79},
+{"u":3,"t":"導電性","k":"tf","q":"測完一種水溶液後，應該用純水沖洗電線並擦乾，再測下一種。","a":true,"e":"這樣可以避免前一種水溶液影響後面的實驗結果。","p":79},
+{"u":3,"t":"pH值與科學閱讀","k":"mc","q":"pH 值小於 7 的溶液是？","o":["酸性","中性","鹼性","不一定"],"a":0,"e":"pH＜7 是酸性，pH＝7 是中性，pH＞7 是鹼性。","p":80},
+{"u":3,"t":"pH值與科學閱讀","k":"mc","q":"發明石蕊試紙的是哪一位科學家？","o":["虎克","波以耳","牛頓","愛迪生"],"a":1,"e":"英國化學家波以耳發現紫羅蘭遇酸會變色，後來用「石蕊地衣」製成石蕊試紙。","p":81},
+{"u":3,"t":"pH值與科學閱讀","k":"mc","q":"從石蕊地衣中提取的紫色液體，遇到酸和鹼分別會變成什麼顏色？","o":["遇酸變藍、遇鹼變紅","遇酸變紅、遇鹼變藍","都變綠色","都不變色"],"a":1,"e":"石蕊液遇酸變紅色、遇鹼變藍色，這正是石蕊試紙的原理。","p":81},
+{"u":4,"t":"生活中的力","k":"mc","q":"下列哪一個是「非接觸力」？","o":["用手推購物車","提水桶","磁鐵吸引迴紋針","用力清洗碗盤"],"a":2,"e":"磁力不用接觸就能產生作用，是非接觸力；推、拉、提都要接觸物體，是接觸力。","p":87},
+{"u":4,"t":"生活中的力","k":"mc","q":"樹上的葉子會飄落到地面，主要是受到什麼力？","o":["摩擦力","重力","磁力","推力"],"a":1,"e":"地球對物體的引力就是重力，是讓物體向下掉落的主要原因。重力是非接觸力。","p":87},
+{"u":4,"t":"生活中的力","k":"tf","q":"物體的重量，就是地球對物體的引力（重力）。","a":true,"e":"地球對物體的引力就是重力，也就是物體的重量。","p":87},
+{"u":4,"t":"生活中的力","k":"mc","q":"下列哪一個是「接觸力」？","o":["重力","磁力","手推動購物車的推力","葉子落下"],"a":2,"e":"手必須接觸購物車才能推動它，所以推力是接觸力。","p":87},
+{"u":4,"t":"彈簧與測量力","k":"mc","q":"為什麼常用彈簧來測量力的大小？","o":["彈簧很便宜","受力不同時伸長量不同，不受力時會恢復原狀","彈簧不會變形","彈簧會發光"],"a":1,"e":"在彈性限度內，彈簧受力愈大伸長愈多，不受力時又能恢復原來的長度。","p":88},
+{"u":4,"t":"彈簧與測量力","k":"mc","q":"有彈性的物體受力後，還能恢復原狀的最大受力範圍，稱為？","o":["彈性限度","摩擦力","重力","速度"],"a":0,"e":"超過彈性限度後，彈簧就無法恢復原狀了，所以不可以掛過重的物品。","p":88},
+{"u":4,"t":"彈簧與測量力","k":"mc","q":"彈簧實驗中，為什麼用「砝碼」而不用橡皮擦或鉛筆？","o":["砝碼比較漂亮","砝碼大小相同、重量固定","砝碼比較輕","橡皮擦會導電"],"a":1,"e":"砝碼大小相同而且重量固定，用砝碼數量就能代表用力的大小。一個砝碼是 10 公克重。","p":90},
+{"u":4,"t":"彈簧與測量力","k":"mc","q":"在彈性限度內，砝碼愈重，彈簧的伸長量會？","o":["愈短","愈長","不變","先長後短"],"a":1,"e":"在彈性限度內，砝碼愈重，彈簧伸長量愈長，而且變化有規律。","p":91},
+{"u":4,"t":"彈簧與測量力","k":"mc","q":"彈簧原長 4.5 公分，掛上砝碼後總長度變成 5.4 公分，伸長量是多少？","o":["5.4 公分","4.5 公分","0.9 公分","9.9 公分"],"a":2,"e":"伸長量＝總長度－原來長度＝5.4－4.5＝0.9 公分。","p":90},
+{"u":4,"t":"彈簧與測量力","k":"tf","q":"砝碼的重量可以毫無限制的一直增加，彈簧都會恢復原狀。","a":false,"e":"超過彈性限度，彈簧就無法恢復原狀了。","p":91},
+{"u":4,"t":"彈簧與測量力","k":"mc","q":"使用彈簧秤，下列哪一個做法正確？","o":["上下端可以倒過來用","測量前先歸零，眼睛和指針在同一水平面","不用歸零","眼睛從上往下斜看指針"],"a":1,"e":"彈簧秤要先歸零，上下端不可倒過來使用，讀數時眼睛要和指針在同一水平面。","p":92},
+{"u":4,"t":"彈簧與測量力","k":"mc","q":"下列哪一個是利用彈簧當作「測量工具」？","o":["摩托車避震器","遊樂器材","體重計","彈簧床"],"a":2,"e":"體重計、磅秤利用彈簧受力後長度改變的原理，再轉成刻度讀數來測量重量。","p":93},
+{"u":4,"t":"力的平衡","k":"mc","q":"拔河比賽時，繩子上的紅布條會往哪個方向移動？","o":["用力小的一方","用力大的一方","往上","一定不動"],"a":1,"e":"物體同時受到大小不同、方向相反的拉力時，會往力量大的方向移動。","p":95},
+{"u":4,"t":"力的平衡","k":"mc","q":"甲隊和乙隊用一樣大的力、往相反方向拉，紅布條會？","o":["往甲隊移動","往乙隊移動","靜止不動，達到力的平衡","上下跳動"],"a":2,"e":"兩邊拉力大小相同、方向相反時，物體靜止不動，稱為力的平衡。","p":95},
+{"u":4,"t":"力的平衡","k":"mc","q":"模擬拔河實驗中，迴紋針左邊被拉 200 公克重，右邊被拉 150 公克重，放手後迴紋針會？","o":["往左邊（200 公克重）移動","往右邊（150 公克重）移動","靜止不動","斷掉"],"a":0,"e":"迴紋針會往拉力大的那一邊（200 公克重）移動。","p":95},
+{"u":4,"t":"摩擦力","k":"mc","q":"接觸面愈粗糙，摩擦力會？","o":["愈小","愈大","不變","消失"],"a":1,"e":"接觸面愈粗糙，摩擦力愈大，移動物體所需的力量也愈大。","p":96},
+{"u":4,"t":"摩擦力","k":"mc","q":"摩擦力實驗中，在桌面鋪砂紙是為了？","o":["讓桌面比較光滑","模擬比較粗糙的接觸面","增加盒子重量","讓彈簧秤歸零"],"a":1,"e":"在同一張桌子上一邊鋪砂紙、一邊不鋪，就能比較粗糙面和光滑面。","p":97},
+{"u":4,"t":"摩擦力","k":"mc","q":"同一個盒子，在鋪砂紙的桌面上拉動和在光滑桌面上拉動，哪一個需要的力比較大？","o":["鋪砂紙的桌面","光滑桌面","一樣大","不一定"],"a":0,"e":"鋪砂紙的桌面比較粗糙，摩擦力較大，拉動時需要較大的力。","p":97},
+{"u":4,"t":"摩擦力","k":"mc","q":"下列哪一個是「增加」摩擦力的設計？","o":["門軸加潤滑油","推車裝輪子","鞋底的紋路","直排輪的光滑輪子"],"a":2,"e":"鞋底紋路、瓶蓋紋路會增加摩擦力；加潤滑油、裝滾輪則是減少摩擦力。","p":98},
+{"u":4,"t":"摩擦力","k":"mc","q":"下列哪一個是「減少」摩擦力的設計？","o":["寶特瓶瓶蓋的條紋","腳踏車鏈條加潤滑油","車輛在雪地加鐵鍊","鞋底的紋路"],"a":1,"e":"在接觸面塗油或裝滾輪，可以減少摩擦力，使用時比較省力。","p":98},
+{"u":4,"t":"摩擦力","k":"tf","q":"瓶蓋上有紋路，可以增加摩擦力，讓我們比較容易打開瓶蓋。","a":true,"e":"增加摩擦力雖然比較費力，但能增加使用的便利性，例如開塑膠瓶蓋。","p":98},
+{"u":4,"t":"運動的快慢","k":"mc","q":"跑步時間都是 30 秒，小依跑 200 公尺、小洲跑 180 公尺、小凰跑 150 公尺，誰最快？","o":["小依","小洲","小凰","一樣快"],"a":0,"e":"相同時間內，跑的距離愈長，速度愈快。小依跑最遠，所以最快。","p":100},
+{"u":4,"t":"運動的快慢","k":"mc","q":"都跑 100 公尺，小南花 20 秒、小美花 18 秒、小方花 22 秒，誰最快？","o":["小南","小美","小方","一樣快"],"a":1,"e":"相同距離內，花的時間愈短，速度愈快。小美只花 18 秒，所以最快。","p":100},
+{"u":4,"t":"運動的快慢","k":"mc","q":"速度、距離、時間的關係，哪一個正確？","o":["速度＝距離＋時間","速度＝距離÷時間","速度＝時間÷距離","速度＝距離×時間"],"a":1,"e":"速度是用來描述物體移動快慢的方式：距離 ÷ 時間 ＝ 速度。","p":100},
+{"u":4,"t":"運動的快慢","k":"mc","q":"「公里／小時」也稱為什麼？","o":["秒速","時速","分速","重量"],"a":1,"e":"公里／小時表示每小時跑幾公里，也叫做「時速」。","p":102},
+{"u":4,"t":"運動的快慢","k":"mc","q":"高速火車時速約 300 公里。根據課本資料，哪一種動物比高速火車快？","o":["印度豹","旗魚","遊隼","羚羊"],"a":2,"e":"課本資料中遊隼時速 322 公里，是唯一比高速火車快的。","p":103},
+{"u":4,"t":"運動的快慢","k":"tf","q":"比較快慢時，可以固定距離比時間，也可以固定時間比距離。","a":true,"e":"田徑 100 公尺是固定距離比時間；下課遊戲常是固定時間比誰跑得遠。","p":99},
+{"u":4,"t":"能量轉換","k":"mc","q":"從溜滑梯高處往下滑，速度變快，這是什麼能量轉換？","o":["動能轉為位能","位能轉為動能","電能轉為光能","熱能轉為電能"],"a":1,"e":"在高處具有較多位能，往下滑時位能轉為動能，所以速度加快。","p":104},
+{"u":4,"t":"能量轉換","k":"mc","q":"能量在轉換的過程中，總能量會保持不變，這稱為？","o":["能量守恆","彈性限度","力的平衡","虎克定律"],"a":0,"e":"不論以何種形式表現，總能量都保持不變，稱為「能量守恆」。","p":105},
+{"u":4,"t":"能量轉換","k":"mc","q":"使用電風扇時，電能主要轉換成轉動的能量，另外還有一部分變成？","o":["光能","熱能","位能","磁力"],"a":1,"e":"風扇運轉時會發熱，部分能量被轉換成熱能，但總能量不變。","p":105},
+{"u":4,"t":"能量轉換","k":"mc","q":"天冷時雙手互相摩擦會變暖，這是產生了什麼？","o":["光","熱","電","聲音"],"a":1,"e":"雙手互相摩擦，能量轉換成「熱」。","p":105},
+{"u":4,"t":"能量轉換","k":"mc","q":"太陽能板的作用是把太陽光轉換成？","o":["熱","電","聲音","位能"],"a":1,"e":"太陽能板把太陽光轉換成「電」。","p":105},
+{"u":4,"t":"科學閱讀","k":"mc","q":"發現「彈簧長度變化與力的關係」的科學家是？","o":["波以耳","虎克","牛頓","伽利略"],"a":1,"e":"虎克發現了「虎克定律」：在彈性限度內，材料受的力和變形量成正比。","p":106},
+{"u":4,"t":"科學閱讀","k":"tf","q":"力量超過彈性限度時，就不會遵守「虎克定律」了。","a":true,"e":"虎克定律只在彈性限度內成立，超過後變形就不再有規律。","p":107}
+];
+const BOOKS={"kb":[{"id":"u3","name":"第三單元 水溶液","label":"課本","pages":[{"f":"kb3-062","n":62,"r":1.2542},{"f":"kb3-063","n":63,"r":1.2542},{"f":"kb3-064","n":64,"r":1.2542},{"f":"kb3-065","n":65,"r":1.2542},{"f":"kb3-066","n":66,"r":1.2542},{"f":"kb3-067","n":67,"r":1.2542},{"f":"kb3-068","n":68,"r":1.2542},{"f":"kb3-069","n":69,"r":1.2542},{"f":"kb3-070","n":70,"r":1.2542},{"f":"kb3-071","n":71,"r":1.2542},{"f":"kb3-072","n":72,"r":1.2542},{"f":"kb3-073","n":73,"r":1.2542},{"f":"kb3-074","n":74,"r":1.2542},{"f":"kb3-075","n":75,"r":1.2542},{"f":"kb3-076","n":76,"r":1.2542},{"f":"kb3-077","n":77,"r":1.2542},{"f":"kb3-078","n":78,"r":1.2542},{"f":"kb3-079","n":79,"r":1.2542},{"f":"kb3-080","n":80,"r":1.2542},{"f":"kb3-081","n":81,"r":1.2542},{"f":"kb3-082","n":82,"r":1.2542},{"f":"kb3-083","n":83,"r":1.2542}]},{"id":"u4","name":"第四單元 力與運動","label":"課本","pages":[{"f":"kb4-084","n":84,"r":1.2542},{"f":"kb4-085","n":85,"r":1.2542},{"f":"kb4-086","n":86,"r":1.2542},{"f":"kb4-087","n":87,"r":1.2542},{"f":"kb4-088","n":88,"r":1.2542},{"f":"kb4-089","n":89,"r":1.2542},{"f":"kb4-090","n":90,"r":1.2542},{"f":"kb4-091","n":91,"r":1.2542},{"f":"kb4-092","n":92,"r":1.2542},{"f":"kb4-093","n":93,"r":1.2542},{"f":"kb4-094","n":94,"r":1.2542},{"f":"kb4-095","n":95,"r":1.2542},{"f":"kb4-096","n":96,"r":1.2542},{"f":"kb4-097","n":97,"r":1.2542},{"f":"kb4-098","n":98,"r":1.2542},{"f":"kb4-099","n":99,"r":1.2542},{"f":"kb4-100","n":100,"r":1.2542},{"f":"kb4-101","n":101,"r":1.2542},{"f":"kb4-102","n":102,"r":1.2542},{"f":"kb4-103","n":103,"r":1.2542},{"f":"kb4-104","n":104,"r":1.2542},{"f":"kb4-105","n":105,"r":1.2542},{"f":"kb4-106","n":106,"r":1.2542},{"f":"kb4-107","n":107,"r":1.2542},{"f":"kb4-108","n":108,"r":1.2542},{"f":"kb4-109","n":109,"r":1.2542}]}],"xz":[{"id":"u3","name":"第三單元 水溶液","label":"習作","pages":[{"f":"xz3-024","n":24,"r":1.2542},{"f":"xz3-025","n":25,"r":1.2542},{"f":"xz3-026","n":26,"r":1.2542},{"f":"xz3-027","n":27,"r":1.2542},{"f":"xz3-028","n":28,"r":1.2542},{"f":"xz3-029","n":29,"r":1.2542},{"f":"xz3-030","n":30,"r":1.2542},{"f":"xz3-031","n":31,"r":1.2542},{"f":"xz3-032","n":32,"r":1.2542},{"f":"xz3-033","n":33,"r":1.2542}]},{"id":"u4","name":"第四單元 力與運動","label":"習作","pages":[{"f":"xz4-034","n":34,"r":1.2542},{"f":"xz4-035","n":35,"r":1.2542},{"f":"xz4-036","n":36,"r":1.2542},{"f":"xz4-037","n":37,"r":1.2542},{"f":"xz4-038","n":38,"r":1.2542},{"f":"xz4-039","n":39,"r":1.2542},{"f":"xz4-040","n":40,"r":1.2542},{"f":"xz4-041","n":41,"r":1.2542},{"f":"xz4-042","n":42,"r":1.2542},{"f":"xz4-043","n":43,"r":1.2542}]},{"id":"ans","name":"✅ 習作解答","label":"自修附習作解答","pages":[{"f":"zx-136","n":134,"r":1.4643},{"f":"zx-137","n":135,"r":1.4625},{"f":"zx-138","n":136,"r":1.4679},{"f":"zx-139","n":137,"r":1.4656}]}],"zx":[{"id":"u3","name":"第三單元 水溶液","label":"自修","pages":[{"f":"zx-075","n":73,"r":0.6826},{"f":"zx-076","n":74,"r":1.4695},{"f":"zx-077","n":75,"r":1.47},{"f":"zx-078","n":76,"r":1.4753},{"f":"zx-079","n":77,"r":1.4677},{"f":"zx-080","n":78,"r":1.4735},{"f":"zx-081","n":79,"r":1.4677},{"f":"zx-082","n":80,"r":1.4731},{"f":"zx-083","n":81,"r":1.4677},{"f":"zx-084","n":82,"r":1.4722},{"f":"zx-085","n":83,"r":1.4677},{"f":"zx-086","n":84,"r":1.4722},{"f":"zx-087","n":85,"r":1.4651},{"f":"zx-088","n":86,"r":1.4731},{"f":"zx-089","n":87,"r":1.4677},{"f":"zx-090","n":88,"r":1.474},{"f":"zx-091","n":89,"r":1.4651},{"f":"zx-092","n":90,"r":1.4669},{"f":"zx-093","n":91,"r":1.4664},{"f":"zx-094","n":92,"r":1.4686},{"f":"zx-095","n":93,"r":1.4642},{"f":"zx-096","n":94,"r":1.4686},{"f":"zx-097","n":95,"r":1.4642},{"f":"zx-098","n":96,"r":1.4709},{"f":"zx-099","n":97,"r":1.4664},{"f":"zx-100","n":98,"r":1.4705},{"f":"zx-101","n":99,"r":1.466},{"f":"zx-102","n":100,"r":1.474}]},{"id":"u4","name":"第四單元 力與運動","label":"自修","pages":[{"f":"zx-103","n":101,"r":1.466},{"f":"zx-104","n":102,"r":1.4714},{"f":"zx-105","n":103,"r":1.4651},{"f":"zx-106","n":104,"r":1.4677},{"f":"zx-107","n":105,"r":1.4656},{"f":"zx-108","n":106,"r":1.4701},{"f":"zx-109","n":107,"r":1.4669},{"f":"zx-110","n":108,"r":1.4714},{"f":"zx-111","n":109,"r":1.4669},{"f":"zx-112","n":110,"r":1.4714},{"f":"zx-113","n":111,"r":1.4656},{"f":"zx-114","n":112,"r":1.4714},{"f":"zx-115","n":113,"r":1.4647},{"f":"zx-116","n":114,"r":1.4714},{"f":"zx-117","n":115,"r":1.4669},{"f":"zx-118","n":116,"r":1.471},{"f":"zx-119","n":117,"r":1.4656},{"f":"zx-120","n":118,"r":1.4701},{"f":"zx-121","n":119,"r":1.4625},{"f":"zx-122","n":120,"r":1.4678},{"f":"zx-123","n":121,"r":1.4638},{"f":"zx-124","n":122,"r":1.4665},{"f":"zx-125","n":123,"r":1.466},{"f":"zx-126","n":124,"r":1.4692},{"f":"zx-127","n":125,"r":1.4652},{"f":"zx-128","n":126,"r":1.4701},{"f":"zx-129","n":127,"r":1.4612},{"f":"zx-130","n":128,"r":1.4656}]},{"id":"ans","name":"✅ 自修解答","label":"自修解答","pages":[{"f":"zx-142","n":140,"r":1.4688},{"f":"zx-143","n":141,"r":1.4625}]}]};
+const SECS=[['quiz','📝 觀念小測驗'],['kb','📗 課本'],['xz','📒 習作'],['zx','📘 自修']];
+const main=document.getElementById('main'),secs=document.getElementById('secs'),tabs=document.getElementById('tabs');
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function route(){const h=location.hash.slice(1).split('-');return{s:h[0]||'quiz',t:h[1]||''}}
+function nav(){
+  const r=route();
+  secs.innerHTML=SECS.map(([k,n])=>'<button class="sec'+(k===r.s?' on':'')+'" data-s="'+k+'">'+n+'</button>').join('');
+  if(r.s==='quiz'){tabs.innerHTML='';tabs.style.display='none'}
+  else{const b=BOOKS[r.s];tabs.style.display='flex';const t=r.t||b[0].id;
+    tabs.innerHTML=b.map(x=>'<button class="tab'+(x.id===t?' on':'')+'" data-t="'+x.id+'">'+x.name+'</button>').join('')}
+}
+secs.onclick=e=>{const b=e.target.closest('[data-s]');if(b)location.hash=b.dataset.s};
+tabs.onclick=e=>{const b=e.target.closest('[data-t]');if(b)location.hash=route().s+'-'+b.dataset.t};
+function render(){
+  nav();const r=route();window.scrollTo(0,0);
+  if(r.s==='quiz'){quizHome();return}
+  const b=BOOKS[r.s];const g=b.find(x=>x.id===r.t)||b[0];
+  let h='<div class="pjump">'+g.pages.map(p=>'<a href="#" data-go="'+p.f+'">p.'+p.n+'</a>').join('')+'</div>';
+  g.pages.forEach(p=>h+='<section class="page" id="'+p.f+'"><div class="ph">'+g.label+' p.'+p.n+'</div><img src="img/'+p.f+'.jpg" loading="lazy" alt="p.'+p.n+'" style="aspect-ratio:1/'+p.r+'"></section>');
+  main.innerHTML=h;
+  if(window._goto){const el=document.getElementById(window._goto);window._goto=null;if(el)setTimeout(()=>scrollToEl(el),60)}
+}
+function scrollToEl(el){window.scrollTo({top:el.getBoundingClientRect().top+scrollY-document.querySelector('nav').offsetHeight-6})}
+main.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();scrollToEl(document.getElementById(g.dataset.go))}});
+/* ---------- quiz ---------- */
+let S=null;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function quizHome(){
+  const wb=store.get('sci5_wrong')||[];
+  let unit=window._unit||'all',order=window._order||'rand';
+  const n=u=>Q.filter(q=>u==='all'||q.u==u).length;
+  main.innerHTML='<div class="card"><h2>📝 觀念小測驗</h2><div>選擇範圍：</div><div class="pick" id="pu">'+
+    [['3','第三單元 水溶液（'+n(3)+'題）'],['4','第四單元 力與運動（'+n(4)+'題）'],['all','全部（'+n('all')+'題）']].map(([k,t])=>'<button data-u="'+k+'" class="'+(k==unit?'on':'')+'">'+t+'</button>').join('')+
+    '</div><div>題目順序：</div><div class="pick" id="po">'+[['rand','🔀 隨機'],['seq','📖 照課本順序']].map(([k,t])=>'<button data-o="'+k+'" class="'+(k==order?'on':'')+'">'+t+'</button>').join('')+
+    '</div><button class="big" id="go">開始作答 ▶</button>'+(wb.length?' <button class="big alt" id="gw">❗ 錯題本（'+wb.length+' 題）</button>':'')+
+    '<p style="color:#5b6b80;font-size:14px;margin:14px 0 0">答錯的題目會自動收進「錯題本」，之後答對就會移出。每題都有解說，還能直接連到課本那一頁。</p></div>';
+  document.getElementById('pu').onclick=e=>{const b=e.target.closest('[data-u]');if(b){window._unit=b.dataset.u;quizHome()}};
+  document.getElementById('po').onclick=e=>{const b=e.target.closest('[data-o]');if(b){window._order=b.dataset.o;quizHome()}};
+  document.getElementById('go').onclick=()=>{let list=Q.map((q,i)=>i).filter(i=>unit==='all'||Q[i].u==unit);start(order==='rand'?shuffle(list):list)};
+  const gw=document.getElementById('gw');if(gw)gw.onclick=()=>start(shuffle(wb));
+}
+function start(list){S={list,i:0,right:0,wrong:[]};ask()}
+function ask(){
+  const id=S.list[S.i],q=Q[id];
+  let o=q.k==='tf'?[['⭕ 對',true],['❌ 錯',false]]:q.o.map((t,k)=>[t,k]);
+  main.innerHTML='<div class="card"><div class="meta"><span class="topic">'+(q.u==3?'水溶液':'力與運動')+'・'+q.t+'</span><span>第 '+(S.i+1)+' / '+S.list.length+' 題　答對 '+S.right+'</span></div>'+
+   '<div class="bar"><div class="fill" style="width:'+(S.i/S.list.length*100)+'%"></div></div>'+
+   '<div class="q">'+(q.k==='tf'?'是非題：':'')+q.q+'</div><div class="opts'+(q.k==='tf'?' tf':'')+'">'+
+   o.map((x,k)=>'<button class="opt" data-k="'+k+'">'+(q.k==='mc'?'ABCD'[k]+'. ':'')+x[0]+'</button>').join('')+
+   '</div><div class="fb" id="fb"></div><div class="nextbar" id="nb"><button class="big" id="nx">'+(S.i+1<S.list.length?'下一題 ▶':'看成績 🎉')+'</button></div></div>';
+  main.querySelector('.opts').onclick=e=>{
+    const b=e.target.closest('.opt');if(!b||b.disabled)return;
+    const k=+b.dataset.k,val=o[k][1],ok=q.k==='tf'?val===q.a:val===q.a;
+    const corr=q.k==='tf'?(q.a?0:1):q.a;
+    main.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(j===corr)x.classList.add('ok')});
+    if(!ok)b.classList.add('bad');
+    let wb=store.get('sci5_wrong')||[];
+    if(ok){S.right++;wb=wb.filter(x=>x!==id)}else{S.wrong.push(id);if(!wb.includes(id))wb.push(id)}
+    store.set('sci5_wrong',wb);
+    const fb=document.getElementById('fb');fb.className='fb '+(ok?'ok':'bad');
+    fb.innerHTML='<b>'+(ok?'✅ 答對了！':'❌ 再想想～ 正確答案是 '+(q.k==='tf'?(q.a?'⭕ 對':'❌ 錯'):'ABCD'[q.a]))+'</b><br>'+q.e+'<br><a href="#" id="see">📗 看課本 p.'+q.p+'</a>';
+    document.getElementById('see').onclick=ev=>{ev.preventDefault();window._goto='kb'+q.u+'-'+String(q.p).padStart(3,'0');location.hash='kb-u'+q.u};
+    document.getElementById('nb').style.display='block';
+    document.getElementById('nx').onclick=()=>{S.i++;S.i<S.list.length?ask():finish()};
+  };
+}
+function finish(){
+  const n=S.list.length,pct=Math.round(S.right/n*100);
+  const msg=pct===100?'太厲害了，全部答對！🏆':pct>=80?'很棒！再複習一下錯的題目就完美了 👍':pct>=60?'不錯喔，把錯題再練一次吧 💪':'多看幾次課本，再挑戰一次！📚';
+  main.innerHTML='<div class="card" style="text-align:center"><h2>測驗完成</h2><div class="score">'+S.right+' / '+n+'</div><div style="font-size:18px">'+msg+'</div>'+
+   (S.wrong.length?'<div style="text-align:left;margin-top:14px"><b>這次答錯的題目：</b><ol class="wrong">'+S.wrong.map(i=>'<li>'+Q[i].q+'</li>').join('')+'</ol></div>':'')+
+   '<div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">'+(S.wrong.length?'<button class="big alt" id="rw">錯題再練一次</button>':'')+'<button class="big ghost" id="hm">回測驗首頁</button></div></div>';
+  const rw=document.getElementById('rw');if(rw)rw.onclick=()=>start(shuffle(S.wrong));
+  document.getElementById('hm').onclick=quizHome;
+}
+window.addEventListener('hashchange',render);render();
+</script>
+</body>
+</html>
